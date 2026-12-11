@@ -51,7 +51,7 @@ function upsertDocument(doc: CVDocument, update: (callback: (current: import('./
 }
 
 export function BuilderPage() {
-  usePageMeta({ title: 'CV Builder \u2014 PathCV', description: 'Build a professional CV step by step with live preview, ten templates, and free PDF export. No signup \u2014 your data stays in your browser.', path: '/builder' });
+  usePageMeta({ title: 'Free CV Builder \u2014 Create & Download Your CV as PDF | PathCV', description: 'Build a professional CV step by step with live preview, ten templates, and free PDF export. No signup \u2014 your data stays in your browser.', path: '/builder' });
   const { data, setData, saveState } = useAppData();
   const location = useLocation();
   const navigate = useNavigate();

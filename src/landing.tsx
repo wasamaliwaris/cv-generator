@@ -122,7 +122,7 @@ export function LandingPage() {
       if (openFileRef.current) openFileRef.current.value = '';
     }
   };
-  usePageMeta({ title: 'PathCV \u2014 A CV that moves with you', description: 'Build your CV free. Download the PDF free. No signup, no watermark, no catch.', path: '/' });
+  usePageMeta({ title: 'Free CV Builder \u2014 No Account, No Watermark | PathCV', description: 'Build a clean, ATS-friendly CV in minutes — free, no account, no watermark. 10 templates, free ATS checker and PDF download. Your data stays on your device.', path: '/' });
   return <main className="landing-page"><JsonLd data={homeJsonLd} />
     <section className="hero-section">
       <div className="hero-glow" aria-hidden="true" />

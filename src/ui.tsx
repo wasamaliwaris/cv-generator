@@ -150,8 +150,8 @@ export function HelpAboutTabs() {
   </nav>;
 }
 
-const DEFAULT_PAGE_TITLE = 'PathCV — A CV that moves with you';
-const DEFAULT_META_DESCRIPTION = 'Build your CV free. Download the PDF free. No signup, no watermark, no catch.';
+const DEFAULT_PAGE_TITLE = 'Free CV Builder — No Account, No Watermark | PathCV';
+const DEFAULT_META_DESCRIPTION = 'Build a clean, ATS-friendly CV in minutes — free, no account, no watermark. 10 templates, free ATS checker and PDF download. Your data stays on your device.';
 
 export function usePageTitle(title: string) {
   usePageMeta({ title, path: '/' });
