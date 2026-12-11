@@ -33,7 +33,7 @@ const advice = [
 const trustDetails = [
   { icon: <Download size={18} />, title: 'Free PDF download', sub: 'No paywall, no watermark' },
   { icon: <FileText size={18} />, title: 'No account needed', sub: 'Start writing right away' },
-  { icon: <LockKeyhole size={18} />, title: 'Data stays on your device', sub: 'Private by design' },
+  { icon: <LockKeyhole size={18} />, title: 'Builder drafts stay local', sub: 'ATS submissions are handled separately' },
 ];
 
 const personas = [
@@ -49,7 +49,7 @@ const stats = [
   { value: 6, suffix: '', label: 'Role starter kits' },
   { value: 10, suffix: '', label: 'Original templates' },
   { value: 9, suffix: '', label: 'Guided builder steps' },
-  { value: 100, suffix: '%', label: 'Private & free' },
+  { value: 100, suffix: '%', label: 'Free to build' },
 ];
 
 function LandingTemplateCard({ id }: { id: TemplateId }) {
@@ -148,7 +148,7 @@ export function LandingPage() {
           <div className="hero-stats">
             <div className="hero-stat"><strong>10</strong><span>Original templates</span></div>
             <div className="hero-stat"><strong>A4</strong><span>Print-ready PDF</span></div>
-            <div className="hero-stat"><strong>100%</strong><span>Private &amp; local</span></div>
+            <div className="hero-stat"><strong>CV</strong><span>Drafts stay on your device</span></div>
           </div>
         </div>
         <div className="hero-visual" aria-label="Illustration of a CV being edited and previewed">

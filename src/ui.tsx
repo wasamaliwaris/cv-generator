@@ -159,25 +159,57 @@ export function usePageTitle(title: string) {
 
 export function usePageMeta({ title, description, path }: { title: string; description?: string; path: string }) {
   useEffect(() => {
+    const pageDescription = description ?? DEFAULT_META_DESCRIPTION;
+    const canonicalUrl = `${SITE_URL}${path}`;
     document.title = title;
+
     const meta = document.querySelector('meta[name="description"]');
     const previousDescription = meta?.getAttribute('content') ?? DEFAULT_META_DESCRIPTION;
-    if (meta && description) meta.setAttribute('content', description);
+    if (meta) meta.setAttribute('content', pageDescription);
+
     let canonical = document.querySelector('link[rel="canonical"]');
-    let created = false;
+    const createdCanonical = !canonical;
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
-      created = true;
     }
     const previousCanonical = canonical.getAttribute('href');
-    canonical.setAttribute('href', `${SITE_URL}${path}`);
+    canonical.setAttribute('href', canonicalUrl);
+
+    const socialTags = [
+      { attribute: 'property', name: 'og:title', content: title },
+      { attribute: 'property', name: 'og:description', content: pageDescription },
+      { attribute: 'property', name: 'og:url', content: canonicalUrl },
+      { attribute: 'property', name: 'og:image', content: `${SITE_URL}/og-image.png` },
+      { attribute: 'name', name: 'twitter:title', content: title },
+      { attribute: 'name', name: 'twitter:description', content: pageDescription },
+      { attribute: 'name', name: 'twitter:url', content: canonicalUrl },
+      { attribute: 'name', name: 'twitter:image', content: `${SITE_URL}/og-image.png` },
+    ];
+    const previousSocialTags = socialTags.map(({ attribute, name, content }) => {
+      let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${name}"]`);
+      const created = !tag;
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attribute, name);
+        document.head.appendChild(tag);
+      }
+      const previous = tag.getAttribute('content');
+      tag.setAttribute('content', content);
+      return { tag, previous, created };
+    });
+
     return () => {
       document.title = DEFAULT_PAGE_TITLE;
       if (meta) meta.setAttribute('content', previousDescription);
-      if (created) canonical.remove();
-      else if (previousCanonical) canonical.setAttribute('href', previousCanonical);
+      if (createdCanonical) canonical?.remove();
+      else if (previousCanonical) canonical?.setAttribute('href', previousCanonical);
+      for (const { tag, previous, created } of previousSocialTags) {
+        if (created) tag.remove();
+        else if (previous === null) tag.removeAttribute('content');
+        else tag.setAttribute('content', previous);
+      }
     };
   }, [title, description, path]);
 }

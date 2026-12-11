@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pathcv.app/sitemap.xml
+Sitemap: https://pathcv.com/sitemap.xml

@@ -23,7 +23,7 @@ export const messages = {
       printHelp: 'Choose “Save as PDF” in your browser’s print dialog.',
     },
     promise: 'Build your CV free. Download the PDF free. No signup, no watermark, no catch.',
-    trust: ['Free PDF download', 'No account needed', 'Data stays on your device'],
+    trust: ['Free PDF download', 'No account needed', 'Builder drafts stay local'],
     locale: {
       default: 'en',
       interfaceLanguages: ['English'],

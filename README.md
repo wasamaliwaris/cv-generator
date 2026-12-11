@@ -29,6 +29,10 @@ Build the production bundle with `npm run build`; run the ATS tests with `npm te
 - `/about` and `/contact` — who we are, and how to reach us
 - `/terms` — plain-words terms of use
 
+## Analytics and canonical domain
+
+The GA4 measurement ID is `G-3G8T5MM6CR`. The Google tag loads only after a visitor accepts optional analytics; route page views send the pathname without query-string identifiers. In the GA4 web stream, turn off **Enhanced Measurement → Page views → Page changes based on browser history events** to prevent duplicate SPA page views. The canonical production host is `https://pathcv.com`; keep `src/site.ts`, the document metadata, `public/sitemap.xml`, and `public/robots.txt` aligned. Configure the production domain and redirects for aliases in Vercel project settings.
+
 ## Data and PDF behavior
 
 The profile, CV snapshots, and letter draft live in this browser's `localStorage`. Export JSON creates a user-controlled backup; importing validates the file and asks before replacing local data. The PDF button opens the browser print dialog; choose “Save as PDF.” Printed text remains selectable, and the same HTML document powers the preview and print layout.
