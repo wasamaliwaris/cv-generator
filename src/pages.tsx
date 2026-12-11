@@ -26,7 +26,7 @@ function displaySampleProfile(): Profile {
 }
 
 export function TemplatesPage() {
-  usePageMeta({ title: '10 Free CV Templates \u2014 PathCV', description: 'Browse ten original CV layouts, from classic to creative. Switch designs without retyping a word \u2014 every template is free.', path: '/templates' });
+  usePageMeta({ title: '10 Free CV Templates \u2014 ATS-Friendly, No Watermark | PathCV', description: 'Browse ten original CV layouts, from classic to creative. Switch designs without retyping a word \u2014 every template is free.', path: '/templates' });
   const [filter, setFilter] = useState('All');
   const navigate = useNavigate();
   const filters = ['All', 'Classic', 'Modern', 'Compact', 'Creative'];
