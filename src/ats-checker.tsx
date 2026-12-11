@@ -43,7 +43,7 @@ function PrintCV({ text }: { text: string }) {
 }
 
 export function AtsCheckerPage() {
-  usePageMeta({ title: 'ATS Score Checker for CVs, Documents and Images — PathCV', description: 'Check how readable your CV is and compare it with a job description. Get a real breakdown and practical next steps.', path: '/ats-checker' });
+  usePageMeta({ title: 'Free ATS Score Checker — Check Your CV for ATS | PathCV', description: 'Check how readable your CV is and compare it with a job description. Get a real breakdown and practical next steps.', path: '/ats-checker' });
   const { data } = useAppData();
   const [params] = useSearchParams();
   const requested = params.get('cv');
