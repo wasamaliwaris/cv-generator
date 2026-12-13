@@ -239,6 +239,20 @@ export function AtsCheckerPage() {
         {proposal !== null && <aside className="ats-proposal"><h3>Review AI suggestions</h3><p>Check every employer, title, credential, date, and result before accepting. You can edit the proposal below. Don’t add claims you can’t support.</p><TextAreaField label="Suggested CV text" value={proposal} maxLength={65_000} onChange={e => setProposal(e.target.value)} rows={14} /><div className="ats-edit-actions"><Button type="button" disabled={!proposal.trim()} onClick={() => { setEdit(proposal); setProposal(null); }}>Apply reviewed text</Button><Button type="button" variant="secondary" onClick={() => setProposal(null)}>Discard suggestions</Button></div></aside>}
       </div>}
     </section>
+    <section className="ats-guide" aria-labelledby="ats-guide-heading">
+      <div className="ats-guide-intro">
+        <div className="eyebrow">A PRACTICAL CV CHECK</div>
+        <h2 id="ats-guide-heading">How to use an ATS CV score checker</h2>
+        <p>An applicant tracking system (ATS) helps employers collect and organize applications. This free ATS score checker looks at the CV text and document evidence it can read, then explains strengths and areas to improve. Add a job description when you want a role-specific comparison.</p>
+      </div>
+      <div className="ats-guide-grid">
+        <article><h3>Compare your CV with a job description</h3><p>Upload a supported file, paste your CV text, or choose a saved CV. Add the job title and description to see whether relevant skills and experience are clearly evidenced. The match is an estimate based on submitted content, not a score from the employer’s software.</p></article>
+        <article><h3>Improve readability without keyword stuffing</h3><p>Use clear section headings, consistent dates, and concise examples of work you actually did. Include wording from the job description only when it truthfully describes your skills or experience. A list of repeated keywords is less useful than specific evidence.</p></article>
+        <article><h3>Understand the score’s limits</h3><p>Different employers use different systems and settings. PathCV cannot reproduce a particular employer’s ATS or guarantee that a CV will pass screening. PDF checks rely on selectable text and detectable spacing; complex tables, graphics, or text boxes may not be measurable.</p></article>
+        <article><h3>Keep your CV in your control</h3><p>You choose what to submit and confirm before a check is sent. Results are not saved unless you choose to save a score, and saved score details stay in this browser. Read our <Link to="/privacy#ats-processing">ATS processing and privacy details</Link> before uploading.</p></article>
+      </div>
+      <p className="ats-guide-next">Ready to revise? <Link to="/builder?new=1">Build or update your CV</Link>, explore <Link to="/templates">free CV templates</Link>, or browse our <Link to="/resources">CV writing guides</Link>.</p>
+    </section>
     {printText && <PrintCV text={printText} />}
   </main>;
 }
