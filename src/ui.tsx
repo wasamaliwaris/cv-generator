@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AlertCircle, ArrowRight, Check, CheckCircle2, ChevronDown, Info, Menu, TriangleAlert, X } from 'lucide-react';
 import { message } from './strings';
 import { ThemeToggle } from './theme';
-import { CONTACT_EMAIL, SITE_URL, SOCIAL_FACEBOOK, SOCIAL_INSTAGRAM, SOCIAL_LINKEDIN, SOCIAL_WHATSAPP } from './site';
+import { SITE_URL, SOCIAL_FACEBOOK, SOCIAL_INSTAGRAM, SOCIAL_LINKEDIN, SOCIAL_WHATSAPP } from './site';
 import facebookIcon from './assets/facebook.svg';
 import instagramIcon from './assets/instagram.svg';
 import linkedinIcon from './assets/linkedin.svg';
@@ -89,7 +89,7 @@ export function Footer() {
         <div className="footer-brand">
           <Link to="/" className="brand"><span className="brand-mark" aria-hidden="true">P</span><span>Path<span className="brand-light">CV</span></span></Link>
           <p>Make your next step your own. Build for free and keep your drafts on this device.</p>
-          <p className="footer-contact">Questions? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <p className="footer-contact">Questions or ideas? <Link to="/contact">Contact PathCV</Link>.</p>
           <div className="footer-badges"><span className="footer-badge">No signup</span><span className="footer-badge">No watermark</span><span className="footer-badge">Free PDF</span></div>
           <SocialLinks className="footer-social" />
         </div>
