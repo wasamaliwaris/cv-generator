@@ -253,7 +253,7 @@ export function BuilderPage() {
   if (!draft) {
     return <div className="builder-start page-width">
       <input ref={openFileRef} type="file" accept={OPEN_FILE_ACCEPT} className="sr-only" aria-label="Open a CV file from your device" onChange={(e) => { void openFromDevice(e.target.files?.[0]); }} />
-      <div className="builder-start-copy"><div className="eyebrow">PathCV builder</div><h1>Start with what you have.</h1><p>Build a clear, editable CV in small steps. Your work saves in this browser as you go.</p><div className="start-trust"><span><ShieldCheck size={16} /> Free PDF, no account</span><span><Save size={16} /> Local autosave</span></div></div>
+      <div className="builder-start-copy"><div className="eyebrow">PathCV builder</div><h1>Build your CV, step by step.</h1><p>Build a clear, editable CV in small steps. Your work saves in this browser as you go.</p><div className="start-trust"><span><ShieldCheck size={16} /> Free PDF, no account</span><span><Save size={16} /> Local autosave</span></div></div>
       <section className="start-open-panel" aria-label="Open a CV file from your device">
         <span className="resume-icon"><FolderOpen size={17} /></span>
         <div className="start-open-text">
