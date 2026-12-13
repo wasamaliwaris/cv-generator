@@ -149,7 +149,7 @@ export function LandingPage() {
       if (openFileRef.current) openFileRef.current.value = '';
     }
   };
-  usePageMeta({ title: 'Free CV Builder & ATS Score Checker | 10 Templates | PathCV', description: 'Build a free CV with 10 templates, a free ATS score checker, and print-ready PDF export. No signup—tailor it in minutes and keep your data on your device.', path: '/' });
+  usePageMeta({ title: 'Build a Free CV & ATS Score Checker | 10 Templates | PathCV', description: 'Build a free CV with 10 templates, a free ATS score checker, and print-ready PDF export. No signup—tailor it in minutes and keep your data on your device.', path: '/' });
   return <main className="landing-page"><JsonLd data={homeJsonLd} />
     <section className="hero-section">
       <div className="hero-glow" aria-hidden="true" />
