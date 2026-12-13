@@ -60,7 +60,7 @@ export function SiteHeader() {
           <NavLink to="/my-cvs" onClick={close}>My CVs</NavLink>
           <NavLink to="/help" onClick={close}>{message('nav').help}</NavLink>
           <NavLink to="/about" onClick={close}>About</NavLink>
-          <Link to="/builder?new=1" className="button button-primary nav-cta" onClick={close}>{message('nav').createMyCv} <ArrowRight size={16} /></Link>
+          <Link to="/builder?new=1" rel="nofollow" className="button button-primary nav-cta" onClick={close}>{message('nav').createMyCv} <ArrowRight size={16} /></Link>
           <ThemeToggle />
         </nav>
       </div>
@@ -158,8 +158,8 @@ export function InlineNotice({ children, tone = 'info' }: { children: React.Reac
   return <div className={`inline-notice notice-${tone}`} role={tone === 'error' ? 'alert' : undefined}><span className="notice-icon">{noticeIcons[tone]}</span><span>{children}</span></div>;
 }
 
-export function BackLink({ to, children }: { to: string; children: React.ReactNode }) {
-  return <Link to={to} className="back-link">← {children}</Link>;
+export function BackLink({ to, children, rel }: { to: string; children: React.ReactNode; rel?: string }) {
+  return <Link to={to} rel={rel} className="back-link">← {children}</Link>;
 }
 
 export function HelpAboutTabs() {

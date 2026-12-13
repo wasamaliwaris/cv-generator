@@ -95,6 +95,7 @@ function assertRenderedDocument(document, routePath) {
     throw new Error(`Missing responsive viewport metadata for ${routePath}.`);
   }
   let hasHeading = false;
+  const internalAnchorTargets = new Map();
   visit(document, (node) => {
     if (node.tagName === 'h1') hasHeading = true;
     if ((node.tagName === 'b' || node.tagName === 'strong') && !textContent(node).trim()) {
@@ -102,6 +103,21 @@ function assertRenderedDocument(document, routePath) {
     }
     if (node.tagName === 'img' && attribute(node, 'alt') === undefined) {
       throw new Error(`Image missing alt text on ${routePath}.`);
+    }
+    if (node.tagName === 'a') {
+      const href = attribute(node, 'href') ?? '';
+      const isInternal = href.startsWith('/') && !href.startsWith('//');
+      const label = (attribute(node, 'aria-label') ?? textContent(node)).replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+      if (isInternal && href.includes('?') && !attribute(node, 'rel')?.split(/\s+/).includes('nofollow')) {
+        throw new Error(`Internal query link must be nofollow on ${routePath}: ${href}`);
+      }
+      if (isInternal && label) {
+        const previousTarget = internalAnchorTargets.get(label);
+        if (previousTarget && previousTarget !== href) {
+          throw new Error(`Repeated internal anchor text points to different URLs on ${routePath}: ${label}`);
+        }
+        internalAnchorTargets.set(label, href);
+      }
     }
   });
   if (!hasHeading) throw new Error(`Rendered page is missing an H1 on ${routePath}.`);
