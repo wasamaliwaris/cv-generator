@@ -57,9 +57,9 @@ function LandingTemplateCard({ id }: { id: TemplateId }) {
 }
 
 export function TemplateMini({ id, fictional = false }: { id: TemplateId; fictional?: boolean }) {
-  return <div className={`template-mini template-mini-${id}`} aria-label={`${TEMPLATE_META[id].name} CV preview`}>
+  return <div className={`template-mini template-mini-${id}`} role="img" aria-label={`${TEMPLATE_META[id].name} CV preview`}>
     {fictional && <span className="mini-fictional">FICTIONAL SAMPLE</span>}
-    <div className="mini-paper-head"><i /><b /><em /></div><div className="mini-paper-body"><span /><span /><span className="short" /><i /><span /><span className="short" /></div>
+    <div className="mini-paper-head"><span className="mini-paper-title" /><span className="mini-paper-accent" /><span className="mini-paper-avatar" /></div><div className="mini-paper-body"><span /><span /><span className="short" /><span className="mini-paper-heading" /><span /><span className="short" /></div>
   </div>;
 }
 
@@ -121,7 +121,7 @@ export function LandingPage() {
       if (openFileRef.current) openFileRef.current.value = '';
     }
   };
-  usePageMeta({ title: 'Free ATS-Friendly CV Builder | No Signup, No Watermark CV Maker', description: 'Build an ATS-friendly CV in minutes with a free ATS score checker, 10 free CV templates, no signup, and print-ready PDF export. Your data stays on your device.', path: '/' });
+  usePageMeta({ title: 'Free CV Builder & 10 Templates | PathCV', description: 'Build an ATS-friendly CV in minutes with a free ATS score checker, 10 free CV templates, no signup, and print-ready PDF export. Your data stays on your device.', path: '/' });
   return <main className="landing-page"><JsonLd data={homeJsonLd} />
     <section className="hero-section">
       <div className="hero-glow" aria-hidden="true" />
@@ -158,8 +158,8 @@ export function LandingPage() {
               <div className="mock-person"><div><span className="mock-name-line" /><span className="mock-role-line" /></div><div className="mock-avatar">M</div></div>
               <div className="mock-contact"><span /><span /><span /></div>
               <div className="mock-section"><strong>PROFILE</strong><span /><span /><span className="short" /></div>
-              <div className="mock-section"><strong>EXPERIENCE</strong><div className="mock-experience"><i /><div><b /><span /><span /></div></div><div className="mock-experience"><i /><div><b /><span /><span /></div></div></div>
-              <div className="mock-section mock-skills"><strong>SKILLS</strong><div><i /><i /><i /></div></div>
+              <div className="mock-section"><strong>EXPERIENCE</strong><div className="mock-experience"><span className="mock-bullet" /><div><span className="mock-role" /><span /><span /></div></div><div className="mock-experience"><span className="mock-bullet" /><div><span className="mock-role" /><span /><span /></div></div></div>
+              <div className="mock-section mock-skills"><strong>SKILLS</strong><div><span className="mock-skill-chip" /><span className="mock-skill-chip" /><span className="mock-skill-chip" /></div></div>
               <span className="paper-stamp">PATHCV · PREVIEW</span>
             </div>
           </div>
