@@ -3,6 +3,7 @@ import type { AtsCategory, AtsReport } from './ats-client';
 const KEY = 'pathcv-ats-scores-v1';
 const CHANGE = 'pathcv-ats-saved';
 export interface SavedAtsScore { id: string; docId?: string; version?: string; name: string; savedAt: string; score: number; points: number; max: number; classification: string; label: string; categories: AtsCategory[] }
+export const EMPTY_SAVED_ATS_SCORES: SavedAtsScore[] = [];
 let lastRaw: string | null | undefined;
 let cache: SavedAtsScore[] = [];
 export function savedAtsScores(): SavedAtsScore[] {

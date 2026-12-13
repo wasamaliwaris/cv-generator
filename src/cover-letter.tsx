@@ -1,5 +1,7 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Download, FileText, Lightbulb } from 'lucide-react';
+
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 import { ACCENT_PALETTE, TEMPLATE_META, TEMPLATE_ORDER, type CoverLetterData, type TemplateId } from './model';
 import { useAppData } from './app-context';
 import { Button, Field, InlineNotice, SelectField, TextAreaField, usePageMeta } from './ui';
@@ -21,7 +23,7 @@ function CoverLetterPreview({ letter, profile }: { letter: CoverLetterData; prof
   const name = [p.firstName, p.lastName].filter(Boolean).join(' ');
   const contacts = [p.email, p.phone.trim() && [p.phoneCountryCode, p.phone].filter(Boolean).join(' '), [p.city, p.region, p.country].filter(Boolean).join(', '), p.website].filter((value): value is string => Boolean(value));
   const style = { '--cv-accent': letter.accentColor } as React.CSSProperties;
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const update = () => setScale(Math.min(1, Math.max(0.3, viewport.clientWidth / 794)));
@@ -30,7 +32,7 @@ function CoverLetterPreview({ letter, profile }: { letter: CoverLetterData; prof
     observer.observe(viewport);
     return () => observer.disconnect();
   }, []);
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const paper = paperRef.current;
     if (!paper) return;
     const update = () => setHeight(Math.max(1123, paper.scrollHeight));

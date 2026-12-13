@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes, StaticRouter, useLocation } from 'react-router-dom';
 import { AppProvider } from './app-context';
 import { ThemeProvider } from './theme';
 import { ErrorBoundary } from './error-boundary';
@@ -58,6 +58,9 @@ function AppShell() {
   </Routes></Suspense></ErrorBoundary><Footer /></div>;
 }
 
-export default function App() {
-  return <AppProvider><ThemeProvider><BrowserRouter><AppShell /></BrowserRouter></ThemeProvider></AppProvider>;
+export default function App({ staticLocation }: { staticLocation?: string } = {}) {
+  const router = staticLocation === undefined
+    ? <BrowserRouter><AppShell /></BrowserRouter>
+    : <StaticRouter location={staticLocation}><AppShell /></StaticRouter>;
+  return <AppProvider><ThemeProvider>{router}</ThemeProvider></AppProvider>;
 }

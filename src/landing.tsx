@@ -66,8 +66,7 @@ export function TemplateMini({ id, fictional = false }: { id: TemplateId; fictio
 const homeJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', name: 'PathCV', url: SITE_URL },
-    { '@type': 'Organization', name: 'PathCV', url: SITE_URL, logo: `${SITE_URL}/icon-512.png`, sameAs: ['https://www.facebook.com/m.wasam.2025', 'https://www.instagram.com/its_wasam_ali', 'https://www.linkedin.com/in/muhammadwasam'] },
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'PathCV', url: SITE_URL, publisher: { '@id': `${SITE_URL}/#organization` } },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'Is PathCV really free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Building, all ten templates, the builder’s print-to-PDF flow, and basic ATS checks are free.' } },
       { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No account is needed. Builder drafts stay in this browser; the ATS checker sends only the CV and optional job details you submit for analysis.' } },

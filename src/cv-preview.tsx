@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
+
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 import type { CVDocument, Profile, SectionKey, OptionalSectionEntry, WorkExperience, EducationEntry } from './model';
 import { SECTION_LABELS, cleanUrl, dateRange } from './model';
 
@@ -154,7 +156,7 @@ export function CVPreview({ document: doc, showControls = true, onPageCount, pap
     profile.personal.otherLink && { label: profile.personal.otherLink.replace(/^https?:\/\//, ''), href: cleanUrl(profile.personal.otherLink) },
   ].filter(Boolean) as { label: string; href?: string }[], [profile.personal, location, personalLine]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const node = paperRef.current;
     if (!node) return;
     const update = () => {
@@ -168,7 +170,7 @@ export function CVPreview({ document: doc, showControls = true, onPageCount, pap
     return () => observer.disconnect();
   }, [doc]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const update = () => setFitScale(Math.min(1, Math.max(0.3, viewport.clientWidth / 794)));

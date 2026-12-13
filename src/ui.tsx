@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AlertCircle, ArrowRight, Check, CheckCircle2, ChevronDown, Info, Menu, TriangleAlert, X } from 'lucide-react';
 import { message } from './strings';
@@ -170,48 +170,75 @@ export function HelpAboutTabs() {
   </nav>;
 }
 
-const DEFAULT_PAGE_TITLE = 'Free CV Builder — No Account, No Watermark | PathCV';
 const DEFAULT_META_DESCRIPTION = 'Build a clean, ATS-friendly CV in minutes — free, no account, no watermark. 10 templates, free ATS checker and PDF download. Your data stays on your device.';
+
+export interface PageMetadata {
+  title: string;
+  description?: string;
+  path: string;
+  robots?: string;
+}
+
+export interface PageMetadataCollector { current?: PageMetadata }
+const PageMetadataContext = createContext<PageMetadataCollector | null>(null);
+
+export function PageMetadataProvider({ collector, children }: { collector: PageMetadataCollector; children: ReactNode }) {
+  return <PageMetadataContext.Provider value={collector}>{children}</PageMetadataContext.Provider>;
+}
 
 export function usePageTitle(title: string) {
   usePageMeta({ title, path: '/' });
 }
 
-export function usePageMeta({ title, description, path }: { title: string; description?: string; path: string }) {
+function updateHeadTag(selector: string, attribute: string, value: string | undefined): () => void {
+  let element = document.head.querySelector<HTMLElement>(selector);
+  const created = !element;
+  if (!element && value !== undefined) {
+    const isLink = selector.startsWith('link');
+    element = document.createElement(isLink ? 'link' : 'meta');
+    const match = selector.match(/\[(name|property|rel)="([^"]+)"\]/);
+    if (match) element.setAttribute(match[1], match[2]);
+    document.head.appendChild(element);
+  }
+  if (!element) return () => {};
+  const previous = element.getAttribute(attribute);
+  if (value === undefined) element.removeAttribute(attribute);
+  else element.setAttribute(attribute, value);
+  return () => {
+    if (created) element?.remove();
+    else if (previous === null) element?.removeAttribute(attribute);
+    else element?.setAttribute(attribute, previous);
+  };
+}
+
+export function usePageMeta(metadata: PageMetadata) {
+  const collector = useContext(PageMetadataContext);
+  if (collector) collector.current = metadata;
+  const { title, description, path, robots } = metadata;
   useEffect(() => {
+    const previousTitle = document.title;
     document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    const previousDescription = meta?.getAttribute('content') ?? DEFAULT_META_DESCRIPTION;
-    if (meta && description) meta.setAttribute('content', description);
-    let canonical = document.querySelector('link[rel="canonical"]');
-    let created = false;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-      created = true;
-    }
-    const previousCanonical = canonical.getAttribute('href');
-    canonical.setAttribute('href', `${SITE_URL}${path}`);
+    const canonical = `${SITE_URL}${path}`;
+    const restore = [
+      updateHeadTag('meta[name="description"]', 'content', description ?? DEFAULT_META_DESCRIPTION),
+      updateHeadTag('link[rel="canonical"]', 'href', canonical),
+      updateHeadTag('meta[property="og:title"]', 'content', title),
+      updateHeadTag('meta[property="og:description"]', 'content', description ?? DEFAULT_META_DESCRIPTION),
+      updateHeadTag('meta[property="og:url"]', 'content', canonical),
+      updateHeadTag('meta[name="twitter:title"]', 'content', title),
+      updateHeadTag('meta[name="twitter:description"]', 'content', description ?? DEFAULT_META_DESCRIPTION),
+      updateHeadTag('meta[name="robots"]', 'content', robots),
+    ];
     return () => {
-      document.title = DEFAULT_PAGE_TITLE;
-      if (meta) meta.setAttribute('content', previousDescription);
-      if (created) canonical.remove();
-      else if (previousCanonical) canonical.setAttribute('href', previousCanonical);
+      document.title = previousTitle;
+      restore.reverse().forEach((restoreTag) => restoreTag());
     };
-  }, [title, description, path]);
+  }, [title, description, path, robots]);
 }
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
-  const serialized = JSON.stringify(data);
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.textContent = serialized;
-    document.head.appendChild(script);
-    return () => { script.remove(); };
-  }, [serialized]);
-  return null;
+  const serialized = JSON.stringify(data).replace(/</g, '\\u003c');
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialized }} />;
 }
 
 export function SkipLink() {

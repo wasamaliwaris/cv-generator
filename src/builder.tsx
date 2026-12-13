@@ -1,4 +1,4 @@
-import { savedAtsScores, subscribeAtsScores } from './ats-storage';
+import { EMPTY_SAVED_ATS_SCORES, savedAtsScores, subscribeAtsScores } from './ats-storage';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Award, Briefcase, Check, CircleHelp, Copy, Download, Eye, EyeOff, FileDown, FilePlus2, FileText, FolderOpen, GraduationCap, Languages, Lightbulb, Palette, Plus, Rocket, RotateCcw, RotateCw, Save, ShieldCheck, Sparkles, UserRound, Wrench, Zap } from 'lucide-react';
@@ -55,7 +55,7 @@ export function BuilderPage() {
   const { data, setData, saveState } = useAppData();
   const location = useLocation();
   const navigate = useNavigate();
-  const atsScores = useSyncExternalStore(subscribeAtsScores, savedAtsScores);
+  const atsScores = useSyncExternalStore(subscribeAtsScores, savedAtsScores, () => EMPTY_SAVED_ATS_SCORES);
   const [draft, setDraft] = useState<CVDocument | null>(null);
   const draftRef = useRef<CVDocument | null>(null);
   const initializedSearch = useRef<string | null>(null);
