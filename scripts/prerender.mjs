@@ -195,7 +195,11 @@ try {
     if (!metadata.robots?.includes('noindex')) {
       const article = ARTICLES.find((item) => routePath === `/resources/${item.slug}`);
       const lastmod = article ? validMonth(article.updated) : null;
-      sitemapRecords.push({ loc: canonical, ...(lastmod ? { lastmod } : {}) });
+      sitemapRecords.push({
+        loc: canonical,
+        ...(lastmod ? { lastmod } : {}),
+        ...(article ? { changefreq: 'monthly' } : {}),
+      });
     }
   }
 
@@ -210,7 +214,7 @@ try {
   replaceRoot(notFoundDocument, notFoundMarkup, true);
   await writeFile(path.join(outputDir, '404.html'), serialize(notFoundDocument));
 
-  const urls = sitemapRecords.map(({ loc, lastmod }) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`).join('\n');
+  const urls = sitemapRecords.map(({ loc, lastmod, changefreq }) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${changefreq ? `<changefreq>${changefreq}</changefreq>` : ''}</url>`).join('\n');
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   await Promise.all([
     writeFile(path.join(outputDir, 'sitemap.xml'), sitemap),
