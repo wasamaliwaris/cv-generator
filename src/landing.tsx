@@ -131,8 +131,8 @@ export function LandingPage() {
         <div className="hero-copy">
           <div className="hero-badge"><span className="hero-badge-dot"><Sparkles size={12} /></span> Free forever · No signup needed</div>
           <div className="hero-overline"><span className="overline-rule" />YOUR WORK, YOUR WAY</div>
-          <h1>Build a CV<br /><em>that moves with you.</em></h1>
-          <p className="hero-subtitle">Create, tailor, preview, and download a professional CV — completely free, right in your browser.</p>
+          <h1>Build a free CV,<br /><em>your way.</em></h1>
+          <p className="hero-subtitle">Build a free CV your way: tailor your experience, preview the design, and download a professional PDF right in your browser.</p>
           <div className="hero-actions"><Link to="/builder?new=1" className="button button-primary button-large">Create my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse templates</Link></div>
           <Link to="/ats-checker" className="arrow-link landing-ats-link">Check my ATS score <ArrowRight size={15} /></Link>
           <p className="hero-promise"><ShieldCheck size={15} />{message('promise')}</p>
