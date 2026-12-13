@@ -84,6 +84,31 @@ function removeElement(document, predicate) {
   });
 }
 
+function textContent(node) {
+  if (node.nodeName === '#text') return node.value ?? '';
+  return (node.childNodes ?? []).map(textContent).join('');
+}
+
+function assertRenderedDocument(document, routePath) {
+  const viewport = getElement(document, (node) => node.tagName === 'meta' && attribute(node, 'name') === 'viewport');
+  if (!viewport || !attribute(viewport, 'content')?.includes('width=device-width')) {
+    throw new Error(`Missing responsive viewport metadata for ${routePath}.`);
+  }
+  let hasHeading = false;
+  visit(document, (node) => {
+    if (node.tagName === 'h1') hasHeading = true;
+    if ((node.tagName === 'b' || node.tagName === 'strong') && !textContent(node).trim()) {
+      throw new Error(`Empty <${node.tagName}> element on ${routePath}.`);
+    }
+    if (node.tagName === 'img' && attribute(node, 'alt') === undefined) {
+      throw new Error(`Image missing alt text on ${routePath}.`);
+    }
+  });
+  if (!hasHeading) throw new Error(`Rendered page is missing an H1 on ${routePath}.`);
+  const root = getElement(document, (node) => node.tagName === 'div' && attribute(node, 'id') === 'root');
+  if (!root?.childNodes?.length) throw new Error(`Rendered page DOM is empty on ${routePath}.`);
+}
+
 function addStructuredData(document, data) {
   const head = getElement(document, (node) => node.tagName === 'head');
   const script = parseFragment(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`).childNodes[0];
@@ -209,6 +234,7 @@ try {
     addOrUpdateMeta(document, { name: 'twitter:description' }, {}, metadata.description ?? '');
     if (metadata.robots) addOrUpdateMeta(document, { name: 'robots' }, {}, metadata.robots);
     replaceRoot(document, markup, prerenderPaths.has(routePath));
+    assertRenderedDocument(document, routePath);
     const output = routePath === '/' ? path.join(outputDir, 'index.html') : path.join(outputDir, `${routePath.slice(1)}.html`);
     await mkdir(path.dirname(output), { recursive: true });
     await writeFile(output, serialize(document));
@@ -241,6 +267,7 @@ try {
   removeElement(notFoundDocument, (node) => node.tagName === 'meta' && attribute(node, 'property') === 'og:url');
   addOrUpdateMeta(notFoundDocument, { name: 'robots' }, {}, 'noindex,follow');
   replaceRoot(notFoundDocument, notFoundMarkup, true);
+  assertRenderedDocument(notFoundDocument, '/404');
   await writeFile(path.join(outputDir, '404.html'), serialize(notFoundDocument));
 
   const urls = sitemapRecords.map(({ loc, lastmod, changefreq }) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${changefreq ? `<changefreq>${changefreq}</changefreq>` : ''}</url>`).join('\n');

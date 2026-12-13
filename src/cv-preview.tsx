@@ -230,7 +230,7 @@ export function CVPreview({ document: doc, showControls = true, onPageCount, pap
             {doc.templateId === 'sidebar' ? (
               <div className="cv-sidebar-layout">
                 <aside className="cv-rail">
-                  {doc.showPhoto && profile.personal.photoDataUrl && <img className="cv-rail-photo" src={profile.personal.photoDataUrl} alt={`${fullName} profile`} />}
+                  {doc.showPhoto && profile.personal.photoDataUrl && <img className="cv-rail-photo" src={profile.personal.photoDataUrl} alt={fullName ? `Profile photo of ${fullName}` : 'Profile photo'} />}
                   {contacts.length > 0 && <div className="cv-rail-block"><h2>Contact</h2><div className="cv-rail-contacts">{contacts.map((contact, index) => <span key={`${contact.label}-${index}`}>{contact.href ? <a href={contact.href}>{contact.label}</a> : contact.label}</span>)}</div></div>}
                   {doc.sectionVisibility.skills && hasSectionContent('skills') && <div className="cv-rail-block"><h2>{SECTION_LABELS.skills}</h2><SectionContent keyName="skills" profile={profile} doc={doc} /></div>}
                   {doc.sectionVisibility.languages && hasSectionContent('languages') && <div className="cv-rail-block"><h2>{SECTION_LABELS.languages}</h2><SectionContent keyName="languages" profile={profile} doc={doc} /></div>}
@@ -250,7 +250,7 @@ export function CVPreview({ document: doc, showControls = true, onPageCount, pap
             ) : (
               <>
                 <header className="cv-personal-header">
-                  {doc.showPhoto && profile.personal.photoDataUrl && <img className="cv-photo" src={profile.personal.photoDataUrl} alt={`${fullName} profile`} />}
+                  {doc.showPhoto && profile.personal.photoDataUrl && <img className="cv-photo" src={profile.personal.photoDataUrl} alt={fullName ? `Profile photo of ${fullName}` : 'Profile photo'} />}
                   <div className="cv-personal-main">
                     <h1>{fullName || <span className="cv-placeholder">Your name</span>}</h1>
                     {profile.personal.headline && <p className="cv-headline">{profile.personal.headline}</p>}
