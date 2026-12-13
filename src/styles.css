@@ -888,6 +888,7 @@ img { max-width: 100%; }
 .maker-note { max-width: 760px; margin: 0 auto; padding: 28px 32px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-xs); }
 .maker-note h2 { margin: 8px 0 10px; font-family: var(--font-serif); font-size: clamp(25px, 3vw, 34px); font-weight: 500; letter-spacing: -0.025em; }
 .maker-note p { max-width: 620px; margin: 0 0 14px; color: var(--ink-soft); line-height: 1.7; }
+.maker-note .maker-note-reviewed { margin-bottom: 12px; color: var(--muted); font-size: 13px; }
 .maker-note .text-link { display: inline-flex; align-items: center; gap: 6px; }
 .last-cta-section { padding: 20px 0 90px; background: transparent; }
 .last-cta {

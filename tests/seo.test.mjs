@@ -41,11 +41,13 @@ test('GEO entity, authorship, and public contact details are explicit and consis
   const person = graph.find((item) => item['@id'] === 'https://www.pathcv.com/#person');
   assert.equal(org.founder['@id'], person['@id']);
   assert.equal(person.name, 'Muhammad Wasam');
-  assert.equal(org.contactPoint.email, site.match(/CONTACT_EMAIL = '([^']+)'/)?.[1]);
   assert.equal(org.contactPoint.telephone, site.match(/CONTACT_PHONE = '([^']+)'/)?.[1]);
-  assert.match(footer, /href=\{`mailto:\$\{CONTACT_EMAIL\}`\}/);
+  assert.equal(org.contactPoint.email, undefined, 'do not expose the email address site-wide in metadata');
+  assert.doesNotMatch(html, /wasamaliwaris@gmail\.com/);
+  assert.match(footer, /Questions or ideas\? <Link to="\/contact">Contact PathCV<\/Link>/);
   assert.match(landing, /A real person behind PathCV/);
   assert.match(landing, /Muhammad Wasam as a one-person project/);
+  assert.match(landing, /PathCV details last reviewed <time dateTime="2026-12">December 2026<\/time>/);
   assert.match(resources, /By <Link to="\/about" rel="author">Muhammad Wasam<\/Link>/);
   assert.match(resources, /#person/);
   assert.match(about, /Muhammad Wasam, based in Lahore, Pakistan/);
