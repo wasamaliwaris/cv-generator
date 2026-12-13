@@ -43,7 +43,7 @@ function PrintCV({ text }: { text: string }) {
 }
 
 export function AtsCheckerPage() {
-  usePageMeta({ title: 'Free ATS Score Checker — Check Your CV for ATS | PathCV', description: 'Check how readable your CV is and compare it with a job description. Get a real breakdown and practical next steps.', path: '/ats-checker' });
+  usePageMeta({ title: 'Free Instant ATS Score Checker | CV Score in Seconds | PathCV', description: 'Get a fast CV readability and job-match estimate, a clear score breakdown, and practical next steps from PathCV’s free ATS score checker.', path: '/ats-checker' });
   const { data } = useAppData();
   const [params] = useSearchParams();
   const requested = params.get('cv');
@@ -243,7 +243,7 @@ export function AtsCheckerPage() {
       <div className="ats-guide-intro">
         <div className="eyebrow">A PRACTICAL CV CHECK</div>
         <h2 id="ats-guide-heading">How to use an ATS CV score checker</h2>
-        <p>An applicant tracking system (ATS) helps employers collect and organize applications. This free ATS score checker looks at the CV text and document evidence it can read, then explains strengths and areas to improve. Add a job description when you want a role-specific comparison.</p>
+        <p>An applicant tracking system (ATS) helps employers collect and organize applications. This free ATS score checker looks at the CV text and document evidence it can read, then explains strengths and areas to improve. Add a job description when you want a role-specific comparison. Looking for a free ATS-friendly resume builder and score checker? Build or update a CV in the <Link to="/builder?new=1">CV builder</Link>, then return here to check its text.</p>
       </div>
       <div className="ats-guide-grid">
         <article><h3>Compare your CV with a job description</h3><p>Upload a supported file, paste your CV text, or choose a saved CV. Add the job title and description to see whether relevant skills and experience are clearly evidenced. The match is an estimate based on submitted content, not a score from the employer’s software.</p></article>

@@ -90,7 +90,7 @@ export const ARTICLES_B: Article[] = [
     excerpt: 'What engineering hiring managers scan for: impact-led bullets, a skills section that works, and projects that prove you ship.',
     category: 'By role',
     minutes: 8,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'Engineering hiring managers read CVs fast and skeptically. They are looking for evidence of shipped work, technical depth in the right areas, and impact you can explain under questioning. Buzzwords and twenty-item skill lists do not survive that filter — specifics do.',
       'These tips apply whether you are applying to startups, agencies, or large companies, and whether you write frontend, backend, mobile, or infrastructure code.',
@@ -135,6 +135,14 @@ export const ARTICLES_B: Article[] = [
           'Engineering CVs survive on clarity: single column, standard headings, reverse-chronological roles, consistent dates. Put your strongest material — usually experience, or projects for juniors — high on page one. One page under roughly five years of experience; two pages beyond that, with older roles condensed to a line or two.',
           'Skip photos, graphics, and proficiency bars. Nobody ever got hired for a five-star JavaScript icon, and parsers often mangle visual elements. Let the content carry the weight.',
         ],
+      },
+      {
+        heading: 'Best CV templates for software engineers in 2026: what to look for',
+        paragraphs: [
+          'The best CV templates for software engineers make technical experience easy to scan and keep the reading order predictable—not simply add more decoration. Choose a layout with standard headings, consistent dates, selectable text, and room for specific project outcomes.',
+          'Before sending an application, copy or preview the CV as plain text. Check that your name, contact details, experience, education, and skills appear in a sensible order. Keep recent roles focused on what you built, the scale or constraint, and the result you can explain in an interview.',
+        ],
+        tip: 'Compare templates with your real content, not a blank preview. A design is only useful if it helps a recruiter find the evidence for this role quickly.',
       },
       {
         heading: 'Open source and community signals',

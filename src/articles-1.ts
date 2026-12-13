@@ -3,11 +3,11 @@ import type { Article } from './resources';
 export const ARTICLES_A: Article[] = [
   {
     slug: 'tailor-cv-for-ats',
-    title: 'How to Tailor Your CV for ATS (Applicant Tracking Systems)',
-    excerpt: 'What hiring software actually does with your CV, which formatting survives parsing, and a 15-minute routine for tailoring every application — without myths or guarantees.',
+    title: 'How to Tailor a CV for ATS in 2026 – Free Step-by-Step Guide',
+    excerpt: 'Understand how hiring software reads a CV, which formatting survives parsing, and a practical 15-minute routine for tailoring each application.',
     category: 'Job search',
     minutes: 9,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'When you apply for a job online, your CV usually meets software before it meets a person. Applicant Tracking Systems — ATS for short — store applications, pull out key details, and help recruiters search and filter candidates.',
       'This guide explains what that software really does, which habits help your CV get read accurately, and how to tailor each application in about fifteen minutes. We will also clear up a few myths, because no layout choice can guarantee you pass any particular system.',
@@ -81,11 +81,11 @@ export const ARTICLES_A: Article[] = [
   },
   {
     slug: 'cv-vs-resume',
-    title: 'CV vs. Resume: What\u2019s the Difference?',
+    title: 'CV vs Resume: What\u2019s the Difference? (Simple Explanation)',
     excerpt: 'Length, content, and regional expectations explained — plus how to decide which one a job post is really asking for.',
     category: 'Basics',
     minutes: 6,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'People use “CV” and “resume” interchangeably, and half the time nobody minds. But the two documents have different traditions, and in some regions and industries the distinction matters. Here is a practical explanation without the pedantry.',
     ],
