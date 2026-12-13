@@ -97,7 +97,7 @@ export function ResourcesPage() {
 export function ArticlePage() {
   const { slug } = useParams();
   const article = getArticle(slug);
-  usePageMeta(article ? { title: `${article.title} \u2014 PathCV Guides`, description: article.excerpt, path: `/resources/${article.slug}` } : { title: 'Guide not found \u2014 PathCV', path: '/resources' });
+  usePageMeta(article ? { title: article.title, description: article.excerpt, path: `/resources/${article.slug}` } : { title: 'Guide not found \u2014 PathCV', path: '/resources' });
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
   const related = useMemo(() => (article ? relatedArticles(article) : []), [article]);
   const articleJsonLd = article ? {

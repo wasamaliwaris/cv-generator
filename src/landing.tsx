@@ -121,7 +121,7 @@ export function LandingPage() {
       if (openFileRef.current) openFileRef.current.value = '';
     }
   };
-  usePageMeta({ title: 'Free CV Builder \u2014 No Account, No Watermark | PathCV', description: 'Build a clean, ATS-friendly CV in minutes — free, no account, no watermark. 10 templates, free ATS checker and PDF download. Your data stays on your device.', path: '/' });
+  usePageMeta({ title: 'Free ATS-Friendly CV Builder | No Signup, No Watermark CV Maker', description: 'Build an ATS-friendly CV in minutes with a free ATS score checker, 10 free CV templates, no signup, and print-ready PDF export. Your data stays on your device.', path: '/' });
   return <main className="landing-page"><JsonLd data={homeJsonLd} />
     <section className="hero-section">
       <div className="hero-glow" aria-hidden="true" />
