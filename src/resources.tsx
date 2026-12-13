@@ -111,7 +111,7 @@ export function ResourcesPage() {
 export function ArticlePage() {
   const { slug } = useParams();
   const article = getArticle(slug);
-  usePageMeta(article ? { title: article.title, description: article.excerpt, path: `/resources/${article.slug}` } : { title: 'Guide not found \u2014 PathCV', path: '/resources' });
+  usePageMeta(article ? { title: article.title, description: article.excerpt, path: `/resources/${article.slug}` } : { title: 'Guide not found \u2014 PathCV', description: 'This guide could not be found. Browse all PathCV CV-writing and job-search guides.', path: '/resources', robots: 'noindex,follow' });
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
   const related = useMemo(() => (article ? relatedArticles(article) : []), [article]);
   const articleJsonLd = article ? {
