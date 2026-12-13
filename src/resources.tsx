@@ -52,7 +52,7 @@ function articleUpdatedMonth(article: Article) {
 
 function ArticleMeta({ article, light = false }: { article: Article; light?: boolean }) {
   const updatedMonth = articleUpdatedMonth(article);
-  return <div className={`article-meta ${light ? 'article-meta-light' : ''}`}><span>By PathCV Editorial Team</span><span><BookOpen size={13} /> {article.category}</span><span><Clock3 size={13} /> {article.minutes} min read</span><span>Updated <time dateTime={updatedMonth}>{article.updated}</time></span></div>;
+  return <div className={`article-meta ${light ? 'article-meta-light' : ''}`}><span>By <Link to="/about" rel="author">Muhammad Wasam</Link></span><span><BookOpen size={13} /> {article.category}</span><span><Clock3 size={13} /> {article.minutes} min read</span><span>Updated <time dateTime={updatedMonth}>{article.updated}</time></span></div>;
 }
 
 function ArticleShare({ article }: { article: Article }) {
@@ -121,7 +121,7 @@ export function ArticlePage() {
     headline: article.title,
     description: article.excerpt,
     dateModified: articleUpdatedMonth(article),
-    author: { '@id': `${SITE_URL}/#organization` },
+    author: { '@id': `${SITE_URL}/#person` },
     publisher: { '@id': `${SITE_URL}/#organization` },
     mainEntityOfPage: `${SITE_URL}/resources/${article.slug}`,
     image: `${SITE_URL}/og-image.png`,

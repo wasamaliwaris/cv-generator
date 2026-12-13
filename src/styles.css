@@ -884,6 +884,11 @@ img { max-width: 100%; }
 .faq-list details[open] summary::after { content: "−"; background: var(--teal); border-color: var(--teal); color: #fff; }
 .faq-list details p { margin: 0 40px 20px 0; color: #61757a; font-size: 13px; line-height: 1.7; }
 
+.maker-note-section { padding: 28px 0 56px; }
+.maker-note { max-width: 760px; margin: 0 auto; padding: 28px 32px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-xs); }
+.maker-note h2 { margin: 8px 0 10px; font-family: var(--font-serif); font-size: clamp(25px, 3vw, 34px); font-weight: 500; letter-spacing: -0.025em; }
+.maker-note p { max-width: 620px; margin: 0 0 14px; color: var(--ink-soft); line-height: 1.7; }
+.maker-note .text-link { display: inline-flex; align-items: center; gap: 6px; }
 .last-cta-section { padding: 20px 0 90px; background: transparent; }
 .last-cta {
   position: relative;
@@ -2465,6 +2470,9 @@ html { scrollbar-color: #8fb3a6 transparent; }
 
 .footer-inner { grid-template-columns: 1.25fr 1.75fr; gap: 56px; padding: 54px 0 36px; align-items: start; }
 .footer-brand p { max-width: 320px; line-height: 1.65; }
+.footer-brand .footer-contact { margin-top: 8px; }
+.footer-contact a { color: #d2e3ec; text-decoration: underline; text-underline-offset: 3px; }
+.footer-contact a:hover { color: #fff; }
 .footer-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0 41px; }
 .footer-badge {
   padding: 5px 12px;

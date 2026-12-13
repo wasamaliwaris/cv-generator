@@ -2,7 +2,7 @@
 
 > PathCV is a free, browser-based CV builder with ten templates, a basic ATS score checker, and print-ready PDF export. No account is required.
 
-PathCV is an English-language tool. CV drafts and profile details in the builder are stored in the visitor's browser on their device. The ATS checker processes information submitted for analysis; read the privacy page for details. ATS scores are guidance only and do not guarantee an employer's screening or hiring outcome.
+PathCV is an English-language tool, independently built and maintained by Muhammad Wasam. CV drafts and profile details in the builder are stored in the visitor's browser on their device. The ATS checker processes information submitted for analysis; read the privacy page for details. ATS scores are guidance only and do not guarantee an employer's screening or hiring outcome. For the creator's story and contact options, see the About and Contact pages.
 
 ## Tools
 - [Free CV builder](https://www.pathcv.com/builder): Create and edit a CV, choose a template, and print or save it as a PDF.
