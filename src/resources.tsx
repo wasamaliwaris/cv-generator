@@ -55,6 +55,20 @@ function ArticleMeta({ article, light = false }: { article: Article; light?: boo
   return <div className={`article-meta ${light ? 'article-meta-light' : ''}`}><span>By PathCV Editorial Team</span><span><BookOpen size={13} /> {article.category}</span><span><Clock3 size={13} /> {article.minutes} min read</span><span>Updated <time dateTime={updatedMonth}>{article.updated}</time></span></div>;
 }
 
+function ArticleShare({ article }: { article: Article }) {
+  const url = `${SITE_URL}/resources/${article.slug}`;
+  const encodedUrl = encodeURIComponent(url);
+  const encodedTitle = encodeURIComponent(article.title);
+  return <section className="article-share" aria-labelledby="article-share-heading">
+    <div><h2 id="article-share-heading">Share this guide</h2><p>Help someone find practical, evidence-based CV advice.</p></div>
+    <div className="article-share-links">
+      <a href={`https://www.reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`} target="_blank" rel="noopener noreferrer">Reddit</a>
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={`https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer">X</a>
+    </div>
+  </section>;
+}
+
 function ArticleArt({ slug }: { slug: string }) {
   let hash = 0;
   for (let i = 0; i < slug.length; i++) hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
@@ -126,6 +140,7 @@ export function ArticlePage() {
       {article.sections.map((section, index) => <section key={section.heading} id={`sec-${index + 1}`}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, p) => <p key={p}>{paragraph}</p>)}{section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}{section.tip && <aside className="article-tip"><strong>Tip.</strong> {section.tip}</aside>}</section>)}
       {article.closing.map((paragraph, index) => <p key={`closing-${index}`}><em>{paragraph}</em></p>)}
     </div>
+    <ArticleShare article={article} />
     <section className="article-cta"><div><h2>Put this guide to work.</h2><p>Build a tailored CV with ten templates, a plain-text check, and free PDF export.</p></div><div className="article-cta-actions"><Link to="/builder?new=1" className="button button-primary button-large">Create my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse templates</Link></div></section>
     <section className="related-section"><div className="section-heading-row"><h2>Keep reading.</h2><Link to="/resources" className="arrow-link">All guides <ArrowRight size={16} /></Link></div><div className="resource-grid">{related.map((item) => <ResourceCard key={item.slug} article={item} />)}</div></section>
     <p className="article-back"><Link to="/resources"><ArrowLeft size={15} /> Back to all guides & articles</Link></p>
