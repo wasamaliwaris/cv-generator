@@ -133,7 +133,7 @@ export function LandingPage() {
           <div className="hero-overline"><span className="overline-rule" />YOUR WORK, YOUR WAY</div>
           <h1>Build a free CV,<br /><em>your way.</em></h1>
           <p className="hero-subtitle">Build a free CV your way: tailor your experience, preview the design, and download a professional PDF right in your browser.</p>
-          <div className="hero-actions"><Link to="/builder?new=1" className="button button-primary button-large">Create my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse templates</Link></div>
+          <div className="hero-actions"><Link to="/builder?new=1" rel="nofollow" className="button button-primary button-large">Create my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse templates</Link></div>
           <Link to="/ats-checker" className="arrow-link landing-ats-link">Check my ATS score <ArrowRight size={15} /></Link>
           <p className="hero-promise"><ShieldCheck size={15} />{message('promise')}</p>
           <button type="button" className="resume-card hero-open-cv" disabled={openingFile} onClick={() => openFileRef.current?.click()}>
@@ -183,7 +183,7 @@ export function LandingPage() {
 
     <section className="features-section section-space"><div className="page-width"><Reveal><div className="eyebrow">BUILT AROUND YOUR CHOICES</div></Reveal><Reveal delay={80}><div className="section-heading-row feature-heading"><h2>Useful, not complicated.</h2><p>No hidden steps or surprise gates. Just the parts that help you make a document that feels like yours.</p></div></Reveal><div className="feature-grid">{features.map((feature, i) => <Reveal key={feature.title} delay={(i % 4) * 80}><article className="feature-card"><span className="feature-icon">{feature.icon}</span><h3>{feature.title}</h3><p>{feature.text}</p></article></Reveal>)}</div></div></section>
 
-    <section className="personas-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">MADE FOR EVERY STAGE</div><h2>Start as <em>yourself.</em></h2></div><Link to="/express" className="arrow-link">Try Express mode <ArrowRight size={16} /></Link></div></Reveal><div className="personas-grid">{personas.map((persona, i) => <Reveal key={persona.kit} delay={(i % 3) * 90}><Link className="persona-card" to={`/express?kit=${persona.kit}`}><span className="persona-icon">{persona.icon}</span><div><strong>{persona.title}</strong><p>{persona.text}</p></div><span className="persona-go"><ArrowRight size={16} /></span></Link></Reveal>)}</div></div></section>
+    <section className="personas-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">MADE FOR EVERY STAGE</div><h2>Start as <em>yourself.</em></h2></div><Link to="/express" className="arrow-link">Try Express mode <ArrowRight size={16} /></Link></div></Reveal><div className="personas-grid">{personas.map((persona, i) => <Reveal key={persona.kit} delay={(i % 3) * 90}><Link className="persona-card" to={`/express?kit=${persona.kit}`} rel="nofollow"><span className="persona-icon">{persona.icon}</span><div><strong>{persona.title}</strong><p>{persona.text}</p></div><span className="persona-go"><ArrowRight size={16} /></span></Link></Reveal>)}</div></div></section>
 
     <section className="templates-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">TEN WAYS TO FRAME IT</div><h2>10 free CV templates.<br /><em>Make one yours.</em></h2></div><Link to="/templates" className="arrow-link">See all templates <ArrowRight size={16} /></Link></div></Reveal><div className="landing-templates-grid">{TEMPLATE_ORDER.map((id, i) => <Reveal key={id} delay={i * 90}><LandingTemplateCard id={id} /></Reveal>)}</div><Reveal><p className="sample-disclaimer"><Info size={14} /> Template thumbnails are layout illustrations. Your own content stays editable and is not shared.</p></Reveal></div></section>
 
@@ -193,7 +193,7 @@ export function LandingPage() {
 
     <section className="last-cta-section"><div className="page-width"><Reveal><div className="last-cta">
       <div className="last-cta-copy"><div className="eyebrow">READY WHEN YOU ARE</div><h2>Your next role starts with a clear CV.</h2><p>Build it free, keep every version, and download a polished PDF — no signup, no watermark.</p></div>
-      <div className="last-cta-actions"><Link to="/builder?new=1" className="button button-light button-large">Create my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse templates</Link></div>
+      <div className="last-cta-actions"><Link to="/builder?new=1" rel="nofollow" className="button button-light button-large">Create my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse templates</Link></div>
     </div></Reveal></div></section>
 
   </main>;
