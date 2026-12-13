@@ -25,14 +25,25 @@ test('LLM discovery file describes PathCV accurately and links to existing canon
   }
 });
 
-test('homepage title includes the target phrase at the recommended length', async () => {
-  const html = await read('../index.html');
-  const landing = await read('../src/landing.tsx');
+test('resume and ATS keywords appear naturally on their relevant pages', async () => {
+  const [html, landing, pages, ats] = await Promise.all([
+    read('../index.html'),
+    read('../src/landing.tsx'),
+    read('../src/pages.tsx'),
+    read('../src/ats-checker.tsx'),
+  ]);
   const title = html.match(/<title>(.*?)<\/title>/)?.[1]?.replaceAll('&amp;', '&');
   assert.ok(title, 'homepage title should be present');
-  assert.match(title, /Build a Free CV/);
+  assert.equal(title, 'Free CV & Resume Builder | ATS Score Checker | PathCV');
   assert.ok(title.length >= 50 && title.length <= 60, `title should be 50–60 characters, got ${title.length}`);
-  assert.match(landing, /title: 'Build a Free CV & ATS Score Checker \| 10 Templates \| PathCV'/);
+  assert.match(landing, /<h1>Build a free CV or resume,/);
+  assert.match(landing, /free ATS resume checker/);
+  assert.match(landing, /10 free CV &amp; resume templates/);
+  assert.match(landing, /Build my CV or resume/);
+  assert.match(landing, /free resume maker/);
+  assert.match(landing, /title: 'Free CV & Resume Builder \| ATS Score Checker \| PathCV'/);
+  assert.match(pages, /10 Free CV & Resume Templates \| ATS-Friendly \| PathCV/);
+  assert.match(ats, /Free ATS Resume Checker \| CV Score in Seconds \| PathCV/);
 });
 
 test('GEO entity, authorship, and public contact details are explicit and consistent', async () => {
