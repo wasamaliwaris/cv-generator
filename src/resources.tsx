@@ -107,8 +107,8 @@ export function ArticlePage() {
     headline: article.title,
     description: article.excerpt,
     dateModified: articleUpdatedMonth(article),
-    author: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'PathCV', url: SITE_URL },
-    publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'PathCV', logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` } },
+    author: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
     mainEntityOfPage: `${SITE_URL}/resources/${article.slug}`,
     image: `${SITE_URL}/og-image.png`,
   } : null;
