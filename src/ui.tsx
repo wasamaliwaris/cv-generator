@@ -77,7 +77,7 @@ export function SocialLinks({ className = '' }: { className?: string }) {
   ];
   return (
     <div className={`social-links${className ? ` ${className}` : ''}`}>
-      {links.map(({ href, label, cls, img }) => <a key={label} className={`social-link ${cls}`} href={href} target="_blank" rel="me noopener noreferrer" aria-label={`PathCV on ${label}`} title={label}><img src={img} alt="" aria-hidden="true" /></a>)}
+      {links.map(({ href, label, cls, img }) => <a key={label} className={`social-link ${cls}`} href={href} target="_blank" rel="me noopener noreferrer" title={label}><img src={img} alt={`PathCV on ${label}`} /></a>)}
     </div>
   );
 }
