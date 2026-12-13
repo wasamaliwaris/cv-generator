@@ -63,16 +63,44 @@ export function TemplateMini({ id, fictional = false }: { id: TemplateId; fictio
   </div>;
 }
 
+const homeFaqs = [
+  {
+    question: 'Is PathCV really free?',
+    answer: 'Yes. The CV builder, all ten templates, Express mode, PDF export, and basic ATS checks are free. You can use the main tools without signing up or paying for a download.',
+  },
+  {
+    question: 'Do I need an account?',
+    answer: 'No account is required. Your profile and CV drafts are stored in this browser on this device, not synced to an account. Export a JSON backup before changing browsers or clearing site data.',
+  },
+  {
+    question: 'Can I start from a CV I already have?',
+    answer: 'Choose Browse a CV on the homepage and select a supported PDF, Word, or text file. PathCV reads it in your browser and turns recognized content into an editable draft; review the imported details before sending.',
+  },
+  {
+    question: 'How do I save my CV as a PDF?',
+    answer: 'Open the Review step in the builder and choose Download PDF to open your browser’s print dialog. Select Save as PDF, check the paper size and margins, and inspect the saved file before applying.',
+  },
+  {
+    question: 'Will my CV pass every ATS?',
+    answer: 'No. Employer systems and hiring processes differ, and neither a template nor a score can promise screening or job outcomes. Use standard section headings, include only skills you genuinely have, and treat the plain-text check as a guide.',
+  },
+  {
+    question: 'Does PathCV translate my CV?',
+    answer: 'No. PathCV’s interface is English in this version and it does not translate your CV. Edit and proofread translated content yourself so your qualifications and intended meaning stay accurate.',
+  },
+  {
+    question: 'Which template should I choose?',
+    answer: 'For a straightforward, text-first layout, start with a simple one-column design and keep contact details and section headings in the main body. Follow the employer’s file instructions and review the exported PDF.',
+  },
+];
+
 const homeJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'PathCV', url: SITE_URL, publisher: { '@id': `${SITE_URL}/#organization` } },
-    { '@type': 'FAQPage', mainEntity: [
-      { '@type': 'Question', name: 'Is PathCV really free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Building, all ten templates, the builder’s print-to-PDF flow, and basic ATS checks are free.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No account is needed. Builder drafts stay in this browser; the ATS checker sends only the CV and optional job details you submit for analysis.' } },
-      { '@type': 'Question', name: 'Does PathCV translate my CV?', acceptedAnswer: { '@type': 'Answer', text: 'No. The interface is prepared for future localization, but your CV content is not automatically translated.' } },
-      { '@type': 'Question', name: 'Will my CV pass every ATS?', acceptedAnswer: { '@type': 'Answer', text: 'No tool can guarantee that. The layouts are designed to be straightforward and readable, but outcomes vary.' } },
-    ] },
+    { '@type': 'FAQPage', mainEntity: homeFaqs.map(({ question, answer }) => ({
+      '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+    })) },
   ],
 };
 
@@ -121,7 +149,7 @@ export function LandingPage() {
       if (openFileRef.current) openFileRef.current.value = '';
     }
   };
-  usePageMeta({ title: 'Free CV Builder & 10 Templates | PathCV', description: 'Build an ATS-friendly CV in minutes with a free ATS score checker, 10 free CV templates, no signup, and print-ready PDF export. Your data stays on your device.', path: '/' });
+  usePageMeta({ title: 'Free CV Builder & ATS Score Checker | 10 Templates | PathCV', description: 'Build a free CV with 10 templates, a free ATS score checker, and print-ready PDF export. No signup—tailor it in minutes and keep your data on your device.', path: '/' });
   return <main className="landing-page"><JsonLd data={homeJsonLd} />
     <section className="hero-section">
       <div className="hero-glow" aria-hidden="true" />
@@ -189,7 +217,7 @@ export function LandingPage() {
 
     <section className="advice-section section-space"><div className="page-width advice-layout"><Reveal><div className="advice-intro"><div className="eyebrow">A FEW GOOD HABITS</div><h2>Make the reader’s next step easy.</h2><p>A CV cannot promise an outcome. Clear choices can help someone understand your experience.</p><Link to="/help" className="text-link">Read the practical FAQs <ArrowRight size={15} /></Link></div></Reveal><div className="advice-list">{advice.map(([title, body], index) => <Reveal key={title} delay={(index % 2) * 90}><article><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{body}</p></div></article></Reveal>)}</div></div></section>
 
-    <section className="faq-section section-space"><div className="page-width faq-layout"><Reveal><div><div className="eyebrow">GOOD TO KNOW</div><h2>Small answers,<br /><em>no fine print.</em></h2><Link to="/help" className="arrow-link">Browse FAQs <ArrowRight size={16} /></Link><Link to="/resources" className="arrow-link">Explore CV-writing guides <ArrowRight size={16} /></Link></div></Reveal><Reveal delay={120}><div className="faq-list"><details><summary>Is PathCV really free?</summary><p>Yes. Building, all ten templates, the builder’s print-to-PDF flow, and basic ATS checks are free.</p></details><details><summary>Do I need an account?</summary><p>No account is needed. Builder drafts stay in this browser; the ATS checker sends only the CV and optional job details you submit for analysis.</p></details><details><summary>Does PathCV translate my CV?</summary><p>No. The interface is prepared for future localization, but your CV content is not automatically translated.</p></details><details><summary>Will my CV pass every ATS?</summary><p>No tool can guarantee that. The layouts are designed to be straightforward and readable, but outcomes vary. <Link to="/resources/tailor-cv-for-ats">Read our ATS guide</Link>.</p></details></div></Reveal></div></section>
+    <section className="faq-section section-space"><div className="page-width faq-layout"><Reveal><div><div className="eyebrow">GOOD TO KNOW</div><h2>Small answers,<br /><em>no fine print.</em></h2><Link to="/help" className="arrow-link">Browse FAQs <ArrowRight size={16} /></Link><Link to="/resources" className="arrow-link">Explore CV-writing guides <ArrowRight size={16} /></Link></div></Reveal><Reveal delay={120}><div className="faq-list">{homeFaqs.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}{question === 'Will my CV pass every ATS?' && <> <Link to="/resources/tailor-cv-for-ats">Read the ATS tailoring guide</Link>.</>}</p></details>)}</div></Reveal></div></section>
 
     <section className="last-cta-section"><div className="page-width"><Reveal><div className="last-cta">
       <div className="last-cta-copy"><div className="eyebrow">READY WHEN YOU ARE</div><h2>Your next role starts with a clear CV.</h2><p>Build it free, keep every version, and download a polished PDF — no signup, no watermark.</p></div>
