@@ -1,0 +1,222 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { PassThrough } from 'node:stream';
+import React from 'react';
+import { renderToPipeableStream } from 'react-dom/server';
+import { createServer } from 'vite';
+import { parse, parseFragment, serialize } from 'parse5';
+const SITE_URL = 'https://www.pathcv.com';
+
+const rootDir = process.cwd();
+const outputDir = path.join(rootDir, 'dist');
+const template = await readFile(path.join(outputDir, 'index.html'), 'utf8');
+const vite = await createServer({
+  configFile: path.join(rootDir, 'vite.config.ts'),
+  mode: 'production',
+  appType: 'custom',
+  logLevel: 'error',
+  server: { middlewareMode: true },
+  resolve: {
+    conditions: ['module', 'import', 'browser'],
+    alias: [{ find: 'react-router-dom', replacement: path.join(rootDir, 'node_modules/react-router-dom/dist/index.mjs') }],
+  },
+  optimizeDeps: { noDiscovery: true, include: [] },
+});
+
+function visit(node, callback) {
+  if (callback(node) === false) return;
+  for (const child of node.childNodes ?? []) visit(child, callback);
+  if (node.content) visit(node.content, callback);
+}
+
+function getElement(root, predicate) {
+  let found;
+  visit(root, (node) => {
+    if (node.tagName && predicate(node)) {
+      found = node;
+      return false;
+    }
+  });
+  return found;
+}
+
+function attribute(element, name) {
+  return element.attrs?.find((item) => item.name === name)?.value;
+}
+
+function setAttribute(element, name, value) {
+  element.attrs ??= [];
+  const existing = element.attrs.find((item) => item.name === name);
+  if (existing) existing.value = value;
+  else element.attrs.push({ name, value });
+}
+
+function addOrUpdateMeta(document, selector, attrs, content) {
+  const head = getElement(document, (node) => node.tagName === 'head');
+  let element = getElement(head, (node) => node.tagName === 'meta' && Object.entries(selector).every(([key, value]) => attribute(node, key) === value));
+  if (!element) {
+    element = { nodeName: 'meta', tagName: 'meta', attrs: [], namespaceURI: 'http://www.w3.org/1999/xhtml', childNodes: [], parentNode: head };
+    for (const [key, value] of Object.entries(selector)) setAttribute(element, key, value);
+    head.childNodes.push(element);
+  }
+  for (const [key, value] of Object.entries(attrs)) setAttribute(element, key, value);
+  setAttribute(element, 'content', content);
+}
+
+function addOrUpdateCanonical(document, href) {
+  const head = getElement(document, (node) => node.tagName === 'head');
+  let element = getElement(head, (node) => node.tagName === 'link' && attribute(node, 'rel') === 'canonical');
+  if (!element) {
+    element = { nodeName: 'link', tagName: 'link', attrs: [], namespaceURI: 'http://www.w3.org/1999/xhtml', childNodes: [], parentNode: head };
+    setAttribute(element, 'rel', 'canonical');
+    head.childNodes.push(element);
+  }
+  setAttribute(element, 'href', href);
+}
+
+function removeElement(document, predicate) {
+  visit(document, (node) => {
+    if (!node.tagName || !predicate(node)) return;
+    const siblings = node.parentNode?.childNodes;
+    const index = siblings?.indexOf(node) ?? -1;
+    if (index >= 0) siblings.splice(index, 1);
+    return false;
+  });
+}
+
+function addStructuredData(document, data) {
+  const head = getElement(document, (node) => node.tagName === 'head');
+  const script = parseFragment(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`).childNodes[0];
+  script.parentNode = head;
+  head.childNodes.push(script);
+}
+
+function setTitle(document, title) {
+  const element = getElement(document, (node) => node.tagName === 'title');
+  element.childNodes = [{ nodeName: '#text', value: title, parentNode: element }];
+}
+
+function replaceRoot(document, html, hydrate) {
+  const root = getElement(document, (node) => node.tagName === 'div' && attribute(node, 'id') === 'root');
+  root.childNodes = parseFragment(html).childNodes;
+  for (const child of root.childNodes) child.parentNode = root;
+  setAttribute(root, 'data-hydrate', hydrate ? 'true' : 'false');
+}
+
+function render(element) {
+  return new Promise((resolve, reject) => {
+    let html = '';
+    const destination = new PassThrough();
+    destination.setEncoding('utf8');
+    destination.on('data', (chunk) => { html += chunk; });
+    destination.on('end', () => resolve(html));
+    destination.on('error', reject);
+    let controller;
+    let settled = false;
+    const timeout = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      controller?.abort();
+      reject(new Error('Timed out while prerendering a route.'));
+    }, 30_000);
+    controller = renderToPipeableStream(element, {
+      onAllReady() {
+        if (settled) return;
+        controller.pipe(destination);
+      },
+      onError(error) {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timeout);
+          reject(error);
+        }
+      },
+      onShellError(error) {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timeout);
+          reject(error);
+        }
+      },
+    });
+    destination.on('end', () => { settled = true; clearTimeout(timeout); });
+  });
+}
+
+function validMonth(value) {
+  const match = value?.match(/^([A-Za-z]+) (\d{4})$/);
+  if (!match) return null;
+  const months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  const month = months.indexOf(match[1].toLowerCase());
+  return month < 0 ? null : `${match[2]}-${String(month + 1).padStart(2, '0')}`;
+}
+
+try {
+  const [{ default: App }, { PageMetadataProvider }, { ARTICLES }] = await Promise.all([
+    vite.ssrLoadModule('/src/App.tsx'),
+    vite.ssrLoadModule('/src/ui.tsx'),
+    vite.ssrLoadModule('/src/resources.tsx'),
+  ]);
+
+  const articlePaths = ARTICLES.map((article) => `/resources/${article.slug}`);
+  const paths = [
+    '/', '/ats-checker', '/builder', '/express', '/templates', '/profile', '/my-cvs',
+    '/cover-letter', '/help', '/privacy', '/terms', '/about', '/contact', '/resources',
+    ...articlePaths,
+  ];
+  const sitemapRecords = [];
+  const prerenderPaths = new Set(['/', '/templates', '/help', '/privacy', '/terms', '/about', '/contact', '/resources', ...articlePaths]);
+
+  for (const routePath of paths) {
+    const collector = {};
+    const app = React.createElement(PageMetadataProvider, { collector }, React.createElement(App, { staticLocation: routePath }));
+    const markup = await render(app);
+    const metadata = collector.current;
+    if (!metadata || metadata.path !== routePath) {
+      throw new Error(`Page metadata was not collected correctly for ${routePath}.`);
+    }
+
+    const document = parse(template);
+    const canonical = `${SITE_URL}${metadata.path}`;
+    setTitle(document, metadata.title);
+    addOrUpdateMeta(document, { name: 'description' }, {}, metadata.description ?? '');
+    addOrUpdateCanonical(document, canonical);
+    addOrUpdateMeta(document, { property: 'og:title' }, {}, metadata.title);
+    addOrUpdateMeta(document, { property: 'og:description' }, {}, metadata.description ?? '');
+    addOrUpdateMeta(document, { property: 'og:url' }, {}, canonical);
+    addOrUpdateMeta(document, { name: 'twitter:title' }, {}, metadata.title);
+    addOrUpdateMeta(document, { name: 'twitter:description' }, {}, metadata.description ?? '');
+    if (metadata.robots) addOrUpdateMeta(document, { name: 'robots' }, {}, metadata.robots);
+    replaceRoot(document, markup, prerenderPaths.has(routePath));
+    const output = routePath === '/' ? path.join(outputDir, 'index.html') : path.join(outputDir, `${routePath.slice(1)}.html`);
+    await mkdir(path.dirname(output), { recursive: true });
+    await writeFile(output, serialize(document));
+
+    if (!metadata.robots?.includes('noindex')) {
+      const article = ARTICLES.find((item) => routePath === `/resources/${item.slug}`);
+      const lastmod = article ? validMonth(article.updated) : null;
+      sitemapRecords.push({ loc: canonical, ...(lastmod ? { lastmod } : {}) });
+    }
+  }
+
+  const notFoundCollector = {};
+  const notFound = React.createElement(PageMetadataProvider, { collector: notFoundCollector }, React.createElement(App, { staticLocation: '/__pathcv_not_found__' }));
+  const notFoundMarkup = await render(notFound);
+  const notFoundDocument = parse(template);
+  setTitle(notFoundDocument, 'Page not found — PathCV');
+  removeElement(notFoundDocument, (node) => node.tagName === 'link' && attribute(node, 'rel') === 'canonical');
+  removeElement(notFoundDocument, (node) => node.tagName === 'meta' && attribute(node, 'property') === 'og:url');
+  addOrUpdateMeta(notFoundDocument, { name: 'robots' }, {}, 'noindex,follow');
+  replaceRoot(notFoundDocument, notFoundMarkup, true);
+  await writeFile(path.join(outputDir, '404.html'), serialize(notFoundDocument));
+
+  const urls = sitemapRecords.map(({ loc, lastmod }) => `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`).join('\n');
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  await Promise.all([
+    writeFile(path.join(outputDir, 'sitemap.xml'), sitemap),
+    writeFile(path.join(rootDir, 'public/sitemap.xml'), sitemap),
+  ]);
+  console.log(`Prerendered ${paths.length} routes and added ${sitemapRecords.length} indexable URLs to sitemap.xml.`);
+} finally {
+  await vite.close();
+}

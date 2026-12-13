@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { Moon } from 'lucide-react';
 
 export type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'pathcv-theme';
 
 function initialTheme(): Theme {
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
@@ -51,13 +52,12 @@ export function useTheme(): ThemeContextValue {
 }
 
 export function ThemeToggle() {
-  const { theme, toggle } = useTheme();
-  const dark = theme === 'dark';
-  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  const { toggle } = useTheme();
+  const label = 'Toggle light and dark theme';
   return (
-    <button type="button" className="theme-toggle" onClick={toggle} aria-label={label} aria-pressed={dark} title={label}>
-      {dark ? <Sun size={18} /> : <Moon size={18} />}
-      <span className="theme-toggle-label" aria-hidden="true">{dark ? 'Light mode' : 'Dark mode'}</span>
+    <button type="button" className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
+      <Moon size={18} />
+      <span className="theme-toggle-label" aria-hidden="true">Theme</span>
     </button>
   );
 }

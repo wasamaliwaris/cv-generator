@@ -43,8 +43,16 @@ export function relatedArticles(article: Article, count = 3): Article[] {
   return [...sameCategory, ...rest].slice(0, count);
 }
 
+function articleUpdatedMonth(article: Article) {
+  const match = article.updated.match(/^([A-Za-z]+) (\d{4})$/);
+  if (!match) return undefined;
+  const month = new Date(`${match[1]} 1, ${match[2]}`).getMonth() + 1;
+  return `${match[2]}-${String(month).padStart(2, '0')}`;
+}
+
 function ArticleMeta({ article, light = false }: { article: Article; light?: boolean }) {
-  return <div className={`article-meta ${light ? 'article-meta-light' : ''}`}><span>By PathCV Editorial Team</span><span><BookOpen size={13} /> {article.category}</span><span><Clock3 size={13} /> {article.minutes} min read</span><span>Updated {article.updated}</span></div>;
+  const updatedMonth = articleUpdatedMonth(article);
+  return <div className={`article-meta ${light ? 'article-meta-light' : ''}`}><span>By PathCV Editorial Team</span><span><BookOpen size={13} /> {article.category}</span><span><Clock3 size={13} /> {article.minutes} min read</span><span>Updated <time dateTime={updatedMonth}>{article.updated}</time></span></div>;
 }
 
 function ArticleArt({ slug }: { slug: string }) {
@@ -95,12 +103,11 @@ export function ArticlePage() {
   const articleJsonLd = article ? {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${SITE_URL}/resources/${article.slug}#article`,
     headline: article.title,
     description: article.excerpt,
-    author: { '@type': 'Organization', name: 'PathCV', url: SITE_URL },
-    publisher: { '@type': 'Organization', name: 'PathCV', logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` } },
-    datePublished: '2026-10-01',
-    dateModified: '2026-10-21',
+    author: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'PathCV', url: SITE_URL },
+    publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'PathCV', logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` } },
     mainEntityOfPage: `${SITE_URL}/resources/${article.slug}`,
     image: `${SITE_URL}/og-image.png`,
   } : null;

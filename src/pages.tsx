@@ -1,4 +1,4 @@
-import { removeAtsScore, savedAtsScores, subscribeAtsScores } from './ats-storage';
+import { EMPTY_SAVED_ATS_SCORES, removeAtsScore, savedAtsScores, subscribeAtsScores } from './ats-storage';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Copy, FilePlus2, FolderOpen, Heart, Mail, Pencil, Send, ShieldCheck, Trash2 } from 'lucide-react';
@@ -78,7 +78,7 @@ export function PrivacyPage() {
 }
 
 export function ProfilePage() {
-  usePageMeta({ title: 'Your Career Profile \u2014 PathCV', description: 'Keep reusable career details in one private local profile, ready for every future CV version.', path: '/profile' });
+  usePageMeta({ title: 'Your Career Profile \u2014 PathCV', description: 'Keep reusable career details in one private local profile, ready for every future CV version.', path: '/profile', robots: 'noindex,follow' });
   const { data, updateProfile, saveState } = useAppData();
   const profile = data.profile;
   const sectionNames = ['Personal details', 'Profile summary', 'Work experience', 'Education and training', 'Skills', 'Languages', 'Additional sections'];
@@ -102,10 +102,10 @@ function formatUpdated(value: string) {
 }
 
 export function MyCVsPage() {
-  usePageMeta({ title: 'My Saved CVs \u2014 PathCV', description: 'Open, duplicate, rename, and manage the CV versions saved privately in this browser.', path: '/my-cvs' });
+  usePageMeta({ title: 'My Saved CVs \u2014 PathCV', description: 'Open, duplicate, rename, and manage the CV versions saved privately in this browser.', path: '/my-cvs', robots: 'noindex,follow' });
   const { data, setData, saveState } = useAppData();
   const navigate = useNavigate();
-  const scores = useSyncExternalStore(subscribeAtsScores, savedAtsScores);
+  const scores = useSyncExternalStore(subscribeAtsScores, savedAtsScores, () => EMPTY_SAVED_ATS_SCORES);
   const [scoreError, setScoreError] = useState('');
   const { hash } = useLocation();
   useEffect(() => { if (hash === '#ats-scores') requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView()); }, [hash]);
