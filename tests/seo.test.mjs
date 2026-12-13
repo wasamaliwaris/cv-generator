@@ -24,3 +24,29 @@ test('LLM discovery file describes PathCV accurately and links to existing canon
     assert.ok(sitemap.includes(`https://www.pathcv.com${url}`), `PathCV route ${url} should exist in the sitemap`);
   }
 });
+
+test('GEO entity, authorship, and public contact details are explicit and consistent', async () => {
+  const [html, footer, landing, resources, about, site] = await Promise.all([
+    read('../index.html'),
+    read('../src/ui.tsx'),
+    read('../src/landing.tsx'),
+    read('../src/resources.tsx'),
+    read('../src/pages.tsx'),
+    read('../src/site.ts'),
+  ]);
+  const schemaText = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(schemaText, 'site shell should provide structured data');
+  const graph = JSON.parse(schemaText)['@graph'];
+  const org = graph.find((item) => item['@id'] === 'https://www.pathcv.com/#organization');
+  const person = graph.find((item) => item['@id'] === 'https://www.pathcv.com/#person');
+  assert.equal(org.founder['@id'], person['@id']);
+  assert.equal(person.name, 'Muhammad Wasam');
+  assert.equal(org.contactPoint.email, site.match(/CONTACT_EMAIL = '([^']+)'/)?.[1]);
+  assert.equal(org.contactPoint.telephone, site.match(/CONTACT_PHONE = '([^']+)'/)?.[1]);
+  assert.match(footer, /href=\{`mailto:\$\{CONTACT_EMAIL\}`\}/);
+  assert.match(landing, /A real person behind PathCV/);
+  assert.match(landing, /Muhammad Wasam as a one-person project/);
+  assert.match(resources, /By <Link to="\/about" rel="author">Muhammad Wasam<\/Link>/);
+  assert.match(resources, /#person/);
+  assert.match(about, /Muhammad Wasam, based in Lahore, Pakistan/);
+});
