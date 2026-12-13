@@ -1780,9 +1780,43 @@ img { max-width: 100%; }
   .advice-layout { gap: 56px; }
   .faq-layout { gap: 60px; }
 }
-@media (max-width: 940px) {
+@media (max-width: 850px) {
+  [data-theme="dark"] .main-nav {
+    background: rgba(13, 26, 34, 0.98);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+  }
+  .mobile-menu-button { display: grid; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 73px;
+    left: 0;
+    right: 0;
+    padding: 14px 24px 18px;
+    max-height: calc(100vh - 73px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    background: rgba(245, 248, 247, 0.98);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid #dce4df;
+    box-shadow: 0 14px 28px rgba(11, 34, 57, 0.1);
+  }
+  .main-nav.main-nav-open { display: flex; }
+  .main-nav > a:not(.button) { padding: 12px 14px; font-size: 14px; }
+  .main-nav .nav-cta { margin: 8px 0 0; justify-content: center; }
+}
+
+@media (min-width: 851px) and (max-width: 940px) {
   .main-nav { gap: 2px; }
   .main-nav > a:not(.button) { padding: 8px 11px; font-size: 13px; }
+}
+
+@media (max-width: 940px) {
   .hero-grid { gap: 24px; grid-template-columns: 1fr 0.85fr; }
   .hero-paper { width: 280px; min-height: 380px; padding: 28px; }
   .mock-floating-card { right: -10px; }
@@ -2381,8 +2415,8 @@ html { scrollbar-color: #8fb3a6 transparent; }
   content: ""; position: absolute; inset: 0;
   background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 36px 36px;
-  mask-image: radial-gradient(700px 200px at 50% 50%, black, transparent 80%);
-  -webkit-mask-image: radial-gradient(700px 200px at 50% 50%, black, transparent 80%);
+  mask-image: radial-gradient(ellipse 700px 200px at var(--stats-band-mask-position, 50% 50%), black, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 700px 200px at var(--stats-band-mask-position, 50% 50%), black, transparent 80%);
   pointer-events: none;
 }
 .stats-band::after {
