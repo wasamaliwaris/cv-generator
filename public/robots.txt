@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.pathcv.com/sitemap.xml
+
+# Machine-readable site overview
+# https://www.pathcv.com/llms.txt
