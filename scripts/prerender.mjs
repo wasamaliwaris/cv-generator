@@ -166,6 +166,26 @@ try {
   ];
   const sitemapRecords = [];
   const prerenderPaths = new Set(['/', '/templates', '/help', '/privacy', '/terms', '/about', '/contact', '/resources', ...articlePaths]);
+  const seenTitles = new Map();
+  const seenDescriptions = new Map();
+
+  function assertUniqueMetadata(routePath, metadata) {
+    const title = metadata.title?.trim();
+    const description = metadata.description?.trim();
+    if (!title || !description) {
+      throw new Error(`Missing page title or meta description for ${routePath}.`);
+    }
+    const normalizedTitle = title.toLocaleLowerCase();
+    const normalizedDescription = description.toLocaleLowerCase();
+    if (seenTitles.has(normalizedTitle)) {
+      throw new Error(`Duplicate page title for ${routePath} and ${seenTitles.get(normalizedTitle)}: ${title}`);
+    }
+    if (seenDescriptions.has(normalizedDescription)) {
+      throw new Error(`Duplicate meta description for ${routePath} and ${seenDescriptions.get(normalizedDescription)}.`);
+    }
+    seenTitles.set(normalizedTitle, routePath);
+    seenDescriptions.set(normalizedDescription, routePath);
+  }
 
   for (const routePath of paths) {
     const collector = {};
@@ -175,6 +195,7 @@ try {
     if (!metadata || metadata.path !== routePath) {
       throw new Error(`Page metadata was not collected correctly for ${routePath}.`);
     }
+    assertUniqueMetadata(routePath, metadata);
 
     const document = parse(template);
     const canonical = `${SITE_URL}${metadata.path}`;
@@ -207,7 +228,15 @@ try {
   const notFound = React.createElement(PageMetadataProvider, { collector: notFoundCollector }, React.createElement(App, { staticLocation: '/__pathcv_not_found__' }));
   const notFoundMarkup = await render(notFound);
   const notFoundDocument = parse(template);
-  setTitle(notFoundDocument, 'Page not found — PathCV');
+  const notFoundTitle = 'Page not found — PathCV';
+  const notFoundDescription = 'We could not find that page. Check the address or return to PathCV to build a CV, check a CV, or browse the guides.';
+  assertUniqueMetadata('/404', { title: notFoundTitle, description: notFoundDescription });
+  setTitle(notFoundDocument, notFoundTitle);
+  addOrUpdateMeta(notFoundDocument, { name: 'description' }, {}, notFoundDescription);
+  addOrUpdateMeta(notFoundDocument, { property: 'og:title' }, {}, notFoundTitle);
+  addOrUpdateMeta(notFoundDocument, { property: 'og:description' }, {}, notFoundDescription);
+  addOrUpdateMeta(notFoundDocument, { name: 'twitter:title' }, {}, notFoundTitle);
+  addOrUpdateMeta(notFoundDocument, { name: 'twitter:description' }, {}, notFoundDescription);
   removeElement(notFoundDocument, (node) => node.tagName === 'link' && attribute(node, 'rel') === 'canonical');
   removeElement(notFoundDocument, (node) => node.tagName === 'meta' && attribute(node, 'property') === 'og:url');
   addOrUpdateMeta(notFoundDocument, { name: 'robots' }, {}, 'noindex,follow');
