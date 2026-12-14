@@ -34,7 +34,9 @@ export function Reveal({ children, className = '', delay = 0 }: { children: Reac
 export function CountUp({ to, suffix = '', duration = 1300 }: { to: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
-  const [value, setValue] = useState(0);
+  /* Start at the final value so prerendered HTML and crawlers read the real
+     number (not 0); the count-up animation still runs when scrolled into view. */
+  const [value, setValue] = useState(to);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
