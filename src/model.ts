@@ -264,16 +264,11 @@ export function newDocument(profile: Profile, templateId: TemplateId = 'clear', 
 export type BuilderEntry =
   | { kind: 'existing'; id: string }
   | { kind: 'missing' }
-  | { kind: 'template'; templateId: TemplateId; sample: boolean }
-  | { kind: 'latest'; id: string }
+  | { kind: 'template'; templateId: TemplateId; sample: boolean; useProfile: boolean }
   | { kind: 'start' };
 
-/**
- * Decides what the builder should open for a given URL search string.
- * Unknown ?id falls back to a fresh CV; returning visitors land straight in their last CV
- * unless they explicitly ask for a new one with ?new=1.
- */
-export function resolveBuilderEntry(search: string, documents: { id: string; updatedAt: string }[]): BuilderEntry {
+/** Opens saved drafts only when the visitor explicitly selects one. Fresh drafts start blank by default. */
+export function resolveBuilderEntry(search: string, documents: { id: string }[]): BuilderEntry {
   const params = new URLSearchParams(search);
   const id = params.get('id');
   if (id) {
@@ -281,34 +276,14 @@ export function resolveBuilderEntry(search: string, documents: { id: string; upd
   }
   const template = params.get('template');
   if (template && (TEMPLATE_ORDER as string[]).includes(template)) {
-    return { kind: 'template', templateId: template as TemplateId, sample: params.get('sample') === '1' };
-  }
-  if (params.get('new') !== '1' && documents.length > 0) {
-    const latest = [...documents].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
-    return { kind: 'latest', id: latest.id };
+    return {
+      kind: 'template',
+      templateId: template as TemplateId,
+      sample: params.get('sample') === '1',
+      useProfile: params.get('profile') === '1',
+    };
   }
   return { kind: 'start' };
-}
-
-const PERSONAL_KEYS: (keyof PersonalDetails)[] = [
-  'firstName', 'lastName', 'headline', 'email', 'phone', 'phoneCountryCode', 'presentAddress',
-  'city', 'region', 'country', 'postalCode', 'dateOfBirth', 'maritalStatus', 'nationality', 'religion',
-  'website', 'linkedin', 'portfolio', 'otherLink', 'photoDataUrl',
-];
-
-/** Fill only the personal fields a new CV is missing, using the most recently edited saved CV. */
-export function seedProfileFromLatest(profile: Profile, documents: CVDocument[]): { profile: Profile; carried: boolean } {
-  const latest = [...documents].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
-  if (!latest?.profileSnapshot?.personal) return { profile, carried: false };
-  const source = latest.profileSnapshot.personal;
-  const personal: PersonalDetails = { ...profile.personal };
-  let carried = false;
-  PERSONAL_KEYS.forEach((key) => {
-    const current = String(personal[key] ?? '').trim();
-    const previous = String(source[key] ?? '').trim();
-    if (!current && previous) { personal[key] = source[key]; carried = true; }
-  });
-  return { profile: carried ? { ...profile, personal } : profile, carried };
 }
 
 export function blankCoverLetter(): CoverLetterData {
