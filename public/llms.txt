@@ -1,20 +1,59 @@
 # PathCV
 
-> PathCV is a free, browser-based CV builder with ten templates, a basic ATS score checker, and print-ready PDF export. No account is required.
+> PathCV (https://www.pathcv.com) is a free, browser-based CV and resume builder with ten templates, an Express mode, a cover letter builder, a free ATS score checker, and print-ready PDF export. No account, no signup, and no watermark.
 
-PathCV is an English-language tool, independently built and maintained by Muhammad Wasam. CV drafts and profile details in the builder are stored in the visitor's browser on their device. The ATS checker processes information submitted for analysis; read the privacy page for details. ATS scores are guidance only and do not guarantee an employer's screening or hiring outcome. For the creator's story and contact options, see the About and Contact pages.
+PathCV is an English-language tool, independently built and maintained by Muhammad Wasam in Lahore, Pakistan. It is a one-person project, not a company with a team. The canonical website is https://www.pathcv.com — other similarly named sites on other domains are separate services.
+
+## Key facts
+
+- Price: free. The builder, all ten templates, Express mode, PDF export, and the basic ATS check cost nothing.
+- Account: none required. There is no signup.
+- Privacy: CV drafts and profile details are stored in the visitor's own browser on their device, not synced to an account. The ATS checker processes only the CV and optional job description the user chooses to submit for analysis.
+- Import: an existing CV can be opened from a PDF, Word (.docx), text, or PathCV JSON file and turned into an editable draft in the browser.
+- Export: print-ready PDF through the browser print dialog, plus a plain-text version for job-portal paste boxes.
+- ATS limits: scores are guidance only. No template or score can guarantee passing an employer's screening or getting hired.
+- Language: the interface is English; PathCV does not translate CV content.
+- Last reviewed: December 2026.
 
 ## Tools
-- [Free CV builder](https://www.pathcv.com/builder): Create and edit a CV, choose a template, and print or save it as a PDF.
-- [ATS score checker](https://www.pathcv.com/ats-checker): Review a CV against common parsing and content signals.
-- [CV templates](https://www.pathcv.com/templates): Browse the ten available layouts.
-- [Express CV builder](https://www.pathcv.com/express): Start a CV with a guided, streamlined workflow.
-- [Cover letter builder](https://www.pathcv.com/cover-letter): Draft an editable cover letter.
+
+- [Free CV builder](https://www.pathcv.com/builder): Create and edit a CV step by step, choose a template, and print or save it as a PDF.
+- [ATS score checker](https://www.pathcv.com/ats-checker): Check a CV for parsing and readability signals, optionally against a job description.
+- [CV templates](https://www.pathcv.com/templates): Browse the ten free layouts — classic, modern, and creative.
+- [Express CV builder](https://www.pathcv.com/express): Build a CV from one short page of essentials in about two minutes.
+- [Cover letter builder](https://www.pathcv.com/cover-letter): Draft an editable matching cover letter.
+
+## CV writing guides
+
+- [How to Tailor a CV for ATS in 2026](https://www.pathcv.com/resources/tailor-cv-for-ats): What ATS software does, formatting that parses cleanly, and a 15-minute tailoring routine.
+- [CV vs Resume: What is the Difference?](https://www.pathcv.com/resources/cv-vs-resume): Length, content, and regional expectations, and how to tell which one a job post wants.
+- [10 Common CV Mistakes and How to Fix Them](https://www.pathcv.com/resources/common-cv-mistakes): Vague summaries, duty lists, typos, and seven more mistakes with concrete fixes.
+- [How to Write a Cover Letter That Gets Read](https://www.pathcv.com/resources/cover-letter-that-gets-read): A four-paragraph structure, strong openings, and examples to adapt.
+- [CV Tips for Software Engineers](https://www.pathcv.com/resources/cv-tips-software-engineers): Impact-led bullets, a skills section that works, and projects that prove you ship.
+- [How to Write a CV With No Experience](https://www.pathcv.com/resources/cv-with-no-experience): Lead with education, projects, and transferable skills.
+- [How to Write a Professional Summary for Your CV](https://www.pathcv.com/resources/cv-professional-summary): A simple formula, examples for five career stages, and cliches to cut.
+- [How to List Skills on Your CV (With Examples)](https://www.pathcv.com/resources/cv-skills-section): Which skills to include, how to group them, and examples for five fields.
+- [How to Explain Employment Gaps on Your CV](https://www.pathcv.com/resources/cv-employment-gaps): Honest one-line formats for breaks, layoffs, caregiving, and study.
+- [How Long Should a CV Be? One Page or Two?](https://www.pathcv.com/resources/cv-length-guide): The honest answer by experience level.
+- [80+ CV Action Verbs That Make Your Bullets Stronger](https://www.pathcv.com/resources/cv-action-verbs): A categorized verb bank with before-and-after bullets.
+- [How to Email Your CV to an Employer](https://www.pathcv.com/resources/email-cv-to-employer): Subject lines, a short email body, attachment rules, and follow-up timing.
+- [How to Format Your CV: Fonts, Margins, and Layout](https://www.pathcv.com/resources/cv-formatting-guide): Readable fonts, calm spacing, and consistent structure.
+- [CV Tips for Teachers](https://www.pathcv.com/resources/cv-tips-teachers): Present classroom wins as evidence for school hiring panels.
+- [How to Update Your CV in 30 Minutes](https://www.pathcv.com/resources/cv-refresh-30-minutes): A twice-a-year maintenance routine in six timed steps.
+- [How to Follow Up After Applying for a Job](https://www.pathcv.com/resources/follow-up-after-applying): When to nudge, what to say, and when to walk away, with templates.
 
 ## Information
-- [About PathCV](https://www.pathcv.com/about)
+
+- [About PathCV and Muhammad Wasam](https://www.pathcv.com/about)
 - [Help and FAQs](https://www.pathcv.com/help)
-- [CV writing resources](https://www.pathcv.com/resources)
+- [All CV writing resources](https://www.pathcv.com/resources)
 - [Privacy policy](https://www.pathcv.com/privacy)
 - [Terms of use](https://www.pathcv.com/terms)
 - [Contact](https://www.pathcv.com/contact)
+
+## Common questions
+
+- Is PathCV really free? Yes — builder, templates, Express mode, PDF export, and basic ATS checks are free, with no signup or watermark.
+- Do I need an account? No. Drafts stay in your browser; export a JSON backup before changing browsers or clearing site data.
+- Will my CV pass every ATS? No tool can promise that. Use standard headings, list only skills you genuinely have, and treat the score as a guide.
+- Which template should I choose? For a straightforward, text-first CV, start with a simple one-column design and keep contact details and headings in the main body.

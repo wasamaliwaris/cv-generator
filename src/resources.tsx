@@ -94,12 +94,12 @@ function ResourceCard({ article }: { article: Article }) {
 }
 
 export function ResourcesPage() {
-  usePageMeta({ title: 'Guides & articles \u2014 PathCV', description: 'Sixteen free, in-depth guides on ATS tailoring, CV writing, cover letters, and job search. Practical, honest, no signup.', path: '/resources' });
+  usePageMeta({ title: 'Free CV Writing Guides & Resume Tips | PathCV', description: 'Sixteen free, in-depth guides on ATS tailoring, CV writing, cover letters, and job search. Practical, honest, no signup.', path: '/resources' });
   const [filter, setFilter] = useState('All');
   const [featured, ...rest] = ARTICLES;
   const visible = rest.filter((article) => filter === 'All' || article.category === filter);
   return <main className="page-width standard-page resources-page">
-    <PageHeading eyebrow="GUIDES & ARTICLES" title="Learn the craft behind the CV." description="In-depth, original guides on writing, tailoring, and sending a CV you can defend — written by the PathCV team, free to read, no signup." />
+    <PageHeading eyebrow="GUIDES & ARTICLES" title="Learn the craft behind the CV." description="In-depth, original guides on writing, tailoring, and sending a CV you can defend — written by Muhammad Wasam, free to read, no signup." />
     <Reveal><article className="featured-article"><div><ArticleMeta article={featured} light /><h2>{featured.title}</h2><p>{featured.excerpt}</p><div className="featured-article-actions"><Link to={`/resources/${featured.slug}`} className="button button-primary">Read the guide <ArrowRight size={16} /></Link></div></div><div className="featured-article-mark" aria-hidden="true">Aa</div></article></Reveal>
     <div className="template-filters" role="group" aria-label="Filter articles">{ARTICLE_CATEGORIES.map((item) => <button type="button" key={item} className={filter === item ? 'active' : ''} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div>
     <div className="resource-grid">{visible.map((article, i) => <Reveal key={article.slug} delay={(i % 3) * 90}><ResourceCard article={article} /></Reveal>)}</div>
@@ -125,6 +125,16 @@ export function ArticlePage() {
     publisher: { '@id': `${SITE_URL}/#organization` },
     mainEntityOfPage: `${SITE_URL}/resources/${article.slug}`,
     image: `${SITE_URL}/og-image.png`,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'PathCV', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'CV writing guides', item: `${SITE_URL}/resources` },
+        { '@type': 'ListItem', position: 3, name: article.title, item: `${SITE_URL}/resources/${article.slug}` },
+      ],
+    },
   } : null;
   if (!article) {
     return <main className="page-width standard-page article-page"><BackLink to="/resources">All guides & articles</BackLink><PageHeading eyebrow="NOT FOUND" title="That guide is not here." description="It may have moved. Browse the full collection instead." actions={<Link to="/resources" className="button button-primary">Browse guides</Link>} /></main>;
