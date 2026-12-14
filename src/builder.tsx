@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Award, Briefcase, Check, CircleHelp, Copy, Download, Eye, EyeOff, FileDown, FilePlus2, FileText, FolderOpen, GraduationCap, Languages, Lightbulb, Palette, Plus, Rocket, RotateCcw, RotateCw, Save, ShieldCheck, Sparkles, UserRound, Wrench, Zap } from 'lucide-react';
 import type { BuilderSetup, CVDocument, DateFormat, Profile, SectionKey, TemplateId } from './model';
-import { ACCENT_PALETTE, DEFAULT_SECTION_ORDER, SECTION_LABELS, TEMPLATE_META, TEMPLATE_ORDER, emptyProfile, newDocument, resolveBuilderEntry, sampleProfile, seedProfileFromLatest } from './model';
+import { ACCENT_PALETTE, DEFAULT_SECTION_ORDER, SECTION_LABELS, TEMPLATE_META, TEMPLATE_ORDER, emptyProfile, newDocument, resolveBuilderEntry, sampleProfile } from './model';
 import { useAppData } from './app-context';
 import { AdditionalSectionFields, EducationFields, LanguageFields, PersonalFields, SkillsFields, SummaryFields, WorkExperienceFields } from './forms';
 import { TemplateMini } from './landing';
@@ -75,18 +75,14 @@ export function BuilderPage() {
   const [setupOpen, setSetupOpen] = useState(false);
   const [setup, setSetup] = useState<SetupState>({ purpose: 'General', targetRole: '', targetCountry: '', documentLanguage: 'English', dateFormat: 'month-year' });
   const [message, setMessage] = useState('');
-  const [carriedOver, setCarriedOver] = useState(false);
-  const [openedLatest, setOpenedLatest] = useState(false);
   const [openingFile, setOpeningFile] = useState(false);
   const [openError, setOpenError] = useState('');
   const openFileRef = useRef<HTMLInputElement | null>(null);
   const [pageCount, setPageCount] = useState(1);
 
-  const freshDocument = useCallback((profile: Profile, template: TemplateId, name: string, documents: CVDocument[], fictional = false) => {
-    const seeded = fictional ? { profile, carried: false } : seedProfileFromLatest(profile, documents);
-    const doc = newDocument(seeded.profile, template, name);
+  const freshDocument = useCallback((profile: Profile, template: TemplateId, name: string) => {
+    const doc = newDocument(profile, template, name);
     if (doc.profileSnapshot.personal.photoDataUrl) doc.showPhoto = true;
-    setCarriedOver(seeded.carried);
     return doc;
   }, []);
 
@@ -104,8 +100,6 @@ export function BuilderPage() {
     const hasStep = params.get('step') !== null;
     const requestedStep = Math.min(8, Math.max(0, Number.parseInt(params.get('step') || '', 10) || 0));
     const entry = resolveBuilderEntry(location.search, data.documents);
-    setCarriedOver(false);
-    setOpenedLatest(false);
     if (entry.kind === 'existing') {
       const existing = data.documents.find((item) => item.id === entry.id);
       if (existing) {
@@ -114,23 +108,13 @@ export function BuilderPage() {
         setCurrentStep(hasStep ? requestedStep : 0);
       }
     } else if (entry.kind === 'missing') {
-      const fresh = freshDocument(data.profile, 'clear', 'Untitled CV', data.documents);
+      const fresh = freshDocument(emptyProfile(), 'clear', 'Untitled CV');
       draftRef.current = fresh; setDraft(fresh); storeDraft(fresh);
     } else if (entry.kind === 'template') {
-      const fresh = freshDocument(entry.sample ? sampleProfile() : data.profile, entry.templateId, entry.sample ? 'Sample CV' : 'Untitled CV', data.documents, entry.sample);
+      const profile = entry.sample ? sampleProfile() : entry.useProfile ? data.profile : emptyProfile();
+      const fresh = freshDocument(profile, entry.templateId, entry.sample ? 'Sample CV' : 'Untitled CV');
       draftRef.current = fresh; setDraft(fresh); storeDraft(fresh);
       setCurrentStep(hasStep ? requestedStep : 7);
-    } else if (entry.kind === 'latest') {
-      // Returning visitor: open their most recent CV so editing is a single click.
-      const latest = data.documents.find((item) => item.id === entry.id);
-      if (latest) {
-        setOpenedLatest(true);
-        draftRef.current = latest;
-        setDraft(latest);
-        setCurrentStep(hasStep ? requestedStep : 0);
-      } else {
-        draftRef.current = null; setDraft(null); setPast([]); setFuture([]); setCurrentStep(0);
-      }
     } else {
       draftRef.current = null; setDraft(null); setPast([]); setFuture([]); setCurrentStep(0);
     }
@@ -188,7 +172,7 @@ export function BuilderPage() {
   });
 
   const begin = (profile: Profile, template: TemplateId = 'clear', fictional = false) => {
-    const doc = freshDocument(profile, template, 'My CV', data.documents, fictional);
+    const doc = freshDocument(profile, template, fictional ? 'Sample CV' : 'My CV');
     doc.dateFormat = setup.dateFormat;
     doc.setup = { purpose: setup.purpose, targetRole: setup.targetRole.trim(), targetCountry: setup.targetCountry.trim(), documentLanguage: setup.documentLanguage };
     setPast([]); setFuture([]); setCurrentStep(0); setMessage(''); setShowPreview(false);
@@ -265,7 +249,7 @@ export function BuilderPage() {
         {openError && <p className="start-open-error" role="alert">{openError}</p>}
       </section>
       <div className="start-choice-grid">
-        <article className="start-choice-card"><div className="choice-icon"><FilePlus2 size={21} /></div><h2>Start from scratch</h2><p>Begin with a blank CV and add only the details you want to share.{savedCvCount > 0 ? ' Your name, contact details, and photo are copied over from your most recent CV.' : ''}</p><Button type="button" onClick={() => begin(emptyProfile())}>Start from scratch <ArrowRight size={16} /></Button></article>
+        <article className="start-choice-card"><div className="choice-icon"><FilePlus2 size={21} /></div><h2>Start from scratch</h2><p>Begin with a blank CV. Nothing from your profile or saved CVs is copied into this draft.</p><Button type="button" onClick={() => begin(emptyProfile())}>Start from scratch <ArrowRight size={16} /></Button></article>
         <article className="start-choice-card sample-choice"><div className="choice-icon"><FileText size={21} /></div><h2>Use a sample CV</h2><p>Explore the editor with fictional example content. Replace or remove every detail.</p><Button type="button" variant="secondary" onClick={() => begin(sampleProfile(), 'clear', true)}>Use a sample CV <ArrowRight size={16} /></Button><span className="fictional-stamp">FICTIONAL SAMPLE</span></article>
         <article className="start-choice-card express-choice"><div className="choice-icon"><Zap size={21} /></div><h2>Express · 2 minutes</h2><p>Answer the essentials on one page and get an instant CV. Perfect for first-timers.</p><Link to="/express" className="button button-primary">Try Express <ArrowRight size={16} /></Link><span className="fictional-stamp">FASTEST</span></article>
       </div>
@@ -306,13 +290,11 @@ export function BuilderPage() {
       </aside>
 
       <main className="builder-editor-column">
-        {openedLatest && <InlineNotice tone="info">Editing your most recent saved CV. <Link to="/builder?new=1" rel="nofollow">Start a new CV</Link> or <Link to="/my-cvs">choose another version</Link>.</InlineNotice>}
         <div className="builder-editor-card">
           <div className="editor-heading"><div className="eyebrow">SECTION {String(currentStep + 1).padStart(2, '0')}</div><h1>{steps[currentStep].title}</h1><p>{steps[currentStep].description}</p></div>
           <div className="pro-tip"><Lightbulb size={15} /><span><strong>Pro tip: </strong>{STEP_TIPS[currentStep]}</span></div>
           {message && <InlineNotice tone="warning">{message}</InlineNotice>}
           {openError && <InlineNotice tone="error">{openError}</InlineNotice>}
-          {currentStep === 0 && carriedOver && <InlineNotice tone="info">Personal details were copied from your most recent CV so you do not retype them. Edit or replace anything here.</InlineNotice>}
           {currentStep === 0 && <PersonalFields profile={profile} onChange={updateProfileSnapshot} onPhotoAdded={() => commit((current) => (current.showPhoto ? current : { ...current, showPhoto: true }))} />}
           {currentStep === 1 && <SummaryFields profile={profile} onChange={updateProfileSnapshot} />}
           {currentStep === 2 && <WorkExperienceFields profile={profile} onChange={updateProfileSnapshot} />}
