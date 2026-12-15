@@ -7,7 +7,8 @@ import type { AtsAccess, AtsJob, AtsReport, AtsResponse } from './ats-client';
 import { saveAtsScore } from './ats-storage';
 import { profileToPlainText } from './cv-utils';
 import type { CVDocument } from './model';
-import { Button, Field, InlineNotice, ScoreRing, SelectField, TextAreaField, usePageMeta } from './ui';
+import { Button, Field, InlineNotice, JsonLd, ScoreRing, SelectField, TextAreaField, usePageMeta } from './ui';
+import { SITE_URL } from './site';
 
 const defaultAccess: AtsAccess = { premium: false, ai: false, accessCodes: false, uploadLimit: ATS_DIRECT_LIMIT };
 const bytes = (n: number) => n < 1024 * 1024 ? `${Math.max(1, Math.ceil(n / 1024))} KB` : `${(n / (1024 * 1024)).toFixed(1)} MB`;
@@ -41,6 +42,24 @@ function PrintCV({ text }: { text: string }) {
   });
   return <article className="printable-document ats-print" aria-hidden="true">{lines.map((line, i) => i === 0 && !printableHead.test(line) ? <h1 key={i}>{line}</h1> : printableHead.test(line) ? <h2 key={i}>{line.replace(/:\s*$/, '')}</h2> : <p key={i}>{line}</p>)}</article>;
 }
+
+const atsFaqs = [
+  { question: "Is the ATS resume checker free?", answer: "Yes. The basic ATS check is free and needs no signup. Upload or paste your CV, optionally add a job description, and get a score with practical next steps." },
+  { question: "How do I check if my CV is ATS-friendly?", answer: "Upload a PDF, Word or text CV \u2014 or paste the text \u2014 then review the score, section checks and keyword coverage. Standard headings, selectable text and truthful keywords help most systems read your CV." },
+  { question: "Will a good ATS score guarantee my CV passes?", answer: "No. Employers use different systems and settings, and no checker can reproduce a specific employer's ATS or promise screening outcomes. Treat the score as a guide for improving clarity." },
+  { question: "Is my CV stored when I use the checker?", answer: "You choose what to submit and confirm before a check is sent. Results are not saved unless you choose to save a score, and saved score details stay in your browser." },
+];
+const atsJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebApplication', '@id': `${SITE_URL}/ats-checker#webapplication`, name: 'PathCV Free ATS Resume Checker', url: `${SITE_URL}/ats-checker`, publisher: { '@id': `${SITE_URL}/#organization` }, applicationCategory: 'BusinessApplication', description: 'Free ATS resume checker: upload or paste a CV, optionally add a job description, and get an ATS score with keyword coverage and practical next steps. No signup.', inLanguage: 'en', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Free ATS Resume Checker', item: `${SITE_URL}/ats-checker` },
+    ] },
+    { '@type': 'FAQPage', mainEntity: atsFaqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+  ],
+};
 
 export function AtsCheckerPage() {
   usePageMeta({ title: 'Free ATS Resume Checker | CV Score in Seconds | PathCV', description: 'Check CV or resume text for readability and parsing signals. Add a job description for keyword coverage, and get a free ATS score with practical next steps.', path: '/ats-checker' });
@@ -189,7 +208,7 @@ export function AtsCheckerPage() {
   const imageSelected = source === 'file' && !!file && isAtsImage(file.name);
   const canEdit = Boolean(access.premium && response?.text);
   const belongsToChange = response?.text !== undefined && edit.trim() !== response.text.trim();
-  return <main className="page-width ats-page">
+  return <main className="page-width ats-page"><JsonLd data={atsJsonLd} />
     <header className="ats-hero"><div className="ats-hero-copy"><div className="eyebrow"><ScanLine size={16} /> PATHCV CAREER TOOLS</div><h1>ATS Score Checker<span>.</span></h1><p>See how clearly your CV reads. Add a job description to check how well your experience matches a specific role.</p><div className="ats-hero-tags"><span><Check size={15} /> Free basic check</span><span><ShieldCheck size={15} /> No account required</span></div></div><div className="ats-hero-decoration" aria-hidden="true"><div><FileCheck2 size={49} strokeWidth={1.35} /></div><span /><span /><span className="decoration-dot" /><span className="decoration-dot" /></div></header>
     <div className="ats-workspace">
       <section className="ats-card ats-input" aria-labelledby="ats-input-heading">
@@ -251,6 +270,7 @@ export function AtsCheckerPage() {
         <article><h3>Understand the score’s limits</h3><p>Different employers use different systems and settings. PathCV cannot reproduce a particular employer’s ATS or guarantee that a CV will pass screening. PDF checks rely on selectable text and detectable spacing; complex tables, graphics, or text boxes may not be measurable.</p></article>
         <article><h3>Keep your CV in your control</h3><p>You choose what to submit and confirm before a check is sent. Results are not saved unless you choose to save a score, and saved score details stay in this browser. Read our <Link to="/privacy#ats-processing">ATS processing and privacy details</Link> before uploading.</p></article>
       </div>
+      <div className="faq-list">{atsFaqs.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       <p className="ats-guide-next">Ready to revise? <Link to="/builder?new=1" rel="nofollow">Build or update your CV</Link>, explore <Link to="/templates">free CV templates</Link>, or browse our <Link to="/resources">CV writing guides</Link>.</p>
     </section>
     {printText && <PrintCV text={printText} />}

@@ -101,6 +101,7 @@ const homeFaqs = [
 const homeJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
+    { '@type': 'WebApplication', '@id': `${SITE_URL}/#webapplication`, name: 'PathCV', alternateName: 'PathCV Free CV Maker', url: SITE_URL, publisher: { '@id': `${SITE_URL}/#organization` }, applicationCategory: 'BusinessApplication', description: 'Free browser-based CV and resume builder with sixteen templates, Express mode, a cover letter builder, a free ATS score checker, and print-ready PDF export. No account or signup required; drafts stay on the user\u2019s device.', featureList: ['16 free CV templates', 'Express CV mode', 'Free ATS score checker', 'Cover letter builder', 'PDF, Word and text CV import', 'Print-ready PDF export', 'No account required'], inLanguage: 'en', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } },
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'PathCV', url: SITE_URL, publisher: { '@id': `${SITE_URL}/#organization` } },
     { '@type': 'FAQPage', mainEntity: homeFaqs.map(({ question, answer }) => ({
       '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
