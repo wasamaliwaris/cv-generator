@@ -257,7 +257,7 @@ try {
 
     if (!metadata.robots?.includes('noindex')) {
       const article = ARTICLES.find((item) => routePath === `/resources/${item.slug}`);
-      const lastmod = article ? validMonth(article.updated) : null;
+      const lastmod = article ? validMonth(article.updated) : '2026-12-15';
       sitemapRecords.push({
         loc: canonical,
         ...(lastmod ? { lastmod } : {}),
