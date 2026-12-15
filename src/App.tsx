@@ -4,6 +4,7 @@ import { AppProvider } from './app-context';
 import { ThemeProvider } from './theme';
 import { ErrorBoundary } from './error-boundary';
 import { Footer, SiteHeader, SkipLink } from './ui';
+import { AnalyticsConsent } from './analytics';
 
 const LandingPage = lazy(() => import('./landing').then((m) => ({ default: m.LandingPage })));
 const AtsCheckerPage = lazy(() => import('./ats-checker').then((m) => ({ default: m.AtsCheckerPage })));
@@ -55,7 +56,7 @@ function AppShell() {
     <Route path="/resources" element={<ResourcesPage />} />
     <Route path="/resources/:slug" element={<ArticlePage />} />
     <Route path="*" element={<NotFoundPage />} />
-  </Routes></Suspense></ErrorBoundary><Footer /></div>;
+  </Routes></Suspense></ErrorBoundary><Footer /><AnalyticsConsent /></div>;
 }
 
 export default function App({ staticLocation }: { staticLocation?: string } = {}) {
