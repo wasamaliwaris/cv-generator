@@ -3,6 +3,17 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cv-generator-bay-nu.vercel.app"
+        }
+      ],
+      "destination": "https://www.pathcv.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

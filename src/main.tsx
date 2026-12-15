@@ -4,6 +4,7 @@ import App from './App';
 import './fonts.css';
 import './styles.css';
 import './ats.css';
+import './analytics.css';
 
 const root = document.getElementById('root')!;
 const app = <React.StrictMode><App /></React.StrictMode>;
