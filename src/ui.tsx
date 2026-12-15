@@ -243,6 +243,13 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 }
 
 export function SkipLink() {
+  useEffect(() => {
+    const main = document.querySelector('main');
+    if (main) {
+      if (!main.id) main.id = 'main-content';
+      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+    }
+  });
   const jump = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     const main = document.querySelector('main');

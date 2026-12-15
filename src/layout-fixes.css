@@ -1,0 +1,4 @@
+/* Reserve a full viewport for the route-loading state so the footer never
+   enters the viewport and then jumps when a lazy route chunk loads.
+   This was the sole CLS culprit on /builder (0.458, footer.site-footer). */
+.route-loading { min-height: 100svh; }
