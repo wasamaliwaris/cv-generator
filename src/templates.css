@@ -1,0 +1,86 @@
+
+/* ---------- Six additional templates (16 total) ---------- */
+/* Executive — navy & gold, boardroom serif */
+.cv-executive { font-family: Georgia, "Times New Roman", serif; border-top: 2.2mm solid #16283c; }
+.cv-executive .cv-personal-header { border-bottom: 0.5mm solid #c9a227; padding-bottom: 6mm; }
+.cv-executive .cv-personal-header h1 { color: #16283c; letter-spacing: -0.01em; }
+.cv-executive .cv-headline { color: #9a7b1c; font-family: Arial, sans-serif; font-size: 9.5pt; letter-spacing: 0.08em; text-transform: uppercase; }
+.cv-executive .cv-contact-list { font-family: Arial, sans-serif; }
+.cv-executive .cv-section > h2 { color: #16283c; border-bottom: 0.35mm solid #c9a227; font-family: Arial, sans-serif; letter-spacing: 0.16em; }
+.cv-executive .cv-entry-top h3 { color: #16283c; }
+/* Aurora — teal-to-violet gradient header, creative */
+.cv-aurora .cv-personal-header { margin: -15mm -16mm 6mm; padding: 13mm 16mm 8mm; background: linear-gradient(120deg, #0e7c6b 0%, #1d6fb8 55%, #6d4fc2 100%); border: 0; }
+.cv-aurora .cv-personal-header h1 { color: #fff; }
+.cv-aurora .cv-headline { color: #c9f2e4; }
+.cv-aurora .cv-contact-list { color: #dceef5; }
+.cv-aurora .cv-contact-list a { color: #eef8ff; }
+.cv-aurora .cv-photo { border: 0.7mm solid rgba(255,255,255,0.75); }
+.cv-aurora .cv-section > h2 { border-bottom: 0; color: #1d6fb8; }
+.cv-aurora .cv-section > h2::after { content: ""; display: block; width: 14mm; height: 0.7mm; margin-top: 1.4mm; border-radius: 999px; background: linear-gradient(90deg, #0e7c6b, #6d4fc2); }
+.cv-aurora .cv-bullets li::marker { color: #1d6fb8; }
+/* Timeline — career rail with dots */
+.cv-timeline .cv-personal-header { border-bottom: 0.6mm solid var(--cv-accent); }
+.cv-timeline .cv-content { position: relative; padding-left: 7mm; }
+.cv-timeline .cv-content::before { content: ""; position: absolute; left: 1.6mm; top: 2mm; bottom: 2mm; width: 0.45mm; background: color-mix(in srgb, var(--cv-accent) 35%, white); }
+.cv-timeline .cv-section { position: relative; }
+.cv-timeline .cv-section::before { content: ""; position: absolute; left: -6.9mm; top: 1.1mm; width: 3mm; height: 3mm; border-radius: 50%; background: #fff; border: 0.6mm solid var(--cv-accent); }
+.cv-timeline .cv-section > h2 { border-bottom: 0; padding-bottom: 0; }
+/* Academic — scholarly serif, small caps */
+.cv-academic { font-family: Georgia, "Times New Roman", serif; font-size: 9.8pt; }
+.cv-academic .cv-personal-header { display: block; text-align: left; border-bottom: 0.35mm solid #444; padding-bottom: 5mm; }
+.cv-academic .cv-personal-header h1 { font-weight: 500; font-variant: small-caps; letter-spacing: 0.02em; }
+.cv-academic .cv-headline { color: #444; font-style: italic; font-weight: 500; }
+.cv-academic .cv-section > h2 { color: #222; border-bottom: 0.25mm solid #999; font-variant: small-caps; letter-spacing: 0.06em; text-transform: none; font-size: 11pt; }
+.cv-academic .cv-entry-top h3 { font-weight: 600; }
+/* Metro — urban accent blocks */
+.cv-metro .cv-personal-header { border-bottom: 0; padding-bottom: 4mm; }
+.cv-metro .cv-personal-header h1 { text-transform: uppercase; letter-spacing: -0.01em; }
+.cv-metro .cv-headline { display: inline-block; background: var(--cv-accent); color: #fff; padding: 1mm 3.5mm; border-radius: 1mm; font-size: 9pt; letter-spacing: 0.05em; text-transform: uppercase; }
+.cv-metro .cv-section > h2 { border-bottom: 0; color: #1e3542; padding-left: 3.5mm; border-left: 1.6mm solid var(--cv-accent); }
+.cv-metro .cv-entry { background: #f6f8f7; border-radius: 2mm; padding: 3mm 3.5mm; }
+.cv-metro .cv-bullets li::marker { color: var(--cv-accent); }
+/* Noir — black & white editorial contrast */
+.cv-noir { color: #111; }
+.cv-noir .cv-personal-header { margin: -15mm -16mm 6mm; padding: 13mm 16mm 8mm; background: #111; border: 0; }
+.cv-noir .cv-personal-header h1 { color: #fff; text-transform: uppercase; letter-spacing: 0.01em; }
+.cv-noir .cv-headline { color: #d8d8d8; letter-spacing: 0.14em; text-transform: uppercase; font-size: 9pt; }
+.cv-noir .cv-contact-list { color: #bbb; }
+.cv-noir .cv-contact-list a { color: #eee; }
+.cv-noir .cv-photo { border-color: rgba(255,255,255,0.6); filter: grayscale(1); }
+.cv-noir .cv-section > h2 { color: #111; border-bottom: 0.6mm solid #111; letter-spacing: 0.2em; }
+.cv-noir .cv-entry-top time { color: #555; font-weight: 700; }
+/* Cover-letter variants */
+.letter-paper.cv-executive { font-family: Georgia, "Times New Roman", serif; border-top: 2.2mm solid #16283c; }
+.letter-paper.cv-executive .letter-header { border-bottom-color: #c9a227; }
+.letter-paper.cv-aurora .letter-header { margin: -17mm -18mm 0; padding: 14mm 18mm 8mm; background: linear-gradient(120deg, #0e7c6b, #1d6fb8 55%, #6d4fc2); border: 0; }
+.letter-paper.cv-aurora .letter-header h1 { color: #fff; }
+.letter-paper.cv-aurora .letter-header p { color: #c9f2e4; }
+.letter-paper.cv-aurora .letter-contact { color: #dceef5; }
+.letter-paper.cv-timeline .letter-copy { border-left: 0.45mm solid color-mix(in srgb, var(--cv-accent) 35%, white); padding-left: 6mm; }
+.letter-paper.cv-academic { font-family: Georgia, "Times New Roman", serif; }
+.letter-paper.cv-academic .letter-header { border-bottom-color: #444; }
+.letter-paper.cv-metro .letter-header { border-bottom: 0; }
+.letter-paper.cv-metro .letter-header h1 { text-transform: uppercase; }
+.letter-paper.cv-noir .letter-header { margin: -17mm -18mm 0; padding: 14mm 18mm 8mm; background: #111; border: 0; }
+.letter-paper.cv-noir .letter-header h1 { color: #fff; text-transform: uppercase; }
+.letter-paper.cv-noir .letter-header p { color: #d8d8d8; }
+.letter-paper.cv-noir .letter-contact { color: #bbb; }
+/* Template thumbnails */
+.template-mini-executive { --cv-accent: #16283c; border-top: 4px solid #16283c; }
+.template-mini-executive .mini-paper-head { border-bottom: 2px solid #c9a227; }
+.template-mini-aurora { --cv-accent: #1d6fb8; }
+.template-mini-aurora .mini-paper-head { background: linear-gradient(120deg, #0e7c6b, #1d6fb8 55%, #6d4fc2); border: 0; }
+.template-mini-aurora .mini-paper-head .mini-paper-title { background: #fff; }
+.template-mini-aurora .mini-paper-head .mini-paper-accent { background: #c9f2e4; }
+.template-mini-timeline { --cv-accent: #0e7c6b; }
+.template-mini-timeline .mini-paper-body { border-left: 3px solid #bfe0d4; padding-left: 9px; }
+.template-mini-academic { --cv-accent: #444; }
+.template-mini-academic .mini-paper-head { border-bottom: 1.5px solid #444; }
+.template-mini-academic .mini-paper-body .mini-paper-heading { background: #555; }
+.template-mini-metro { --cv-accent: #d3542e; }
+.template-mini-metro .mini-paper-head .mini-paper-accent { background: #d3542e; border-radius: 2px; }
+.template-mini-metro .mini-paper-body .mini-paper-heading { border-left: 5px solid #d3542e; }
+.template-mini-noir { --cv-accent: #111; }
+.template-mini-noir .mini-paper-head { background: #111; border: 0; }
+.template-mini-noir .mini-paper-head .mini-paper-title { background: #fff; }
+.template-mini-noir .mini-paper-head .mini-paper-accent { background: #bbb; }

@@ -1,4 +1,4 @@
-export type TemplateId = 'clear' | 'modern' | 'compact' | 'editorial' | 'bold' | 'minimal' | 'sidebar' | 'classic' | 'sleek' | 'fresh';
+export type TemplateId = 'clear' | 'modern' | 'compact' | 'editorial' | 'bold' | 'minimal' | 'sidebar' | 'classic' | 'sleek' | 'fresh' | 'executive' | 'aurora' | 'timeline' | 'academic' | 'metro' | 'noir';
 export type FontChoice = 'system' | 'humanist' | 'serif';
 export type DateFormat = 'month-year' | 'short-month' | 'numeric';
 export type SectionKey =
@@ -204,10 +204,16 @@ export const TEMPLATE_META: Record<TemplateId, { name: string; descriptor: strin
   classic: { name: 'Classic', descriptor: 'Timeless centered serif for formal industries.', category: 'Classic' },
   sleek: { name: 'Sleek', descriptor: 'Dark header block with a sharp, modern edge.', category: 'Modern' },
   fresh: { name: 'Fresh', descriptor: 'Friendly pill titles with a light, open feel.', category: 'Creative' },
+  executive: { name: 'Executive', descriptor: 'Navy and gold serif for senior, formal roles.', category: 'Classic' },
+  aurora: { name: 'Aurora', descriptor: 'Gradient header with a bright, creative energy.', category: 'Creative' },
+  timeline: { name: 'Timeline', descriptor: 'Your career on a clear rail, step by step.', category: 'Modern' },
+  academic: { name: 'Academic', descriptor: 'Scholarly serif with small caps for research CVs.', category: 'Classic' },
+  metro: { name: 'Metro', descriptor: 'Urban accent blocks with a confident edge.', category: 'Creative' },
+  noir: { name: 'Noir', descriptor: 'Black-and-white editorial contrast.', category: 'Creative' },
 };
 
 export const TEMPLATE_ORDER: TemplateId[] = [
-  'clear', 'modern', 'compact', 'editorial', 'bold', 'minimal', 'sidebar', 'classic', 'sleek', 'fresh',
+  'clear', 'executive', 'modern', 'aurora', 'compact', 'editorial', 'timeline', 'bold', 'minimal', 'metro', 'sidebar', 'classic', 'academic', 'sleek', 'noir', 'fresh',
 ];
 
 export const ACCENT_PALETTE = [

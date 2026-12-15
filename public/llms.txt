@@ -1,12 +1,12 @@
 # PathCV
 
-> PathCV (https://www.pathcv.com) is a free, browser-based CV and resume builder with ten templates, an Express mode, a cover letter builder, a free ATS score checker, and print-ready PDF export. No account, no signup, and no watermark.
+> PathCV (https://www.pathcv.com) is a free, browser-based CV and resume builder with sixteen templates, an Express mode, a cover letter builder, a free ATS score checker, and print-ready PDF export. No account, no signup, and no watermark.
 
 PathCV is an English-language tool, independently built and maintained by Muhammad Wasam in Lahore, Pakistan. It is a one-person project, not a company with a team. The canonical website is https://www.pathcv.com — other similarly named sites on other domains are separate services.
 
 ## Key facts
 
-- Price: free. The builder, all ten templates, Express mode, PDF export, and the basic ATS check cost nothing.
+- Price: free. The builder, all sixteen templates, Express mode, PDF export, and the basic ATS check cost nothing.
 - Account: none required. There is no signup.
 - Privacy: CV drafts and profile details are stored in the visitor's own browser on their device, not synced to an account. The ATS checker processes only the CV and optional job description the user chooses to submit for analysis.
 - Import: an existing CV can be opened from a PDF, Word (.docx), text, or PathCV JSON file and turned into an editable draft in the browser.
