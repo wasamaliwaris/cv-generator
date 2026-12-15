@@ -171,7 +171,7 @@ export function HelpAboutTabs() {
   </nav>;
 }
 
-const DEFAULT_META_DESCRIPTION = 'Build a clean, ATS-friendly CV in minutes — free, no account, no watermark. 10 templates, free ATS checker and PDF download. Your data stays on your device.';
+const DEFAULT_META_DESCRIPTION = 'Build a clean, ATS-friendly CV in minutes — free, no account, no watermark. 16 templates, free ATS checker and PDF download. Your data stays on your device.';
 
 export interface PageMetadata {
   title: string;

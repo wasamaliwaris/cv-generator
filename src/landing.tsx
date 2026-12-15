@@ -15,7 +15,7 @@ const features = [
   { icon: <Layers3 size={20} />, title: 'More than one version', text: 'Save different CVs for different opportunities without changing their source snapshots.' },
   { icon: <FileText size={20} />, title: 'A live preview', text: 'See your writing take shape as you edit, with selectable text and print-ready styling.' },
   { icon: <ListChecks size={20} />, title: 'Sections you control', text: 'Skip, reorder, show, or hide sections. Empty sections stay out of the final document.' },
-  { icon: <PenLine size={20} />, title: 'Ten free CV templates', text: 'Choose from ten CV and resume templates — classic to creative — without changing your content.' },
+  { icon: <PenLine size={20} />, title: 'Sixteen free CV templates', text: 'Choose from ten CV and resume templates — classic to creative — without changing your content.' },
   { icon: <RefreshCw size={20} />, title: 'A matching cover letter', text: 'Optional, editable, and never a requirement for building your CV.' },
   { icon: <Languages size={20} />, title: 'Localization-ready', text: 'Dates and phone details support international formats. English is the current interface language.' },
   { icon: <LockKeyhole size={20} />, title: 'A portable backup', text: 'Export or import your local data as JSON when you want to move or back it up.' },
@@ -47,7 +47,7 @@ const personas = [
 
 const stats = [
   { value: 6, suffix: '', label: 'Role starter kits' },
-  { value: 10, suffix: '', label: 'Original templates' },
+  { value: 16, suffix: '', label: 'Original templates' },
   { value: 9, suffix: '', label: 'Guided builder steps' },
   { value: 100, suffix: '%', label: 'Private & free' },
 ];
@@ -66,7 +66,7 @@ export function TemplateMini({ id, fictional = false }: { id: TemplateId; fictio
 const homeFaqs = [
   {
     question: "How do I make a CV for free?",
-    answer: "Open the free CV maker, add your experience, education and skills in the guided steps, pick one of ten templates, then download a print-ready PDF. PathCV is free to use and does not ask you to sign up or pay at the download step.",
+    answer: "Open the free CV maker, add your experience, education and skills in the guided steps, pick one of sixteen templates, then download a print-ready PDF. PathCV is free to use and does not ask you to sign up or pay at the download step.",
   },
   {
     question: "Is there a free CV generator with no signup?",
@@ -153,7 +153,7 @@ export function LandingPage() {
       if (openFileRef.current) openFileRef.current.value = '';
     }
   };
-  usePageMeta({ title: 'Free CV Maker & Resume Builder | No Signup | PathCV', description: 'Free CV maker with 10 CV templates, an ATS resume checker and PDF download. No signup, no watermark — your drafts stay on your device.', path: '/' });
+  usePageMeta({ title: 'Free CV Maker & Resume Builder | No Signup | PathCV', description: 'Free CV maker with 16 CV templates, an ATS resume checker and PDF download. No signup, no watermark — your drafts stay on your device.', path: '/' });
   return <main className="landing-page"><JsonLd data={homeJsonLd} />
     <section className="hero-section">
       <div className="hero-glow" aria-hidden="true" />
@@ -164,7 +164,7 @@ export function LandingPage() {
           <div className="hero-badge"><span className="hero-badge-dot"><Sparkles size={12} /></span> Free forever · No signup needed</div>
           <div className="hero-overline"><span className="overline-rule" />YOUR WORK, YOUR WAY</div>
           <h1>Free CV maker &amp; resume builder,<br /><em>without signup.</em></h1>
-          <p className="hero-subtitle">PathCV is a free CV generator and resume maker with ten CV templates, a free ATS resume checker, and print-ready PDF download — no signup, no watermark, and your drafts stay on your device.</p>
+          <p className="hero-subtitle">PathCV is a free CV generator and resume maker with sixteen CV templates, a free ATS resume checker, and print-ready PDF download — no signup, no watermark, and your drafts stay on your device.</p>
           <div className="hero-actions"><Link to="/builder?new=1" rel="nofollow" className="button button-primary button-large">Make my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse free CV templates</Link></div>
           <Link to="/ats-checker" className="arrow-link landing-ats-link">Try the free ATS resume checker <ArrowRight size={15} /></Link>
           <p className="hero-promise"><ShieldCheck size={15} />{message('promise')}</p>
@@ -177,7 +177,7 @@ export function LandingPage() {
           {openError && <p className="hero-open-error" role="alert">{openError}</p>}
           <Link to="/express" className="express-link"><Zap size={14} /> In a rush? Try the Express CV maker — a CV in about 2 minutes</Link>
           <div className="hero-stats">
-            <div className="hero-stat"><strong>10</strong><span>Original templates</span></div>
+            <div className="hero-stat"><strong>16</strong><span>Original templates</span></div>
             <div className="hero-stat"><strong>A4</strong><span>Print-ready PDF</span></div>
             <div className="hero-stat"><strong>100%</strong><span>Private &amp; local</span></div>
           </div>
@@ -217,7 +217,7 @@ export function LandingPage() {
 
     <section className="personas-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">MADE FOR EVERY STAGE</div><h2>A CV maker for every stage.</h2></div><Link to="/express" className="arrow-link">Try Express mode <ArrowRight size={16} /></Link></div></Reveal><div className="personas-grid">{personas.map((persona, i) => <Reveal key={persona.kit} delay={(i % 3) * 90}><Link className="persona-card" to={`/express?kit=${persona.kit}`} rel="nofollow"><span className="persona-icon">{persona.icon}</span><div><strong>{persona.title}</strong><p>{persona.text}</p></div><span className="persona-go"><ArrowRight size={16} /></span></Link></Reveal>)}</div></div></section>
 
-    <section className="templates-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">TEN WAYS TO FRAME IT</div><h2>10 free CV templates &amp; resume templates.<br /><em>Make one yours.</em></h2></div><Link to="/templates" className="arrow-link">See all free CV templates <ArrowRight size={16} /></Link></div></Reveal><div className="landing-templates-grid">{TEMPLATE_ORDER.map((id, i) => <Reveal key={id} delay={i * 90}><LandingTemplateCard id={id} /></Reveal>)}</div><Reveal><p className="sample-disclaimer"><Info size={14} /> Template thumbnails are layout illustrations. Your own content stays editable and is not shared.</p></Reveal></div></section>
+    <section className="templates-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">SIXTEEN WAYS TO FRAME IT</div><h2>16 free CV templates &amp; resume templates.<br /><em>Make one yours.</em></h2></div><Link to="/templates" className="arrow-link">See all free CV templates <ArrowRight size={16} /></Link></div></Reveal><div className="landing-templates-grid">{TEMPLATE_ORDER.slice(0, 8).map((id, i) => <Reveal key={id} delay={i * 90}><LandingTemplateCard id={id} /></Reveal>)}</div><Reveal><p className="sample-disclaimer"><Info size={14} /> Template thumbnails are layout illustrations. Your own content stays editable and is not shared.</p></Reveal></div></section>
 
     <section className="advice-section section-space"><div className="page-width advice-layout"><Reveal><div className="advice-intro"><div className="eyebrow">A FEW GOOD HABITS</div><h2>CV tips that help readers — and ATS software.</h2><p>A CV cannot promise an outcome. Clear choices can help someone understand your experience.</p><Link to="/help" className="text-link">Read the practical FAQs <ArrowRight size={15} /></Link></div></Reveal><div className="advice-list">{advice.map(([title, body], index) => <Reveal key={title} delay={(index % 2) * 90}><article><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{body}</p></div></article></Reveal>)}</div></div></section>
 
