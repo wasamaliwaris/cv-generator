@@ -201,12 +201,12 @@ try {
 
   const articlePaths = ARTICLES.map((article) => `/resources/${article.slug}`);
   const paths = [
-    '/', '/ats-checker', '/builder', '/express', '/templates', '/profile', '/my-cvs',
+    '/', '/ai-cv', '/ats-checker', '/builder', '/express', '/templates', '/profile', '/my-cvs',
     '/cover-letter', '/help', '/privacy', '/terms', '/about', '/contact', '/resources',
     ...articlePaths,
   ];
   const sitemapRecords = [];
-  const prerenderPaths = new Set(['/', '/templates', '/help', '/privacy', '/terms', '/about', '/contact', '/resources', ...articlePaths]);
+  const prerenderPaths = new Set(['/', '/ai-cv', '/templates', '/help', '/privacy', '/terms', '/about', '/contact', '/resources', ...articlePaths]);
   const seenTitles = new Map();
   const seenDescriptions = new Map();
 
@@ -257,7 +257,7 @@ try {
 
     if (!metadata.robots?.includes('noindex')) {
       const article = ARTICLES.find((item) => routePath === `/resources/${item.slug}`);
-      const lastmod = article ? validMonth(article.updated) : '2026-12-15';
+      const lastmod = article ? validMonth(article.updated) : '2026-12-18';
       sitemapRecords.push({
         loc: canonical,
         ...(lastmod ? { lastmod } : {}),

@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Link, Navigate, Route, Routes, StaticRouter, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes, StaticRouter, useLocation } from 'react-router-dom';
 import { AppProvider } from './app-context';
 import { ThemeProvider } from './theme';
 import { ErrorBoundary } from './error-boundary';
@@ -7,6 +7,7 @@ import { Footer, SiteHeader, SkipLink } from './ui';
 import { AnalyticsConsent } from './analytics';
 
 const LandingPage = lazy(() => import('./landing').then((m) => ({ default: m.LandingPage })));
+const AiCvPage = lazy(() => import('./ai-cv').then((m) => ({ default: m.AiCvPage })));
 const AtsCheckerPage = lazy(() => import('./ats-checker').then((m) => ({ default: m.AtsCheckerPage })));
 const BuilderPage = lazy(() => import('./builder').then((m) => ({ default: m.BuilderPage })));
 const ExpressPage = lazy(() => import('./express').then((m) => ({ default: m.ExpressPage })));
@@ -40,7 +41,7 @@ function AppShell() {
   const { pathname } = useLocation();
   return <div className="app-shell"><SkipLink /><SiteHeader /><ErrorBoundary key={pathname}><ScrollToTop /><Suspense fallback={<RouteLoading />}><Routes>
     <Route path="/" element={<LandingPage />} />
-    <Route path="/ai-cv" element={<Navigate to="/builder" replace />} />
+    <Route path="/ai-cv" element={<AiCvPage />} />
     <Route path="/ats-checker" element={<AtsCheckerPage />} />
     <Route path="/builder" element={<BuilderPage />} />
     <Route path="/express" element={<ExpressPage />} />

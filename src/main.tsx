@@ -7,6 +7,7 @@ import './ats.css';
 import './analytics.css';
 import './layout-fixes.css';
 import './templates.css';
+import './ai-cv.css';
 
 const root = document.getElementById('root')!;
 const app = <React.StrictMode><App /></React.StrictMode>;
