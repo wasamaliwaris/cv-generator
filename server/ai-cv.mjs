@@ -72,9 +72,11 @@ const pktExpiry = (date = new Date(Date.now() + DAY * 1000)) => {
   return `${stamp.slice(0, 8)} ${stamp.slice(8)}`;
 };
 
+const redisUrl = (env) => env.AI_CV_REDIS_URL || env.ATS_REDIS_URL || env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
+const redisToken = (env) => env.AI_CV_REDIS_TOKEN || env.ATS_REDIS_TOKEN || env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
 export function aiCvConfig(env = process.env) {
   const secret = env.AI_CV_LICENSE_SECRET || env.ATS_ACCESS_SECRET;
-  const redisReady = Boolean((env.AI_CV_REDIS_URL || env.ATS_REDIS_URL) && (env.AI_CV_REDIS_TOKEN || env.ATS_REDIS_TOKEN));
+  const redisReady = Boolean(redisUrl(env) && redisToken(env));
   const coreReady = Boolean(secret && secret.length >= 32 && redisReady);
   const pricePkr = Number.parseInt(env.AI_CV_PRICE_PKR || '280', 10);
   return {
@@ -91,11 +93,11 @@ export function aiCvConfig(env = process.env) {
   };
 }
 
+// Accept the names Vercel's Upstash marketplace integration injects
+// (KV_REST_API_* / UPSTASH_REDIS_REST_*) so connecting Redis in the
+// Vercel dashboard works without copying values by hand.
 function redisFor(env, fetcher) {
-  return redisClient({
-    ATS_REDIS_URL: env.AI_CV_REDIS_URL || env.ATS_REDIS_URL,
-    ATS_REDIS_TOKEN: env.AI_CV_REDIS_TOKEN || env.ATS_REDIS_TOKEN,
-  }, fetcher);
+  return redisClient({ ATS_REDIS_URL: redisUrl(env), ATS_REDIS_TOKEN: redisToken(env) }, fetcher);
 }
 export const claimTokenFor = (secret, orderId) => createHmac('sha256', secret).update(`pathcv-ai-cv-claim:${orderId}`).digest('base64url');
 const orderKey = (id) => `pathcv:ai-cv:order:${id}`;
