@@ -51,7 +51,7 @@ function upsertDocument(doc: CVDocument, update: (callback: (current: import('./
 }
 
 export function BuilderPage() {
-  usePageMeta({ title: 'Free CV Builder \u2014 Create & Download Your CV as PDF | PathCV', description: 'Build a professional CV step by step with live preview, sixteen templates, and free PDF export. No signup \u2014 your data stays in your browser.', path: '/builder' });
+  usePageMeta({ title: 'No Signup CV Builder \u2014 Free PDF Download | PathCV', description: 'No signup CV builder with live preview, sixteen free templates and PDF export. Build step by step \u2014 your data stays in your browser.', path: '/builder' });
   const { data, setData, saveState } = useAppData();
   const location = useLocation();
   const navigate = useNavigate();
@@ -235,9 +235,9 @@ export function BuilderPage() {
   const latestSaved = useMemo(() => [...data.documents].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0], [data.documents]);
 
   if (!draft) {
-    return <div className="builder-start page-width">
+    return <main id="main-content" tabIndex={-1} className="builder-start page-width">
       <input ref={openFileRef} type="file" accept={OPEN_FILE_ACCEPT} className="sr-only" aria-label="Open a CV file from your device" onChange={(e) => { void openFromDevice(e.target.files?.[0]); }} />
-      <div className="builder-start-copy"><div className="eyebrow">PathCV builder</div><h1>Build your CV, step by step.</h1><p>Build a clear, editable CV in small steps. Your work saves in this browser as you go.</p><div className="start-trust"><span><ShieldCheck size={16} /> Free PDF, no account</span><span><Save size={16} /> Local autosave</span></div></div>
+      <div className="builder-start-copy"><div className="eyebrow">PathCV builder</div><h1>No signup CV builder, step by step.</h1><p>Build a clear, editable CV in small steps. Your work saves in this browser as you go.</p><div className="start-trust"><span><ShieldCheck size={16} /> Free PDF, no account</span><span><Save size={16} /> Local autosave</span></div></div>
       <section className="start-open-panel" aria-label="Open a CV file from your device">
         <span className="resume-icon"><FolderOpen size={17} /></span>
         <div className="start-open-text">
@@ -261,7 +261,7 @@ export function BuilderPage() {
       {savedCvCount === 0
         ? <p className="start-existing">Made a CV here before? Saved CVs live in this browser only — <Link to="/my-cvs">check your saved CVs</Link>, or go to <Link to="/profile">Profile</Link> to import a JSON backup if you switched device, browser, or cleared your browsing data.</p>
         : <p className="start-existing">Have CV versions saved here? <Link to="/my-cvs">Open your saved CVs</Link><span> · </span><Link to={'/builder?id=' + (latestSaved?.id ?? '')} rel="nofollow">Edit your last CV</Link></p>}
-    </div>;
+    </main>;
   }
 
   const profile = draft.profileSnapshot;
@@ -289,7 +289,7 @@ export function BuilderPage() {
         <div className="step-nav-help"><CircleHelp size={16} /><span>Every section is optional. Skip anything that does not fit.</span></div>
       </aside>
 
-      <main className="builder-editor-column">
+      <main id="main-content" tabIndex={-1} className="builder-editor-column">
         <div className="builder-editor-card">
           <div className="editor-heading"><div className="eyebrow">SECTION {String(currentStep + 1).padStart(2, '0')}</div><h1>{steps[currentStep].title}</h1><p>{steps[currentStep].description}</p></div>
           <div className="pro-tip"><Lightbulb size={15} /><span><strong>Pro tip: </strong>{STEP_TIPS[currentStep]}</span></div>

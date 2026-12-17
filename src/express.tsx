@@ -35,7 +35,7 @@ function splitList(value: string): string[] {
 }
 
 export function ExpressPage() {
-  usePageMeta({ title: 'Express CV Maker: a CV in 2 Minutes \u2014 PathCV', description: 'Answer six quick steps and get a complete CV in about two minutes. Free templates and PDF export, no account needed.', path: '/express' });
+  usePageMeta({ title: 'Express CV Maker \u2014 No Signup, CV in 2 Minutes | PathCV', description: 'No signup CV builder in express mode: answer six quick steps and get a complete CV in about two minutes. Free templates and PDF export.', path: '/express' });
   const { setData } = useAppData();
   const navigate = useNavigate();
   const [kitId, setKitId] = useState('');

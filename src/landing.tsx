@@ -74,15 +74,15 @@ const homeFaqs = [
   },
   {
     question: "Can I use PathCV as a free resume maker?",
-    answer: "Yes. The same free resume builder makes a resume or a CV: choose a template, write or import your details, check your text with the free ATS resume checker, and save a PDF without creating an account.",
+    answer: "Yes. The same free resume builder makes a resume or a CV: choose a template, write or import your details, check your text with the free ATS score checker, and save a PDF without creating an account.",
   },
   {
     question: "What is the best free CV template to use?",
-    answer: "For most applications, start with a simple one-column CV template with standard section headings and contact details in the main body. PathCV has ten free CV templates, from classic to creative, and switching designs never removes your content.",
+    answer: "For most applications, start with a simple one-column CV template with standard section headings and contact details in the main body. PathCV has sixteen free CV templates, from classic to creative, and switching designs never removes your content.",
   },
   {
     question: "How do I check if my resume is ATS-friendly?",
-    answer: "Use the free ATS resume checker: upload or paste your CV, optionally add the job description, and review the score and suggestions. Treat it as a guide — no checker can promise how a particular employer's system will screen your application.",
+    answer: "Use the free ATS score checker: upload or paste your CV, optionally add the job description, and review the score and suggestions. Treat it as a guide — no checker can promise how a particular employer's system will screen your application.",
   },
   {
     question: "Can I download my CV as a PDF for free?",
@@ -154,7 +154,7 @@ export function LandingPage() {
       if (openFileRef.current) openFileRef.current.value = '';
     }
   };
-  usePageMeta({ title: 'Free CV Maker & Resume Builder | No Signup | PathCV', description: 'Free CV maker with 16 CV templates, an ATS resume checker and PDF download. No signup, no watermark — your drafts stay on your device.', path: '/' });
+  usePageMeta({ title: 'Free CV Maker | No Signup CV Builder | PathCV', description: 'No signup CV builder with 16 free CV templates, a free ATS score checker and PDF download. No watermark — drafts stay on your device.', path: '/' });
   return <main className="landing-page"><JsonLd data={homeJsonLd} />
     <section className="hero-section">
       <div className="hero-glow" aria-hidden="true" />
@@ -165,9 +165,9 @@ export function LandingPage() {
           <div className="hero-badge"><span className="hero-badge-dot"><Sparkles size={12} /></span> Free forever · No signup needed</div>
           <div className="hero-overline"><span className="overline-rule" />YOUR WORK, YOUR WAY</div>
           <h1>Free CV maker &amp; resume builder,<br /><em>without signup.</em></h1>
-          <p className="hero-subtitle">PathCV is a free CV generator and resume maker with sixteen CV templates, a free ATS resume checker, and print-ready PDF download — no signup, no watermark, and your drafts stay on your device.</p>
+          <p className="hero-subtitle">PathCV is a no signup CV builder, free CV generator and resume maker with sixteen CV templates, a free ATS score checker, and print-ready PDF download — no watermark, and your drafts stay on your device.</p>
           <div className="hero-actions"><Link to="/builder?new=1" rel="nofollow" className="button button-primary button-large">Make my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse free CV templates</Link></div>
-          <Link to="/ats-checker" className="arrow-link landing-ats-link">Try the free ATS resume checker <ArrowRight size={15} /></Link>
+          <Link to="/ats-checker" className="arrow-link landing-ats-link">Try the free ATS score checker <ArrowRight size={15} /></Link>
           <p className="hero-promise"><ShieldCheck size={15} />{message('promise')}</p>
           <button type="button" className="resume-card hero-open-cv" disabled={openingFile} onClick={() => openFileRef.current?.click()}>
             <span className="resume-icon"><FolderOpen size={16} /></span>
@@ -220,7 +220,7 @@ export function LandingPage() {
 
     <section className="templates-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">SIXTEEN WAYS TO FRAME IT</div><h2>16 free CV templates &amp; resume templates.<br /><em>Make one yours.</em></h2></div><Link to="/templates" className="arrow-link">See all free CV templates <ArrowRight size={16} /></Link></div></Reveal><div className="landing-templates-grid">{TEMPLATE_ORDER.slice(0, 8).map((id, i) => <Reveal key={id} delay={i * 90}><LandingTemplateCard id={id} /></Reveal>)}</div><Reveal><p className="sample-disclaimer"><Info size={14} /> Template thumbnails are layout illustrations. Your own content stays editable and is not shared.</p></Reveal></div></section>
 
-    <section className="advice-section section-space"><div className="page-width advice-layout"><Reveal><div className="advice-intro"><div className="eyebrow">A FEW GOOD HABITS</div><h2>CV tips that help readers — and ATS software.</h2><p>A CV cannot promise an outcome. Clear choices can help someone understand your experience.</p><Link to="/help" className="text-link">Read the practical FAQs <ArrowRight size={15} /></Link></div></Reveal><div className="advice-list">{advice.map(([title, body], index) => <Reveal key={title} delay={(index % 2) * 90}><article><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{body}</p></div></article></Reveal>)}</div></div></section>
+    <section className="advice-section section-space"><div className="page-width advice-layout"><Reveal><div className="advice-intro"><div className="eyebrow">A FEW GOOD HABITS</div><h2>Free ATS score checker tips for readers — and ATS software.</h2><p>A CV cannot promise an outcome. Clear choices can help someone understand your experience.</p><Link to="/help" className="text-link">Read the practical FAQs <ArrowRight size={15} /></Link></div></Reveal><div className="advice-list">{advice.map(([title, body], index) => <Reveal key={title} delay={(index % 2) * 90}><article><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{body}</p></div></article></Reveal>)}</div></div></section>
 
     <section className="faq-section section-space"><div className="page-width faq-layout"><Reveal><div><div className="eyebrow">GOOD TO KNOW</div><h2>Free CV maker FAQs,<br /><em>no fine print.</em></h2><Link to="/help" className="arrow-link">Browse FAQs <ArrowRight size={16} /></Link><Link to="/resources" className="arrow-link">Explore free CV guides <ArrowRight size={16} /></Link></div></Reveal><Reveal delay={120}><div className="faq-list">{homeFaqs.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}{question === 'How do I check if my resume is ATS-friendly?' && <> <Link to="/resources/tailor-cv-for-ats">Read the ATS tailoring guide</Link>.</>}</p></details>)}</div></Reveal></div></section>
 
