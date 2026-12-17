@@ -92,6 +92,8 @@ test('license keys are permanent-format, hashed and encrypted at rest', () => {
   assert.equal(aiCvConfig(env).priceUsdCents, 100);
   assert.deepEqual(aiCvConfig(env).providers, { stripe: true, jazzcash: true, easypaisa: true });
   assert.equal(aiCvConfig({}).providers.stripe, false);
+  assert.equal(aiCvConfig({ AI_CV_LICENSE_SECRET: secret, KV_REST_API_URL: 'https://redis.example', KV_REST_API_TOKEN: 't' }).coreReady, true);
+  assert.equal(aiCvConfig({ AI_CV_LICENSE_SECRET: secret, UPSTASH_REDIS_REST_URL: 'https://redis.example', UPSTASH_REDIS_REST_TOKEN: 't' }).coreReady, true);
 });
 
 test('provider signatures and hashes verify', () => {
