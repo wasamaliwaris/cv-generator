@@ -1,0 +1,69 @@
+/* AI CV creator — matches the PR #64 landing palette and card language. */
+.ai-cv-page { max-width: 1180px; }
+.ai-cv-hero {
+  display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 44px; align-items: center;
+  margin-bottom: 30px;
+}
+.ai-cv-hero h1 {
+  margin: 14px 0 16px; font-family: var(--font-serif);
+  font-size: clamp(40px, 5.4vw, 66px); line-height: 1.02;
+  letter-spacing: -0.028em; font-weight: 500;
+}
+.ai-cv-hero > div > p { max-width: 680px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.75; }
+.ai-cv-points { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+.ai-cv-points li { display: flex; align-items: center; gap: 9px; color: var(--ink-soft); font-size: 13.5px; font-weight: 650; }
+.ai-cv-points svg { color: var(--teal-dark); flex: 0 0 auto; }
+.ai-cv-price-card {
+  padding: 34px 30px; border-radius: var(--radius-xl); color: #fff;
+  background: linear-gradient(130deg, #0e3b34 0%, #0b2c3e 58%, #0a1f33 100%);
+  box-shadow: var(--shadow-lg); text-align: left;
+}
+.ai-cv-price-card svg { color: #7fe3c3; }
+.ai-cv-price-card strong { display: block; margin-top: 14px; font-family: var(--font-serif); font-size: 64px; line-height: 1; font-weight: 500; }
+.ai-cv-price-card span { display: block; margin-top: 8px; color: #dff5ec; font-weight: 750; }
+.ai-cv-price-card small { display: block; margin-top: 14px; color: #a9bfd0; line-height: 1.6; }
+.ai-cv-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 22px; align-items: start; margin-top: 22px; }
+.ai-cv-card {
+  padding: 28px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-sm);
+}
+.ai-cv-card h2, .ai-cv-card h3 { display: flex; align-items: center; gap: 9px; letter-spacing: -0.02em; }
+.ai-cv-card h2 { margin: 0 0 20px; font-size: 21px; }
+.ai-cv-card h3 { margin: 0 0 16px; font-size: 16px; }
+.ai-cv-card hr { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
+.ai-cv-providers { display: grid; gap: 11px; margin-top: 18px; }
+.ai-cv-providers .button { flex-direction: column; gap: 2px; min-height: 58px; padding: 10px 16px; }
+.ai-cv-providers .button span { font-size: 11px; font-weight: 600; opacity: 0.78; }
+.ai-cv-fineprint { color: var(--muted); font-size: 12px; line-height: 1.65; }
+.ai-cv-unlocked { display: flex; align-items: center; gap: 8px; color: var(--teal-dark); font-weight: 750; font-size: 13px; }
+.ai-cv-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ai-cv-consent { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.6; cursor: pointer; }
+.ai-cv-consent input { margin-top: 3px; accent-color: var(--teal-dark); }
+.ai-cv-generate { width: 100%; }
+.ai-cv-generate:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Homepage section directly after Templates. */
+.ai-cv-home-section { padding-top: 8px; }
+.ai-cv-home-card {
+  display: flex; justify-content: space-between; align-items: center; gap: 36px;
+  padding: 44px 48px; border-radius: var(--radius-xl); color: #fff;
+  background: linear-gradient(130deg, #0e3b34 0%, #0b2c3e 55%, #0a1f33 100%);
+  box-shadow: var(--shadow-lg);
+}
+.ai-cv-home-card .eyebrow { color: #7fe3c3; }
+.ai-cv-home-card .eyebrow::before { background: linear-gradient(90deg, #2dd4a7, #7fe3c3); }
+.ai-cv-home-card h2 {
+  margin: 12px 0 10px; font-family: var(--font-serif);
+  font-size: clamp(30px, 3.6vw, 44px); font-weight: 500;
+  letter-spacing: -0.025em; line-height: 1.08; color: #fff;
+}
+.ai-cv-home-card p { margin: 0; max-width: 620px; color: #b9cfdb; font-size: 14px; line-height: 1.7; }
+.ai-cv-home-actions { display: flex; flex-direction: column; gap: 11px; flex: 0 0 auto; align-items: stretch; }
+.ai-cv-home-actions small { color: #a9bfd0; text-align: center; line-height: 1.5; }
+
+@media (max-width: 860px) {
+  .ai-cv-hero, .ai-cv-grid { grid-template-columns: 1fr; }
+  .ai-cv-home-card { flex-direction: column; align-items: stretch; padding: 34px 26px; }
+  .ai-cv-form-grid { grid-template-columns: 1fr; }
+  .ai-cv-card { padding: 22px; }
+}

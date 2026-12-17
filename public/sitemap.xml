@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.pathcv.com/</loc></url>
-  <url><loc>https://www.pathcv.com/ats-checker</loc></url>
-  <url><loc>https://www.pathcv.com/builder</loc></url>
-  <url><loc>https://www.pathcv.com/express</loc></url>
-  <url><loc>https://www.pathcv.com/templates</loc></url>
-  <url><loc>https://www.pathcv.com/cover-letter</loc></url>
-  <url><loc>https://www.pathcv.com/help</loc></url>
-  <url><loc>https://www.pathcv.com/privacy</loc></url>
-  <url><loc>https://www.pathcv.com/terms</loc></url>
-  <url><loc>https://www.pathcv.com/about</loc></url>
-  <url><loc>https://www.pathcv.com/contact</loc></url>
-  <url><loc>https://www.pathcv.com/resources</loc></url>
+  <url><loc>https://www.pathcv.com/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/ai-cv</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/ats-checker</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/builder</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/express</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/templates</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/cover-letter</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/help</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/privacy</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/terms</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/about</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/contact</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.pathcv.com/resources</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://www.pathcv.com/resources/tailor-cv-for-ats</loc><lastmod>2026-12</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://www.pathcv.com/resources/cv-vs-resume</loc><lastmod>2026-12</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://www.pathcv.com/resources/common-cv-mistakes</loc><lastmod>2026-10</lastmod><changefreq>monthly</changefreq></url>

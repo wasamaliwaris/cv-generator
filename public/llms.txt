@@ -6,7 +6,7 @@ PathCV is an English-language tool, independently built and maintained by Muhamm
 
 ## Key facts
 
-- Price: free. The builder, all sixteen templates, Express mode, PDF export, and the basic ATS check cost nothing.
+- Price: the builder, all sixteen templates, Express mode, PDF export, and the basic ATS check are free. An optional AI CV creator costs a one-time $1 USD (Pakistan wallets pay the rupee price shown at checkout) and unlocks permanently with email and license key.
 - Account: none required. There is no signup.
 - Privacy: CV drafts and profile details are stored in the visitor's own browser on their device, not synced to an account. The ATS checker processes only the CV and optional job description the user chooses to submit for analysis.
 - Import: an existing CV can be opened from a PDF, Word (.docx), text, or PathCV JSON file and turned into an editable draft in the browser.
@@ -18,6 +18,7 @@ PathCV is an English-language tool, independently built and maintained by Muhamm
 ## Tools
 
 - [No signup CV builder](https://www.pathcv.com/builder): Create and edit a CV step by step, choose a template, and print or save it as a PDF.
+- [Create CV using AI — $1](https://www.pathcv.com/ai-cv): Optional AI CV creator. Pay once with Stripe, JazzCash or EasyPaisa; permanent email and license key unlock; edit in the same sixteen templates.
 - [Free ATS score checker](https://www.pathcv.com/ats-checker): Check a CV for parsing and readability signals, optionally against a job description.
 - [CV templates](https://www.pathcv.com/templates): Browse the sixteen free layouts — classic, modern, and creative.
 - [Express CV builder](https://www.pathcv.com/express): Build a CV from one short page of essentials in about two minutes.
@@ -53,7 +54,7 @@ PathCV is an English-language tool, independently built and maintained by Muhamm
 
 ## Common questions
 
-- Is PathCV really free? Yes — builder, templates, Express mode, PDF export, and basic ATS checks are free, with no signup or watermark.
+- Is PathCV really free? The builder, templates, Express mode, PDF export, and basic ATS checks are free, with no signup or watermark. Only the optional AI CV creator costs a one-time $1.
 - Do I need an account? No. Drafts stay in your browser; export a JSON backup before changing browsers or clearing site data.
 - Will my CV pass every ATS? No tool can promise that. Use standard headings, list only skills you genuinely have, and treat the score as a guide.
 - Which template should I choose? For a straightforward, text-first CV, start with a simple one-column design and keep contact details and headings in the main body.
