@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes } from 'node:crypto';
 import { AtsError } from './ats-document.mjs';
 import { rateGuard, redisClient, requestKey, signToken, verifyToken } from './ats-access.mjs';
 
@@ -31,47 +31,6 @@ export function decryptLicense(secret, cipherText) {
   return Buffer.concat([decipher.update(body), decipher.final()]).toString('utf8');
 }
 
-export function jazzCashHash(fields, integritySalt) {
-  const values = Object.keys(fields)
-    .filter((key) => key !== 'pp_SecureHash' && fields[key] !== '' && fields[key] !== undefined && fields[key] !== null)
-    .sort()
-    .map((key) => String(fields[key]));
-  return createHmac('sha256', integritySalt).update(`${integritySalt}&${values.join('&')}`).digest('hex').toUpperCase();
-}
-
-export function easyPaisaHashedRequest(fields, hashKey) {
-  const order = ['amount', 'autoRedirect', 'emailAddr', 'mobileNum', 'orderRefNum', 'paymentMethod', 'postBackURL', 'storeId'];
-  const plain = order.map((key) => `${key}=${fields[key] ?? ''}`).join('&');
-  const key = Buffer.from(hashKey, 'utf8');
-  const algorithm = key.length === 16 ? 'aes-128-ecb' : key.length === 24 ? 'aes-192-ecb' : key.length === 32 ? 'aes-256-ecb' : null;
-  if (!algorithm) throw new AtsError(503, 'EasyPaisa is not configured correctly.');
-  const cipher = createCipheriv(algorithm, key, null);
-  return Buffer.concat([cipher.update(plain, 'utf8'), cipher.final()]).toString('base64');
-}
-
-export function verifyStripeSignature(rawBody, header, secret, nowSeconds = Math.floor(Date.now() / 1000)) {
-  if (!secret || typeof header !== 'string') return false;
-  const parts = Object.fromEntries(header.split(',').map((part) => part.split('=').map((value) => value.trim())));
-  const timestamp = Number(parts.t);
-  if (!Number.isSafeInteger(timestamp) || Math.abs(nowSeconds - timestamp) > 300 || !parts.v1) return false;
-  const expected = createHmac('sha256', secret).update(`${timestamp}.${rawBody}`).digest();
-  const actual = Buffer.from(parts.v1, 'hex');
-  return actual.length === expected.length && timingSafeEqual(actual, expected);
-}
-
-const pktDateTime = (date = new Date()) => {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Karachi', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
-  }).formatToParts(date);
-  const value = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return `${value.year}${value.month}${value.day}${value.hour}${value.minute}${value.second}`;
-};
-const pktExpiry = (date = new Date(Date.now() + DAY * 1000)) => {
-  const stamp = pktDateTime(date);
-  return `${stamp.slice(0, 8)} ${stamp.slice(8)}`;
-};
-
 const redisUrl = (env) => env.AI_CV_REDIS_URL || env.ATS_REDIS_URL || env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
 const redisToken = (env) => env.AI_CV_REDIS_TOKEN || env.ATS_REDIS_TOKEN || env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
 export function aiCvConfig(env = process.env) {
@@ -85,11 +44,9 @@ export function aiCvConfig(env = process.env) {
     priceUsdCents: AI_CV_PRICE_USD_CENTS,
     pricePkr: Number.isSafeInteger(pricePkr) && pricePkr > 0 ? pricePkr : 280,
     aiReady: Boolean(env.OPENAI_API_KEY),
-    providers: {
-      stripe: coreReady && Boolean(env.STRIPE_SECRET_KEY),
-      jazzcash: coreReady && Boolean(env.JAZZCASH_MERCHANT_ID && env.JAZZCASH_PASSWORD && env.JAZZCASH_INTEGRITY_SALT),
-      easypaisa: coreReady && Boolean(env.EASYPAISA_STORE_ID && env.EASYPAISA_HASH_KEY),
-    },
+    // No payment gateway is connected right now; a new provider will be
+    // added here when chosen. Checkout stays closed until then.
+    checkoutAvailable: false,
   };
 }
 
@@ -253,7 +210,6 @@ const parseJson = (buffer) => {
   try { const value = JSON.parse(buffer.toString('utf8')); if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(); return value; }
   catch { throw new AtsError(400, 'Invalid request.'); }
 };
-const parseForm = (buffer) => Object.fromEntries(new URLSearchParams(buffer.toString('utf8')));
 
 function originFor(req, env) {
   if (env.AI_CV_APP_ORIGIN) return env.AI_CV_APP_ORIGIN.replace(/\/$/, '');
@@ -274,7 +230,6 @@ export function createAiCvHandler(env = process.env, fetcher = fetch) {
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.end(JSON.stringify(data));
     };
-    const redirect = (location) => { res.statusCode = 303; res.setHeader('Location', location); res.end(); };
     res.setHeader('Cache-Control', 'private, no-store, max-age=0');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Vary', 'Cookie');
@@ -290,75 +245,9 @@ export function createAiCvHandler(env = process.env, fetcher = fetch) {
         let unlocked = false;
         if (session?.licenseHash && redis) unlocked = Boolean(await getJson(redis, licenseKeyFor(session.licenseHash)));
         return send(200, {
-          priceUsd: '1.00', pricePkr: config.pricePkr, providers: config.providers,
+          priceUsd: '1.00', pricePkr: config.pricePkr, checkoutAvailable: config.checkoutAvailable,
           aiReady: config.aiReady, coreReady: config.coreReady, unlocked,
         });
-      }
-
-      if (action === 'stripe-webhook' && req.method === 'POST') {
-        const raw = await readBody(req, 200000);
-        if (!verifyStripeSignature(raw.toString('utf8'), req.headers['stripe-signature'], env.STRIPE_WEBHOOK_SECRET)) {
-          throw new AtsError(400, 'Invalid Stripe signature.');
-        }
-        const event = parseJson(raw);
-        if (event.type === 'checkout.session.completed') {
-          const session = event.data?.object;
-          const order = redis && session?.metadata?.order_id ? await getJson(redis, orderKey(session.metadata.order_id)) : null;
-          if (order && session.payment_status === 'paid' && session.amount_total === AI_CV_PRICE_USD_CENTS && session.currency === 'usd') {
-            await markOrderPaid({ redis, env, fetcher, order, providerReference: session.id });
-          }
-        }
-        return send(200, { received: true });
-      }
-
-      if (action === 'jazzcash-return' && req.method === 'POST') {
-        if (!redis || !config.providers.jazzcash) throw new AtsError(503, 'JazzCash is not configured.');
-        const fields = parseForm(await readBody(req, 20000));
-        const orderId = fields.ppmpf_1;
-        const order = orderId ? await getJson(redis, orderKey(orderId)) : null;
-        const expectedHash = jazzCashHash(fields, env.JAZZCASH_INTEGRITY_SALT);
-        const hashOk = fields.pp_SecureHash && fields.pp_SecureHash.length === expectedHash.length
-          && timingSafeEqual(Buffer.from(fields.pp_SecureHash.toUpperCase()), Buffer.from(expectedHash));
-        if (!order || !hashOk || fields.pp_MerchantID !== env.JAZZCASH_MERCHANT_ID
-          || Number(fields.pp_Amount) !== config.pricePkr * 100 || fields.pp_TxnCurrency !== 'PKR') {
-          return redirect(`${originFor(req, env)}/ai-cv?payment=failed`);
-        }
-        if (fields.pp_ResponseCode !== '000') return redirect(`${originFor(req, env)}/ai-cv?payment=failed`);
-        const paid = await markOrderPaid({ redis, env, fetcher, order, providerReference: fields.pp_TxnRefNo });
-        return redirect(`${originFor(req, env)}/ai-cv?claim=${encodeURIComponent(paid.id)}.${encodeURIComponent(claimTokenFor(config.secret, paid.id))}`);
-      }
-
-      if (action === 'easypaisa-return' && req.method === 'GET') {
-        if (!redis || !config.providers.easypaisa) throw new AtsError(503, 'EasyPaisa is not configured.');
-        const authToken = url.searchParams.get('auth_token');
-        const orderId = url.searchParams.get('orderId');
-        const order = orderId ? await getJson(redis, orderKey(orderId)) : null;
-        if (!order || !authToken) return redirect(`${originFor(req, env)}/ai-cv?payment=failed`);
-        order.easyPaisaAuthHash = sha256(authToken);
-        order.easyPaisaHandshakeAt = new Date().toISOString();
-        await setJson(redis, orderKey(order.id), order);
-        const confirmUrl = env.EASYPAISA_ENV === 'production'
-          ? 'https://easypay.easypaisa.com.pk/easypay/Confirm.jsf'
-          : 'https://easypaystg.easypaisa.com.pk/easypay/Confirm.jsf';
-        const finalUrl = `${originFor(req, env)}/api/ai-cv?action=easypaisa-final`;
-        res.statusCode = 200;
-        res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-        return res.end(`<!doctype html><title>Confirming EasyPaisa payment</title><form method="post" action="${esc(confirmUrl)}"><input type="hidden" name="auth_token" value="${esc(authToken)}"><input type="hidden" name="postBackURL" value="${esc(finalUrl)}"><noscript><button type="submit">Confirm payment</button></noscript></form><script>document.forms[0].submit()</script>`);
-      }
-
-      if (action === 'easypaisa-final' && ['GET', 'POST'].includes(req.method)) {
-        if (!redis || !config.providers.easypaisa) throw new AtsError(503, 'EasyPaisa is not configured.');
-        const fields = req.method === 'POST' ? parseForm(await readBody(req, 20000)) : Object.fromEntries(url.searchParams);
-        const orderId = fields.orderRefNumber || fields.orderRefNum;
-        const order = orderId ? await getJson(redis, orderKey(orderId)) : null;
-        const success = fields.status === '0000' || fields.desc === '0000'
-          || String(fields.status).toLowerCase() === 'success';
-        if (!order || !order.easyPaisaAuthHash || !success) {
-          return redirect(`${originFor(req, env)}/ai-cv?payment=failed`);
-        }
-        const paid = await markOrderPaid({ redis, env, fetcher, order, providerReference: fields.transactionId || orderId });
-        return redirect(`${originFor(req, env)}/ai-cv?claim=${encodeURIComponent(paid.id)}.${encodeURIComponent(claimTokenFor(config.secret, paid.id))}`);
       }
 
       if (req.method !== 'POST') throw new AtsError(405, 'Method not allowed.');
@@ -366,97 +255,11 @@ export function createAiCvHandler(env = process.env, fetcher = fetch) {
       await limiter(`ai-cv:ip:${requestKey(req)}`, 40, 600);
       const data = parseJson(await readBody(req, action === 'generate' ? 30000 : 5000));
 
-      if (action === 'checkout') {
-        const email = normalizeEmail(data.email);
-        const provider = clean(data.provider, 20);
-        if (!validEmail(email)) throw new AtsError(400, 'Enter a valid email for your license key.');
-        if (!config.providers[provider] || !redis) throw new AtsError(503, 'That payment method is not available yet.');
-        const order = {
-          id: randomBytes(10).toString('hex'), email, provider,
-          amount: provider === 'stripe' ? AI_CV_PRICE_USD_CENTS : config.pricePkr,
-          currency: provider === 'stripe' ? 'USD' : 'PKR', status: 'pending',
-          createdAt: new Date().toISOString(),
-        };
-        order.claimHash = sha256(claimTokenFor(config.secret, order.id));
-        await setJson(redis, orderKey(order.id), order);
-        const origin = originFor(req, env);
-        const claimUrl = `${origin}/ai-cv?claim=${encodeURIComponent(order.id)}.${encodeURIComponent(claimTokenFor(config.secret, order.id))}`;
-
-        if (provider === 'stripe') {
-          const form = new URLSearchParams({
-            mode: 'payment', success_url: claimUrl, cancel_url: `${origin}/ai-cv?payment=cancelled`,
-            customer_email: email, 'metadata[order_id]': order.id, 'metadata[email]': email,
-            'line_items[0][quantity]': '1',
-            'line_items[0][price_data][currency]': 'usd',
-            'line_items[0][price_data][unit_amount]': String(AI_CV_PRICE_USD_CENTS),
-            'line_items[0][price_data][product_data][name]': 'PathCV AI CV creator — permanent unlock',
-            'line_items[0][price_data][product_data][description]': 'One-time $1 unlock for the PathCV AI CV creator. License key by email.',
-          });
-          const response = await fetcher('https://api.stripe.com/v1/checkout/sessions', {
-            method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000),
-            headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: form,
-          });
-          const session = await response.json().catch(() => ({}));
-          if (!response.ok || !session.url) throw new AtsError(502, 'Stripe checkout could not be started.');
-          order.stripeSessionId = session.id;
-          await setJson(redis, orderKey(order.id), order);
-          return send(200, { url: session.url });
-        }
-
-        if (provider === 'jazzcash') {
-          const now = new Date();
-          const fields = {
-            pp_Version: '1.1', pp_TxnType: 'MWALLET', pp_Language: 'EN',
-            pp_MerchantID: env.JAZZCASH_MERCHANT_ID, pp_SubMerchantID: '',
-            pp_Password: env.JAZZCASH_PASSWORD, pp_BankID: 'TBANK', pp_ProductID: 'RETL',
-            pp_TxnRefNo: `T${pktDateTime(now)}${order.id.slice(0, 6)}`,
-            pp_Amount: String(config.pricePkr * 100), pp_TxnCurrency: 'PKR',
-            pp_TxnDateTime: pktDateTime(now), pp_BillReference: order.id,
-            pp_Description: 'PathCV AI CV creator permanent unlock',
-            pp_TxnExpiryDateTime: pktDateTime(new Date(now.getTime() + 3600000)),
-            pp_ReturnURL: `${origin}/api/ai-cv?action=jazzcash-return`,
-            ppmpf_1: order.id, ppmpf_2: '', ppmpf_3: '', ppmpf_4: '', ppmpf_5: '',
-          };
-          fields.pp_SecureHash = jazzCashHash(fields, env.JAZZCASH_INTEGRITY_SALT);
-          return send(200, {
-            formAction: env.JAZZCASH_ENV === 'production'
-              ? 'https://payments.jazzcash.com.pk/CustomerPortal/transactionmanagement/merchantform/'
-              : 'https://sandbox.jazzcash.com.pk/CustomerPortal/transactionmanagement/merchantform/',
-            fields,
-          });
-        }
-
-        const fields = {
-          amount: `${config.pricePkr}.0`, storeId: env.EASYPAISA_STORE_ID,
-          postBackURL: `${origin}/api/ai-cv?action=easypaisa-return&orderId=${encodeURIComponent(order.id)}`,
-          orderRefNum: order.id, expiryDate: pktExpiry(), autoRedirect: '1',
-          paymentMethod: 'MA_PAYMENT_METHOD', emailAddr: email, mobileNum: '',
-        };
-        fields.merchantHashedReq = easyPaisaHashedRequest(fields, env.EASYPAISA_HASH_KEY);
-        return send(200, {
-          formAction: env.EASYPAISA_ENV === 'production'
-            ? 'https://easypay.easypaisa.com.pk/easypay/Index.jsf'
-            : 'https://easypaystg.easypaisa.com.pk/easypay/Index.jsf',
-          fields,
-        });
-      }
-
       if (action === 'claim') {
         if (!redis) throw new AtsError(503, 'License service is not available yet.');
         const [orderId, token] = String(data.claim ?? '').split('.');
         let order = orderId ? await getJson(redis, orderKey(orderId)) : null;
         if (!order || !token || sha256(token) !== order.claimHash) throw new AtsError(403, 'That payment claim link is invalid.');
-        if (order.status !== 'paid' && order.provider === 'stripe' && order.stripeSessionId) {
-          const response = await fetcher(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(order.stripeSessionId)}`, {
-            redirect: 'error', signal: AbortSignal.timeout(15000),
-            headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` },
-          });
-          const session = await response.json().catch(() => ({}));
-          if (response.ok && session.payment_status === 'paid' && session.amount_total === AI_CV_PRICE_USD_CENTS && session.currency === 'usd') {
-            order = await markOrderPaid({ redis, env, fetcher, order, providerReference: session.id });
-          }
-        }
         if (order.status !== 'paid' || !order.licenseHash) throw new AtsError(409, 'Payment is still being confirmed. Wait a moment, then try again.');
         const licenseKey = decryptLicense(config.secret, order.licenseCipher);
         order.claimHash = null; order.claimedAt = new Date().toISOString();
