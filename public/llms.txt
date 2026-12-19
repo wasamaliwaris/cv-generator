@@ -18,7 +18,7 @@ PathCV is an English-language tool, independently built and maintained by Muhamm
 ## Tools
 
 - [No signup CV builder](https://www.pathcv.com/builder): Create and edit a CV step by step, choose a template, and print or save it as a PDF.
-- [Create CV using AI — $1](https://www.pathcv.com/ai-cv): Optional AI CV creator. Pay once with Stripe, JazzCash or EasyPaisa; permanent email and license key unlock; edit in the same sixteen templates.
+- [Create CV using AI — $1](https://www.pathcv.com/ai-cv): Optional AI CV creator. One-time payment; online checkout is being set up; permanent email and license key unlock; edit in the same sixteen templates.
 - [Free ATS score checker](https://www.pathcv.com/ats-checker): Check a CV for parsing and readability signals, optionally against a job description.
 - [CV templates](https://www.pathcv.com/templates): Browse the sixteen free layouts — classic, modern, and creative.
 - [Express CV builder](https://www.pathcv.com/express): Build a CV from one short page of essentials in about two minutes.

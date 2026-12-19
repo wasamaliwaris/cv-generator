@@ -9,11 +9,10 @@ import {
 import { SITE_URL } from './site';
 import { Button, Field, InlineNotice, JsonLd, SelectField, TextAreaField, usePageMeta } from './ui';
 
-type Provider = 'stripe' | 'jazzcash' | 'easypaisa';
 interface AiCvConfig {
   priceUsd: string;
   pricePkr: number;
-  providers: Record<Provider, boolean>;
+  checkoutAvailable: boolean;
   aiReady: boolean;
   coreReady: boolean;
   unlocked: boolean;
@@ -27,12 +26,6 @@ interface GeneratedProfile {
   languages: { language: string; proficiency: Profile['languages'][number]['proficiency'] }[];
   projects: { title: string; organization: string; description: string }[];
 }
-
-const PROVIDERS: { id: Provider; name: string; detail: string }[] = [
-  { id: 'stripe', name: 'Stripe', detail: 'International cards · $1.00 USD' },
-  { id: 'jazzcash', name: 'JazzCash', detail: 'Pakistan mobile wallet' },
-  { id: 'easypaisa', name: 'EasyPaisa', detail: 'Pakistan mobile account' },
-];
 
 async function api(action: string, body?: Record<string, unknown>) {
   const response = await fetch(`/api/ai-cv?action=${action}`, body === undefined
@@ -67,7 +60,7 @@ function toProfile(generated: GeneratedProfile): Profile {
 export function AiCvPage() {
   usePageMeta({
     title: 'Create CV Using AI — $1 | No Signup CV Builder | PathCV',
-    description: 'Create a CV using AI for a one-time $1. Pay with Stripe, JazzCash or EasyPaisa, unlock permanently with email and license key, then edit in 16 free templates.',
+    description: 'Create a CV using AI for a one-time $1. Online payments are being set up; unlock permanently with email and license key, then edit in 16 free templates.',
     path: '/ai-cv',
   });
   const { setData } = useAppData();
@@ -110,27 +103,6 @@ export function AiCvPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const checkout = async (provider: Provider) => {
-    setError(''); setNotice(''); setBusy(provider);
-    try {
-      const result = await api('checkout', { email, provider });
-      if (result.url) { window.location.assign(result.url); return; }
-      const formElement = document.createElement('form');
-      formElement.method = 'POST';
-      formElement.action = result.formAction;
-      for (const [name, value] of Object.entries(result.fields as Record<string, string>)) {
-        const input = document.createElement('input');
-        input.type = 'hidden'; input.name = name; input.value = value;
-        formElement.appendChild(input);
-      }
-      document.body.appendChild(formElement);
-      formElement.submit();
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Checkout could not be started.');
-      setBusy('');
-    }
-  };
-
   const unlock = async () => {
     setError(''); setNotice(''); setBusy('unlock');
     try {
@@ -157,8 +129,6 @@ export function AiCvPage() {
     }
   };
 
-  const anyProvider = config ? Object.values(config.providers).some(Boolean) : false;
-
   return <main id="main-content" tabIndex={-1} className="page-width standard-page ai-cv-page">
     <JsonLd data={{
       '@context': 'https://schema.org',
@@ -167,7 +137,7 @@ export function AiCvPage() {
       url: `${SITE_URL}/ai-cv`,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
-      offers: { '@type': 'Offer', price: '1.00', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+      offers: { '@type': 'Offer', price: '1.00', priceCurrency: 'USD', availability: 'https://schema.org/PreOrder' },
     }} />
     <div className="ai-cv-hero">
       <div>
@@ -175,8 +145,7 @@ export function AiCvPage() {
         <h1>Create CV using AI — $1.</h1>
         <p>Pay once, unlock the AI CV creator permanently with your email and license key, then edit the draft in any of PathCV’s 16 templates. The free no signup CV builder, templates, ATS score checker and PDF download stay free.</p>
         <ul className="ai-cv-points">
-          <li><Check size={16} /> One-time $1 USD international price</li>
-          <li><Check size={16} /> JazzCash and EasyPaisa for Pakistan{config ? ` · Rs ${config.pricePkr}` : ''}</li>
+          <li><Check size={16} /> One-time $1 price{config ? ` · Rs ${config.pricePkr} in Pakistan` : ''}</li>
           <li><Check size={16} /> Permanent email + license key unlock, no account password</li>
           <li><Check size={16} /> You review and edit everything before downloading</li>
         </ul>
@@ -185,7 +154,7 @@ export function AiCvPage() {
         <Sparkles size={24} />
         <strong>$1</strong>
         <span>one-time permanent unlock</span>
-        <small>Pakistan wallets are charged the rupee price shown at checkout.</small>
+        <small>Online payments are being set up — checkout will open soon.</small>
       </div>
     </div>
 
@@ -198,18 +167,8 @@ export function AiCvPage() {
         <Field label="Email for your license key" type="email" autoComplete="email" value={email}
           onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com"
           hint="Your permanent license is tied to this email. No password account is created." />
-        <div className="ai-cv-providers">
-          {PROVIDERS.map((provider) => {
-            const enabled = Boolean(config?.providers[provider.id]);
-            return <Button key={provider.id} type="button" variant={provider.id === 'stripe' ? 'primary' : 'secondary'}
-              disabled={!enabled || busy !== ''} onClick={() => checkout(provider.id)}>
-              {busy === provider.id ? 'Opening checkout…' : `Pay with ${provider.name}`}
-              <span>{provider.id === 'stripe' ? provider.detail : `${provider.detail}${config ? ` · Rs ${config.pricePkr}` : ''}`}</span>
-            </Button>;
-          })}
-        </div>
-        {config && !anyProvider && <InlineNotice>Payments are being connected. The free builder remains fully available while checkout is switched on.</InlineNotice>}
-        <p className="ai-cv-fineprint">Payment is confirmed by the provider on our server before a license is issued. Card details never touch PathCV. See <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy</Link>.</p>
+        <InlineNotice>Online payments are being set up — checkout will open soon. The free builder, templates and ATS checker remain fully available meanwhile.</InlineNotice>
+        <p className="ai-cv-fineprint">When checkout opens, payment will be confirmed by the payment provider on our server before a license is issued, and card details will never touch PathCV. See <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy</Link>.</p>
         <hr />
         <h3><KeyRound size={17} /> Already paid?</h3>
         <Field label="License key" value={licenseKey} onChange={(event) => setLicenseKey(event.target.value)}

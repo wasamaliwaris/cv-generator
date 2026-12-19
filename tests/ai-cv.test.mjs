@@ -1,11 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createDecipheriv, createHmac } from 'node:crypto';
 import { createServer } from 'node:http';
 import {
-  aiCvConfig, createAiCvHandler, decryptLicense, easyPaisaHashedRequest,
-  encryptLicense, jazzCashHash, licenseHash, makeLicenseKey,
-  sanitizeGeneratedProfile, verifyStripeSignature,
+  aiCvConfig, claimTokenFor, createAiCvHandler, decryptLicense,
+  encryptLicense, licenseHash, makeLicenseKey, markOrderPaid,
+  sanitizeGeneratedProfile, sha256,
 } from '../server/ai-cv.mjs';
 
 const secret = 'ai cv test secret with at least thirty two chars';
@@ -28,15 +27,6 @@ function fakeServices() {
       }
       return Response.json({ result });
     }
-    if (href === 'https://api.stripe.com/v1/checkout/sessions') {
-      const form = new URLSearchParams(options.body);
-      assert.equal(form.get('line_items[0][price_data][unit_amount]'), '100');
-      assert.equal(form.get('line_items[0][price_data][currency]'), 'usd');
-      return Response.json({ id: 'cs_test_123', url: 'https://checkout.stripe.com/test' });
-    }
-    if (href === 'https://api.stripe.com/v1/checkout/sessions/cs_test_123') {
-      return Response.json({ id: 'cs_test_123', payment_status: 'paid', amount_total: 100, currency: 'usd' });
-    }
     if (href === 'https://api.openai.com/v1/chat/completions') {
       return Response.json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({
         personal: { firstName: 'Ayesha', lastName: 'Khan', headline: 'Frontend Developer', email: '', phone: '', city: 'Lahore', country: 'Pakistan', website: '', linkedin: '' },
@@ -47,7 +37,14 @@ function fakeServices() {
     }
     throw new Error(`Unexpected fetch ${href}`);
   };
-  return { store, calls, fetcher };
+  // Direct Redis-shaped client over the same store, for seeding a paid order
+  // the way a future payment provider's verified callback will.
+  const redis = async (command, key, value) => {
+    if (command === 'GET') return store.get(key) ?? null;
+    if (command === 'SET') { store.set(key, value); return 'OK'; }
+    throw new Error(`Unexpected redis command ${command}`);
+  };
+  return { store, calls, fetcher, redis };
 }
 
 const env = {
@@ -55,15 +52,6 @@ const env = {
   AI_CV_REDIS_URL: 'https://redis.example',
   AI_CV_REDIS_TOKEN: 'test-token',
   AI_CV_PRICE_PKR: '280',
-  STRIPE_SECRET_KEY: 'sk_test_example',
-  STRIPE_WEBHOOK_SECRET: 'whsec_example',
-  JAZZCASH_MERCHANT_ID: 'MC12345',
-  JAZZCASH_PASSWORD: 'jazz-password',
-  JAZZCASH_INTEGRITY_SALT: 'jazz-salt',
-  JAZZCASH_ENV: 'sandbox',
-  EASYPAISA_STORE_ID: '12345',
-  EASYPAISA_HASH_KEY: '1234567890abcdef',
-  EASYPAISA_ENV: 'sandbox',
   OPENAI_API_KEY: 'sk-openai-example',
 };
 
@@ -89,33 +77,18 @@ test('license keys are permanent-format, hashed and encrypted at rest', () => {
   assert.match(key, /^PATHCV-[A-Z0-9]{5}(-[A-Z0-9]{5}){3}$/);
   assert.equal(licenseHash(key.toLowerCase()), licenseHash(key));
   assert.equal(decryptLicense(secret, encryptLicense(secret, key)), key);
-  assert.equal(aiCvConfig(env).priceUsdCents, 100);
-  assert.deepEqual(aiCvConfig(env).providers, { stripe: true, jazzcash: true, easypaisa: true });
-  assert.equal(aiCvConfig({}).providers.stripe, false);
-  assert.equal(aiCvConfig({ AI_CV_LICENSE_SECRET: secret, KV_REST_API_URL: 'https://redis.example', KV_REST_API_TOKEN: 't' }).coreReady, true);
-  assert.equal(aiCvConfig({ AI_CV_LICENSE_SECRET: secret, UPSTASH_REDIS_REST_URL: 'https://redis.example', UPSTASH_REDIS_REST_TOKEN: 't' }).coreReady, true);
 });
 
-test('provider signatures and hashes verify', () => {
-  const fields = { pp_MerchantID: 'MC1', pp_Amount: '28000', pp_TxnCurrency: 'PKR', ppmpf_1: 'order1' };
-  assert.match(jazzCashHash(fields, 'salt'), /^[A-F0-9]{64}$/);
-  assert.notEqual(jazzCashHash({ ...fields, pp_Amount: '100' }, 'salt'), jazzCashHash(fields, 'salt'));
-
-  const easyFields = {
-    amount: '280.0', autoRedirect: '1', emailAddr: 'a@example.com', mobileNum: '',
-    orderRefNum: 'order1', paymentMethod: 'MA_PAYMENT_METHOD',
-    postBackURL: 'https://www.pathcv.com/api/ai-cv?action=easypaisa-return', storeId: '12345',
-  };
-  const encrypted = easyPaisaHashedRequest(easyFields, '1234567890abcdef');
-  const decipher = createDecipheriv('aes-128-ecb', Buffer.from('1234567890abcdef'), null);
-  const plain = Buffer.concat([decipher.update(Buffer.from(encrypted, 'base64')), decipher.final()]).toString();
-  assert.match(plain, /^amount=280\.0&autoRedirect=1&emailAddr=a@example\.com/);
-
-  const raw = '{"type":"checkout.session.completed"}';
-  const timestamp = 1_800_000_000;
-  const signature = createHmac('sha256', 'whsec_example').update(`${timestamp}.${raw}`).digest('hex');
-  assert.equal(verifyStripeSignature(raw, `t=${timestamp},v1=${signature}`, 'whsec_example', timestamp), true);
-  assert.equal(verifyStripeSignature(raw, `t=${timestamp},v1=${signature}`, 'wrong', timestamp), false);
+test('config reports core/AI readiness and closed checkout', () => {
+  const config = aiCvConfig(env);
+  assert.equal(config.priceUsdCents, 100);
+  assert.equal(config.pricePkr, 280);
+  assert.equal(config.coreReady, true);
+  assert.equal(config.aiReady, true);
+  assert.equal(config.checkoutAvailable, false);
+  assert.equal(aiCvConfig({}).coreReady, false);
+  assert.equal(aiCvConfig({ AI_CV_LICENSE_SECRET: secret, KV_REST_API_URL: 'https://redis.example', KV_REST_API_TOKEN: 't' }).coreReady, true);
+  assert.equal(aiCvConfig({ AI_CV_LICENSE_SECRET: secret, UPSTASH_REDIS_REST_URL: 'https://redis.example', UPSTASH_REDIS_REST_TOKEN: 't' }).coreReady, true);
 });
 
 test('generated profiles are sanitized to the template model shape', () => {
@@ -131,17 +104,30 @@ test('generated profiles are sanitized to the template model shape', () => {
   assert.equal(profile.languages[0].proficiency, 'Intermediate');
 });
 
-test('Stripe $1 checkout claims a permanent license, unlocks and generates', async (t) => {
+test('a paid order claims a permanent license, unlocks and generates', async (t) => {
   const services = fakeServices();
   const { request } = await harness(t, services.fetcher);
   const config = await request('config');
   assert.equal(config.body.priceUsd, '1.00');
+  assert.equal(config.body.pricePkr, 280);
+  assert.equal(config.body.coreReady, true);
+  assert.equal(config.body.checkoutAvailable, false);
   assert.equal(config.body.unlocked, false);
-  const checkout = await request('checkout', { email: 'ayesha@example.com', provider: 'stripe' });
-  assert.equal(checkout.body.url, 'https://checkout.stripe.com/test');
-  const stripeCall = services.calls.find((call) => call.href === 'https://api.stripe.com/v1/checkout/sessions');
-  const successUrl = new URLSearchParams(stripeCall.options.body).get('success_url');
-  const claim = new URL(successUrl).searchParams.get('claim');
+
+  // Checkout is closed until a new payment provider is connected.
+  const checkout = await request('checkout', { email: 'ayesha@example.com' });
+  assert.equal(checkout.status, 404);
+
+  // Seed an order and mark it paid, as a verified provider callback will.
+  const order = {
+    id: 'order-test-1', email: 'ayesha@example.com', provider: 'manual',
+    amount: 280, currency: 'PKR', status: 'pending',
+    createdAt: new Date().toISOString(),
+    claimHash: sha256(claimTokenFor(secret, 'order-test-1')),
+  };
+  services.store.set(`pathcv:ai-cv:order:${order.id}`, JSON.stringify(order));
+  await markOrderPaid({ redis: services.redis, env, fetcher: services.fetcher, order, providerReference: 'test-ref' });
+  const claim = `${order.id}.${claimTokenFor(secret, order.id)}`;
 
   const claimed = await request('claim', { claim });
   assert.equal(claimed.status, 200);
@@ -165,20 +151,4 @@ test('Stripe $1 checkout claims a permanent license, unlocks and generates', asy
   assert.equal(generated.status, 200);
   assert.equal(generated.body.profile.personal.firstName, 'Ayesha');
   assert.deepEqual(generated.body.profile.skills, ['React', 'TypeScript']);
-});
-
-test('JazzCash and EasyPaisa checkouts return signed hosted forms', async (t) => {
-  const services = fakeServices();
-  const { request } = await harness(t, services.fetcher);
-  const jazz = await request('checkout', { email: 'ayesha@example.com', provider: 'jazzcash' });
-  assert.equal(jazz.status, 200);
-  assert.match(jazz.body.formAction, /sandbox\.jazzcash\.com\.pk/);
-  assert.equal(jazz.body.fields.pp_Amount, '28000');
-  assert.equal(jazz.body.fields.pp_SecureHash, jazzCashHash(jazz.body.fields, env.JAZZCASH_INTEGRITY_SALT));
-
-  const easy = await request('checkout', { email: 'ayesha@example.com', provider: 'easypaisa' });
-  assert.equal(easy.status, 200);
-  assert.match(easy.body.formAction, /easypaystg\.easypaisa\.com\.pk/);
-  assert.equal(easy.body.fields.amount, '280.0');
-  assert.ok(easy.body.fields.merchantHashedReq);
 });
