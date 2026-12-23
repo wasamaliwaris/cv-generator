@@ -203,12 +203,13 @@ try {
   const paths = [
     '/', '/ai-cv', '/ats-checker', '/builder', '/express', '/templates', '/profile', '/my-cvs',
     '/cover-letter', '/help', '/privacy', '/terms', '/about', '/contact', '/resources',
+    '/cv-for-students', '/cv-for-engineers', '/cv-for-designers', '/cv-for-teachers', '/cv-for-healthcare', '/cv-for-retail-service',
     ...articlePaths,
   ];
   /* Set a page's date here when its content really changes. */
-  const pageUpdated = { '/': '2026-12-23', '/templates': '2026-12-23', '/resources': '2026-12-23', '/ai-cv': '2026-12-19', '/cover-letter': '2026-12-23', '/ats-checker': '2026-12-23', '/express': '2026-12-23' };
+  const pageUpdated = { '/': '2026-12-23', '/cv-for-students': '2026-12-23', '/cv-for-engineers': '2026-12-23', '/cv-for-designers': '2026-12-23', '/cv-for-teachers': '2026-12-23', '/cv-for-healthcare': '2026-12-23', '/cv-for-retail-service': '2026-12-23', '/templates': '2026-12-23', '/resources': '2026-12-23', '/ai-cv': '2026-12-19', '/cover-letter': '2026-12-23', '/ats-checker': '2026-12-23', '/express': '2026-12-23' };
   const sitemapRecords = [];
-  const prerenderPaths = new Set(['/', '/ai-cv', '/templates', '/help', '/privacy', '/terms', '/about', '/contact', '/resources', ...articlePaths]);
+  const prerenderPaths = new Set(['/', '/ai-cv', '/templates', '/help', '/privacy', '/terms', '/about', '/contact', '/resources', '/cv-for-students', '/cv-for-engineers', '/cv-for-designers', '/cv-for-teachers', '/cv-for-healthcare', '/cv-for-retail-service', ...articlePaths]);
   const seenTitles = new Map();
   const seenDescriptions = new Map();
 

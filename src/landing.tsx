@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowDownRight, ArrowRight, BadgeCheck, BookOpen, BookmarkCheck, Check, Code2, Download, FileDown, FileText, FolderOpen, GraduationCap, HeartPulse, Info, Languages, Layers3, ListChecks, LockKeyhole, Palette, PenLine, RefreshCw, ShieldCheck, Sparkles, Store, Zap } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, BadgeCheck, BookOpen, BookmarkCheck, Check, Code2, Download, FileDown, FileText, GraduationCap, HeartPulse, Info, Languages, Layers3, ListChecks, LockKeyhole, Palette, PenLine, RefreshCw, ShieldCheck, Sparkles, Store } from 'lucide-react';
 import { TEMPLATE_META, TEMPLATE_ORDER, type TemplateId } from './model';
 import { useAppData } from './app-context';
 import { Reveal } from './reveal';
@@ -17,7 +17,7 @@ const features = [
   { icon: <ListChecks size={20} />, title: 'Sections you control', text: 'Skip, reorder, show, or hide sections. Empty sections stay out of the final document.' },
   { icon: <PenLine size={20} />, title: 'Sixteen free CV templates', text: 'Choose from sixteen CV and resume templates — classic to creative — without changing your content.' },
   { icon: <RefreshCw size={20} />, title: 'A matching cover letter', text: 'Optional, editable, and never a requirement for building your CV.' },
-  { icon: <Languages size={20} />, title: 'Localization-ready', text: 'Dates and phone details support international formats. English is the current interface language.' },
+  { icon: <Languages size={20} />, title: 'International date & phone formats', text: 'Write dates and phone numbers the way employers in your country expect. The interface is in English.' },
   { icon: <LockKeyhole size={20} />, title: 'A portable backup', text: 'Export or import your local data as JSON when you want to move or back it up.' },
 ];
 
@@ -37,12 +37,12 @@ const trustDetails = [
 ];
 
 const personas = [
-  { kit: 'student', icon: <GraduationCap size={20} />, title: 'Students', text: 'First CV? Start with strengths, projects, and volunteering.' },
-  { kit: 'engineer', icon: <Code2 size={20} />, title: 'Engineers', text: 'Show stack, shipped work, and measurable impact.' },
-  { kit: 'designer', icon: <Palette size={20} />, title: 'Designers', text: 'Lead with process, systems, and outcomes.' },
-  { kit: 'teacher', icon: <BookOpen size={20} />, title: 'Teachers', text: 'Highlight classes, results, and care for learners.' },
-  { kit: 'nurse', icon: <HeartPulse size={20} />, title: 'Healthcare', text: 'Wards, skills, and calm, trusted experience.' },
-  { kit: 'retail', icon: <Store size={20} />, title: 'Retail & service', text: 'Customers served, teams trained, shifts owned.' },
+  { slug: 'cv-for-students', kit: 'student', icon: <GraduationCap size={20} />, title: 'Students', text: 'First CV? Start with strengths, projects, and volunteering.' },
+  { slug: 'cv-for-engineers', kit: 'engineer', icon: <Code2 size={20} />, title: 'Engineers', text: 'Show stack, shipped work, and measurable impact.' },
+  { slug: 'cv-for-designers', kit: 'designer', icon: <Palette size={20} />, title: 'Designers', text: 'Lead with process, systems, and outcomes.' },
+  { slug: 'cv-for-teachers', kit: 'teacher', icon: <BookOpen size={20} />, title: 'Teachers', text: 'Highlight classes, results, and care for learners.' },
+  { slug: 'cv-for-healthcare', kit: 'nurse', icon: <HeartPulse size={20} />, title: 'Healthcare', text: 'Wards, skills, and calm, trusted experience.' },
+  { slug: 'cv-for-retail-service', kit: 'retail', icon: <Store size={20} />, title: 'Retail & service', text: 'Customers served, teams trained, shifts owned.' },
 ];
 
 const stats = [
@@ -59,7 +59,7 @@ function LandingTemplateCard({ id }: { id: TemplateId }) {
 export function TemplateMini({ id, fictional = false }: { id: TemplateId; fictional?: boolean }) {
   return <div className={`template-mini template-mini-${id}`} role="img" aria-label={`${TEMPLATE_META[id].name} free CV template preview — ${TEMPLATE_META[id].descriptor}`}>
     {fictional && <span className="mini-fictional">FICTIONAL SAMPLE</span>}
-    <div className="mini-paper-head"><span className="mini-paper-title" /><span className="mini-paper-accent" /><span className="mini-paper-avatar" /></div><div className="mini-paper-body"><span /><span /><span className="short" /><span className="mini-paper-heading" /><span /><span className="short" /></div>
+    <div className="mini-paper-head"><span className="mini-paper-name">Ayesha Khan</span><span className="mini-paper-role">Product Designer</span><span className="mini-paper-accent" /><span className="mini-paper-avatar">AK</span></div><div className="mini-paper-body"><span className="mini-paper-heading">Experience</span><span className="mini-paper-line">Senior Designer — Studio North</span><span className="mini-paper-line">Led redesign used by 40k customers</span><span className="mini-paper-heading">Skills</span><span className="mini-paper-line">UX research · Prototyping · Systems</span></div>
   </div>;
 }
 
@@ -167,16 +167,17 @@ export function LandingPage() {
           <h1>Free CV maker &amp; resume builder,<br /><em>without signup.</em></h1>
           <p className="hero-subtitle">PathCV is a no signup CV builder, free CV generator and resume maker with sixteen CV templates, a free ATS score checker, and print-ready PDF download — no watermark, and your drafts stay on your device.</p>
           <div className="hero-actions"><Link to="/builder" className="button button-primary button-large">Make my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse free CV templates</Link></div>
-          <Link to="/ats-checker" className="arrow-link landing-ats-link">Try the free ATS score checker <ArrowRight size={15} /></Link>
           <p className="hero-promise"><ShieldCheck size={15} />{message('promise')}</p>
-          <button type="button" className="resume-card hero-open-cv" disabled={openingFile} onClick={() => openFileRef.current?.click()}>
-            <span className="resume-icon"><FolderOpen size={16} /></span>
-            <span className="resume-text"><strong>{openingFile ? 'Opening your file\u2026' : 'Browse a CV'}</strong><small>Open a PDF, Word, or text file from your device — it stays in your browser</small></span>
-            <ArrowRight size={16} />
-          </button>
+          <div className="hero-secondary-links">
+            <Link to="/ats-checker">Check my ATS score</Link>
+            <span aria-hidden="true">·</span>
+            <button type="button" className="hero-text-button" disabled={openingFile} onClick={() => openFileRef.current?.click()}>{openingFile ? 'Opening your file\u2026' : 'Browse a CV from your device'}</button>
+            <span aria-hidden="true">·</span>
+            <Link to="/express">Try Express mode (about 2 minutes)</Link>
+          </div>
+          <p className="hero-privacy-note">Builder drafts stay on your device. The ATS checker only analyses the CV and job details you choose to submit.</p>
           <input ref={openFileRef} type="file" accept={OPEN_FILE_ACCEPT} className="sr-only" aria-label="Browse for a CV file on your device" onChange={(e) => { void openFromDevice(e.target.files?.[0]); }} />
           {openError && <p className="hero-open-error" role="alert">{openError}</p>}
-          <Link to="/express" className="express-link"><Zap size={14} /> In a rush? Try the Express CV maker — a CV in about 2 minutes</Link>
           <div className="hero-stats">
             <div className="hero-stat"><strong>16</strong><span>Original templates</span></div>
             <div className="hero-stat"><strong>A4</strong><span>Print-ready PDF</span></div>
@@ -216,9 +217,9 @@ export function LandingPage() {
 
     <section className="features-section section-space"><div className="page-width"><Reveal><div className="eyebrow">BUILT AROUND YOUR CHOICES</div></Reveal><Reveal delay={80}><div className="section-heading-row feature-heading"><h2>A free resume builder that's useful, not complicated.</h2><p>No hidden steps or surprise gates. Just the parts that help you make a document that feels like yours.</p></div></Reveal><div className="feature-grid">{features.map((feature, i) => <Reveal key={feature.title} delay={(i % 4) * 80}><article className="feature-card"><span className="feature-icon">{feature.icon}</span><h3>{feature.title}</h3><p>{feature.text}</p></article></Reveal>)}</div></div></section>
 
-    <section className="personas-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">MADE FOR EVERY STAGE</div><h2>A CV maker for every stage.</h2></div><Link to="/express" className="arrow-link">Try Express mode <ArrowRight size={16} /></Link></div></Reveal><div className="personas-grid">{personas.map((persona, i) => <Reveal key={persona.kit} delay={(i % 3) * 90}><Link className="persona-card" to={`/express?kit=${persona.kit}`} rel="nofollow"><span className="persona-icon">{persona.icon}</span><div><strong>{persona.title}</strong><p>{persona.text}</p></div><span className="persona-go"><ArrowRight size={16} /></span></Link></Reveal>)}</div></div></section>
+    <section className="personas-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">MADE FOR EVERY STAGE</div><h2>A CV maker for every stage.</h2></div><Link to="/express" className="arrow-link">Try Express mode <ArrowRight size={16} /></Link></div></Reveal><div className="personas-grid">{personas.map((persona, i) => <Reveal key={persona.kit} delay={(i % 3) * 90}><Link className="persona-card" to={`/${persona.slug}`}><span className="persona-icon">{persona.icon}</span><div><strong>{persona.title}</strong><p>{persona.text}</p></div><span className="persona-go"><ArrowRight size={16} /></span></Link></Reveal>)}</div></div></section>
 
-    <section className="templates-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">SIXTEEN WAYS TO FRAME IT</div><h2>16 free CV templates &amp; resume templates.<br /><em>Make one yours.</em></h2></div><Link to="/templates" className="arrow-link">See all free CV templates <ArrowRight size={16} /></Link></div></Reveal><div className="landing-templates-grid">{TEMPLATE_ORDER.slice(0, 8).map((id, i) => <Reveal key={id} delay={i * 90}><LandingTemplateCard id={id} /></Reveal>)}</div><Reveal><p className="sample-disclaimer"><Info size={14} /> Template thumbnails are layout illustrations. Your own content stays editable and is not shared.</p></Reveal></div></section>
+    <section className="templates-section section-space"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">SIXTEEN WAYS TO FRAME IT</div><h2>16 free CV templates &amp; resume templates.<br /><em>Make one yours.</em></h2></div><Link to="/templates" className="arrow-link">See all free CV templates <ArrowRight size={16} /></Link></div></Reveal><div className="landing-templates-grid">{TEMPLATE_ORDER.slice(0, 8).map((id, i) => <Reveal key={id} delay={i * 90}><LandingTemplateCard id={id} /></Reveal>)}</div><Reveal><p className="sample-disclaimer"><Info size={14} /> Template previews use fictional sample text so you can judge the layout and typography. Your own content stays editable and is not shared.</p></Reveal></div></section>
 
     <section className="ai-cv-home-section section-space"><div className="page-width"><Reveal><div className="ai-cv-home-card"><div><div className="eyebrow">OPTIONAL AI CREATOR</div><h2>Create CV using AI — $1.</h2><p>Prefer a first draft written for you? Pay once when online checkout opens, unlock the AI CV creator permanently with email and license key, then edit it in the same 16 templates. The free no signup CV builder and free ATS score checker stay free.</p></div><div className="ai-cv-home-actions"><Link to="/ai-cv" className="button button-primary button-large"><Sparkles size={17} /> Create CV Using AI — $1</Link><small>One-time unlock · No account password</small></div></div></Reveal></div></section>
 

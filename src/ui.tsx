@@ -53,13 +53,10 @@ export function SiteHeader() {
           {open ? <X size={21} /> : <Menu size={21} />}
         </button>
         <nav id="main-navigation-menu" className={`main-nav ${open ? 'main-nav-open' : ''}`} aria-label="Main navigation">
-          <NavLink to="/#how-it-works" end onClick={close}>{message('nav').howItWorks}</NavLink>
           <NavLink to="/templates" onClick={close}>{message('nav').templates}</NavLink>
           <NavLink to="/resources" onClick={close}>Resources</NavLink>
           <NavLink to="/ats-checker" onClick={close}>ATS Score Checker</NavLink>
           <NavLink to="/my-cvs" onClick={close}>My CVs</NavLink>
-          <NavLink to="/help" onClick={close}>{message('nav').help}</NavLink>
-          <NavLink to="/about" onClick={close}>About</NavLink>
           <Link to="/builder" className="button button-primary nav-cta" onClick={close}>{message('nav').createMyCv} <ArrowRight size={16} /></Link>
           <ThemeToggle />
         </nav>

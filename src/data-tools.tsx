@@ -6,7 +6,7 @@ import { emptyProfile, blankCoverLetter } from './model';
 import { makeBackup, parseBackup, STORAGE_KEY } from './storage';
 import { Button, InlineNotice } from './ui';
 
-function downloadBackup(data: ReturnType<typeof useAppData>['data']) {
+export function downloadBackup(data: ReturnType<typeof useAppData>['data']) {
   const blob = new Blob([makeBackup(data)], { type: 'application/json;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');

@@ -2696,7 +2696,7 @@ html { scrollbar-color: #8fb3a6 transparent; }
 .template-mini-fresh { --cv-accent: #2f9e6e; }
 .template-mini-fresh .mini-paper-body .mini-paper-heading { border-radius: 999px; height: 5px; }
 .template-mini-fresh .mini-paper-body span { background: #dcefe4; }
-/* ---- Grids sized for ten templates ---- */
+/* ---- Grids sized for sixteen templates ---- */
 .landing-templates-grid { grid-template-columns: repeat(5, 1fr); }
 .template-select-grid { grid-template-columns: repeat(3, 1fr); }
 /* ---- Quick design bar: scrollable template strip ---- */
