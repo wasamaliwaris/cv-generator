@@ -24,6 +24,14 @@ PathCV is an English-language tool, independently built and maintained by Muhamm
 - [Express CV builder](https://www.pathcv.com/express): Build a CV from one short page of essentials in about two minutes.
 - [Cover letter builder](https://www.pathcv.com/cover-letter): Draft an editable matching cover letter.
 
+## CVs by role
+- [CV for students](https://www.pathcv.com/cv-for-students): Student CV guidance — education, projects, volunteering.
+- [CV for engineers](https://www.pathcv.com/cv-for-engineers): Engineer CV guidance — stack, shipped work, measurable impact.
+- [CV for designers](https://www.pathcv.com/cv-for-designers): Designer CV guidance — process, systems, outcomes.
+- [CV for teachers](https://www.pathcv.com/cv-for-teachers): Teacher CV guidance — classes, results, learner care.
+- [CV for healthcare](https://www.pathcv.com/cv-for-healthcare): Healthcare CV guidance — wards, clinical skills, registration.
+- [CV for retail & service](https://www.pathcv.com/cv-for-retail-service): Retail and service CV guidance — customers, teams, shifts.
+
 ## CV writing guides
 
 - [How to Tailor a CV for ATS in 2026](https://www.pathcv.com/resources/tailor-cv-for-ats): What ATS software does, formatting that parses cleanly, and a 15-minute tailoring routine.

@@ -11,6 +11,7 @@ import { ROLE_KITS, STEP_TIPS, profileFromKit } from './starters';
 import { copyText, downloadTextFile, profileToPlainText, scoreCV, scoreLabel } from './cv-utils';
 import { MAX_OPEN_BYTES, OPEN_FILE_ACCEPT, fileKind, openCvDocument, readBackupFile } from './cv-file-import';
 import { Button, Field, InlineNotice, ScoreRing, SelectField, usePageMeta } from './ui';
+import { downloadBackup } from './data-tools';
 import { CVPreview } from './cv-preview';
 import { message as t } from './strings';
 
@@ -353,6 +354,11 @@ function DesignEditor({ document: doc, onChange }: { document: CVDocument; onCha
 function ReviewEditor({ document: doc, onChange, onPrint, onCopyToProfile }: { document: CVDocument; onChange: (mutate: (current: CVDocument) => CVDocument) => void; onPrint: () => void; onCopyToProfile: () => void }) {
   const started = steps.slice(0, 7).filter((_, index) => isComplete(index, doc)).length;
   const [copied, setCopied] = useState(false);
+  const { data } = useAppData();
+  const [showBackupPrompt, setShowBackupPrompt] = useState(false);
+  const [backupDismissed, setBackupDismissed] = useState(() => { try { return sessionStorage.getItem('pathcv-backup-prompt-dismissed') === '1'; } catch { return false; } });
+  const handlePrint = () => { onPrint(); if (!backupDismissed) setShowBackupPrompt(true); };
+  const dismissBackupPrompt = () => { setShowBackupPrompt(false); setBackupDismissed(true); try { sessionStorage.setItem('pathcv-backup-prompt-dismissed', '1'); } catch { /* private mode */ } };
   const { score: reviewScore, checks } = scoreCV(doc);
   const remaining = checks.filter((c) => !c.done);
   return <div className="form-stack review-editor">
@@ -362,7 +368,8 @@ function ReviewEditor({ document: doc, onChange, onPrint, onCopyToProfile }: { d
     {(doc.setup.targetRole || doc.setup.targetCountry || doc.setup.purpose !== 'General') && <InlineNotice tone="info"><strong>Saved setup notes · not printed.</strong> {[doc.setup.purpose !== 'General' && doc.setup.purpose, doc.setup.targetRole, doc.setup.targetCountry].filter(Boolean).join(' · ')}. These notes do not automatically tailor your content.</InlineNotice>}
     <Field label="Name this CV version" value={doc.name} onChange={(e) => onChange((current) => ({ ...current, name: e.target.value || 'Untitled CV' }))} hint="This label is only for your saved versions; it is not printed." />
     <div className="review-checklist"><div><strong>Quick review</strong><span>{started} of {steps.length} steps have content. Empty sections are optional.</span></div><ul>{steps.slice(0, 7).map((step, index) => <li key={step.title}><span className={isComplete(index, doc) ? 'review-done' : 'review-empty'}>{isComplete(index, doc) ? <Check size={13} /> : '—'}</span><button type="button" onClick={() => document.querySelector<HTMLButtonElement>(`[aria-label="CV sections"] .step-nav-row:nth-child(${index + 2}) .step-nav-item`)?.click()}>{step.title}</button></li>)}</ul></div>
-    <div className="review-export-card"><div><h3>Ready to print or save a PDF?</h3><p>Opens your browser’s print dialog. Choose “Save as PDF” for a selectable-text PDF. The exact print layout depends on your browser’s print settings.</p></div><Button type="button" onClick={onPrint}><Download size={16} /> {t('export').downloadPdf}</Button><button type="button" className="text-action" onClick={onPrint}>Print this CV</button></div>
+    <div className="review-export-card"><div><h3>Ready to print or save a PDF?</h3><p>Opens your browser’s print dialog. Choose “Save as PDF” for a selectable-text PDF. The exact print layout depends on your browser’s print settings.</p></div><Button type="button" onClick={handlePrint}><Download size={16} /> {t('export').downloadPdf}</Button><button type="button" className="text-action" onClick={handlePrint}>Print this CV</button></div>
+    {showBackupPrompt && !backupDismissed && <div className="review-export-card backup-prompt" role="status"><div><h3>Keep a backup of this CV</h3><p>Your drafts live only in this browser — clearing browsing data or switching device removes them. Export a JSON backup you can re-import any time.</p></div><div className="plain-actions"><Button type="button" variant="secondary" onClick={() => { downloadBackup(data); dismissBackupPrompt(); }}><FileDown size={15} /> Export backup (.json)</Button><button type="button" className="text-action" onClick={dismissBackupPrompt}>Not now</button></div></div>}
     <div className="review-export-card"><div><h3>Check how your CV reads</h3><p>Run a separate ATS check on this CV’s text. The builder completeness score is not the ATS estimate.</p></div><Link className="button button-secondary" to={`/ats-checker?cv=${encodeURIComponent(doc.id)}`} rel="nofollow">Check ATS score <ArrowRight size={15} /></Link></div>
     <div className="review-export-card"><div><h3>Need plain text for job portals?</h3><p>Copy a clean text version for “paste your CV” boxes, or download it as a .txt file.</p></div><div className="plain-actions"><Button type="button" variant="secondary" onClick={async () => setCopied(await copyText(profileToPlainText(doc)))}><Copy size={15} /> {copied ? 'Copied!' : 'Copy plain text'}</Button><Button type="button" variant="secondary" onClick={() => downloadTextFile(`${doc.name || 'cv'}.txt`, profileToPlainText(doc))}><FileDown size={15} /> Download .txt</Button></div></div>
     <div className="profile-copy-card"><div><h3>Keep a reusable profile</h3><p>Copy this snapshot to your local profile only when you choose. Saved CV versions remain separate.</p></div><Button type="button" variant="secondary" onClick={onCopyToProfile}>Copy to reusable profile</Button></div>

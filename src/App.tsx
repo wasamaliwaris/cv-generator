@@ -22,6 +22,7 @@ const TemplatesPage = lazy(() => import('./pages').then((m) => ({ default: m.Tem
 const TermsPage = lazy(() => import('./pages').then((m) => ({ default: m.TermsPage })));
 const ArticlePage = lazy(() => import('./resources').then((m) => ({ default: m.ArticlePage })));
 const ResourcesPage = lazy(() => import('./resources').then((m) => ({ default: m.ResourcesPage })));
+const RolePageView = lazy(() => import('./role-pages').then((m) => ({ default: m.RolePageView })));
 
 function NotFoundPage() {
   return <main className="page-width not-found-page"><div className="not-found-mark">?</div><div className="eyebrow">PAGE NOT FOUND</div><h1>That path is not here.</h1><p>The page may have moved, or the address may be incomplete.</p><Link to="/" className="button button-primary button-large">Back to PathCV</Link></main>;
@@ -56,6 +57,12 @@ function AppShell() {
     <Route path="/contact" element={<ContactPage />} />
     <Route path="/resources" element={<ResourcesPage />} />
     <Route path="/resources/:slug" element={<ArticlePage />} />
+    <Route path="/cv-for-students" element={<RolePageView />} />
+    <Route path="/cv-for-engineers" element={<RolePageView />} />
+    <Route path="/cv-for-designers" element={<RolePageView />} />
+    <Route path="/cv-for-teachers" element={<RolePageView />} />
+    <Route path="/cv-for-healthcare" element={<RolePageView />} />
+    <Route path="/cv-for-retail-service" element={<RolePageView />} />
     <Route path="*" element={<NotFoundPage />} />
   </Routes></Suspense></ErrorBoundary><Footer /><AnalyticsConsent /></div>;
 }
