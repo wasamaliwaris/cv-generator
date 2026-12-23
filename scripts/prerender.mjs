@@ -206,7 +206,7 @@ try {
     ...articlePaths,
   ];
   /* Set a page's date here when its content really changes. */
-  const pageUpdated = { '/': '2026-12-23', '/templates': '2026-12-23', '/resources': '2026-12-23' };
+  const pageUpdated = { '/': '2026-12-23', '/templates': '2026-12-23', '/resources': '2026-12-23', '/ai-cv': '2026-12-19', '/cover-letter': '2026-12-23', '/ats-checker': '2026-12-23', '/express': '2026-12-23' };
   const sitemapRecords = [];
   const prerenderPaths = new Set(['/', '/ai-cv', '/templates', '/help', '/privacy', '/terms', '/about', '/contact', '/resources', ...articlePaths]);
   const seenTitles = new Map();

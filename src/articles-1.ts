@@ -163,7 +163,7 @@ export const ARTICLES_A: Article[] = [
     excerpt: 'Vague summaries, duty-lists, typos, and seven more — each with a concrete fix you can apply to your own CV today.',
     category: 'Writing',
     minutes: 11,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'Most CVs are rejected for unglamorous reasons: they are hard to scan, vague about results, or simply too long. The good news is that every item on this list is fixable in minutes. Work through all ten and your CV will be clearer than most of the pile.',
     ],

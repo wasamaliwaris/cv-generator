@@ -7,7 +7,7 @@ export const ARTICLES_B: Article[] = [
     excerpt: 'A four-paragraph structure, strong openings, and the mistakes that get letters skipped — with examples you can adapt to any role.',
     category: 'Writing',
     minutes: 8,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'A CV shows what you have done. A cover letter explains why it matters for this role, at this company, right now. Many hiring managers skim letters in under a minute — so yours must earn its first thirty seconds and respect the rest.',
       'This guide gives you a structure that works for almost any application, plus the small choices that separate letters that get read from letters that get skipped.',
@@ -182,7 +182,7 @@ export const ARTICLES_B: Article[] = [
     excerpt: 'No job history? No problem. Lead with education, projects, and transferable skills — a complete structure for first-time applicants.',
     category: 'Basics',
     minutes: 7,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'Everyone\u2019s first CV has the same problem: the experience section is empty, and every template seems built for someone with ten years of history. But employers hiring juniors, interns, and trainees do not expect a long record — they expect potential, presented clearly.',
       'This guide shows you what to put where when paid experience is thin or missing entirely, and how to draw strong material from parts of your life you may not have considered “CV-worthy.”',

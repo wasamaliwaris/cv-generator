@@ -7,7 +7,7 @@ export const ARTICLES_C: Article[] = [
     excerpt: 'The two-to-three lines recruiters read first: a simple formula, strong examples for five career stages, and the clichés to cut.',
     category: 'Writing',
     minutes: 7,
-    updated: 'September 2026',
+    updated: 'December 2026',
     intro: [
       'Your professional summary sits directly under your name, which makes it the most-read paragraph on your CV. Recruiters use it to answer one question in about six seconds: “What is this person, and are they roughly right for this role?”',
       'A good summary is specific, short, and honest. This guide gives you a formula that works at any career stage, examples you can adapt, and a list of phrases that quietly weaken almost every summary they appear in.',
@@ -83,7 +83,7 @@ export const ARTICLES_C: Article[] = [
     excerpt: 'Which skills to include, how to group them for skimming, and real examples for five fields — plus the filler that wastes the space.',
     category: 'Writing',
     minutes: 8,
-    updated: 'September 2026',
+    updated: 'December 2026',
     intro: [
       'The skills section is where keyword searches and human skims meet. Recruiters search it for must-have terms; hiring managers glance at it to confirm you speak their stack, tools, or methods. Done well, it takes ten seconds to read and answers “can this person do the work?” Done badly, it reads as filler — “hard worker, team player, Microsoft Word.”',
       'Here is how to build a skills section that works for both audiences, with grouped examples from five different fields.',
@@ -162,7 +162,7 @@ export const ARTICLES_C: Article[] = [
     excerpt: 'Career breaks, layoffs, caregiving, study, and job hunting: honest one-line formats for each, plus what to say when interviewers ask.',
     category: 'Job search',
     minutes: 8,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'Almost everyone has a gap eventually: a layoff, a degree, caregiving, health, a move, a long search. Gaps only become problems when silence invites the reader to imagine the worst — so the fix is straightforward, honest labeling that closes the question in one line.',
       'This guide covers the most common gap types, the exact formats that handle each, and how to discuss breaks confidently when interviews turn to them.',

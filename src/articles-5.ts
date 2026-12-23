@@ -7,7 +7,7 @@ export const ARTICLES_E: Article[] = [
     excerpt: 'The visual decisions that make a CV easy to scan: readable fonts, calm spacing, consistent structure — and the design traps that cost interviews.',
     category: 'Basics',
     minutes: 7,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'Recruiters decide in seconds whether your CV looks readable — before reading a single word. Formatting is that first impression: it tells the reader your document will be effortless or exhausting, and they trust that signal.',
       'Good CV formatting is deliberately boring. This guide covers the small visual decisions — fonts, sizes, margins, spacing, and structure — that make any CV look professional, plus the fashionable traps that quietly cost interviews.',
@@ -85,7 +85,7 @@ export const ARTICLES_E: Article[] = [
     excerpt: 'What school hiring panels look for: pupil progress framed as evidence, classroom management shown (not claimed), and the extras that set applications apart.',
     category: 'By role',
     minutes: 8,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'Teaching CVs fail in a specific way: they list subjects taught and duties performed — information every teacher shares — while burying the evidence that separates candidates: pupil progress, behavior turned around, initiatives led, parents won over.',
       'School leaders shortlist on proof of impact and professionalism. This guide shows how working teachers, new graduates, and career changers can each frame classroom experience as hireable evidence.',
@@ -158,7 +158,7 @@ export const ARTICLES_E: Article[] = [
     excerpt: 'A twice-a-year maintenance routine: six timed steps that keep your CV current, honest, and ready — so opportunities never catch you stale.',
     category: 'Job search',
     minutes: 6,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'Most CVs go stale quietly: a role ends and the CV still says “present,” a phone number changes, a portfolio link dies. Then an opportunity appears and updating becomes a panicked weekend chore — exactly when you should be tailoring, not reconstructing.',
       'The fix is maintenance, not marathons. Run this 30-minute refresh twice a year (and after any job change), and your CV stays permanently ready. Set a timer and work the steps in order.',
@@ -239,7 +239,7 @@ export const ARTICLES_E: Article[] = [
     excerpt: 'When to nudge, what to say, and when to walk away: polite follow-up timing and templates for applications, interviews, and referrals.',
     category: 'Job search',
     minutes: 7,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'You applied. Silence. Days pass, and the question grows louder: follow up or leave it? Most candidates either chase too soon — reading as pushy — or never follow up at all, leaving easy wins on the table.',
       'Done right, follow-up is simply professional persistence: brief, warm, and easy to answer. This guide covers timing, wording, and the walk-away point for applications, interviews, and everything between.',
