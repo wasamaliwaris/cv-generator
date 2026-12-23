@@ -1,31 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { loadAnalytics, sendPageView } from './gtag';
 
 /* Google Analytics 4, loaded only after explicit consent.
    Page views send the path only — never query strings, which can contain
    local CV ids. No CV content is ever sent to analytics. */
-const MEASUREMENT_ID = 'G-3G8T5MM6CR';
 const CONSENT_KEY = 'pathcv-analytics-consent';
-
-type Gtag = (...args: unknown[]) => void;
-
-function loadAnalytics() {
-  const w = window as unknown as { dataLayer?: unknown[]; gtag?: Gtag };
-  if (w.gtag) return;
-  w.dataLayer = w.dataLayer ?? [];
-  w.gtag = (...args: unknown[]) => { w.dataLayer?.push(args); };
-  w.gtag('js', new Date());
-  w.gtag('config', MEASUREMENT_ID, { send_page_view: false, anonymize_ip: true });
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
-  document.head.appendChild(script);
-}
-
-function sendPageView(pathname: string) {
-  const w = window as unknown as { gtag?: Gtag };
-  w.gtag?.('event', 'page_view', { page_path: pathname, page_location: `https://www.pathcv.com${pathname}` });
-}
 
 export function AnalyticsConsent() {
   const { pathname } = useLocation();

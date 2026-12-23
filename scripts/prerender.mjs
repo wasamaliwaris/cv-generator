@@ -205,6 +205,8 @@ try {
     '/cover-letter', '/help', '/privacy', '/terms', '/about', '/contact', '/resources',
     ...articlePaths,
   ];
+  /* Set a page's date here when its content really changes. */
+  const pageUpdated = { '/': '2026-12-23', '/templates': '2026-12-23', '/resources': '2026-12-23' };
   const sitemapRecords = [];
   const prerenderPaths = new Set(['/', '/ai-cv', '/templates', '/help', '/privacy', '/terms', '/about', '/contact', '/resources', ...articlePaths]);
   const seenTitles = new Map();
@@ -257,7 +259,7 @@ try {
 
     if (!metadata.robots?.includes('noindex')) {
       const article = ARTICLES.find((item) => routePath === `/resources/${item.slug}`);
-      const lastmod = article ? validMonth(article.updated) : '2026-12-18';
+      const lastmod = article ? validMonth(article.updated) : (pageUpdated[routePath] ?? '2026-12-18');
       sitemapRecords.push({
         loc: canonical,
         ...(lastmod ? { lastmod } : {}),

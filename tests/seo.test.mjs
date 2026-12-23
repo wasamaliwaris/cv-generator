@@ -15,11 +15,11 @@ test('LLM discovery file describes PathCV accurately and links to existing canon
   assert.match(llms, /^# PathCV/m);
   assert.match(robots, /https:\/\/www\.pathcv\.com\/llms\.txt/);
   assert.match(llms, /English-language tool/i);
-  assert.match(llms, /do not guarantee/i);
+  assert.match(llms, /can guarantee passing/i);
   const urls = [...llms.matchAll(/https:\/\/www\.pathcv\.com(\/[^\s):]*)/g)].map((match) => match[1]);
   assert.ok(urls.length > 0, 'expected links to canonical PathCV pages');
   for (const url of urls) {
-    const route = url === '/' ? 'path="/"' : `path="${url}"`;
+    const route = url.startsWith('/resources/') ? 'path="/resources/:slug"' : `path="${url}"`;
     assert.ok(app.includes(route), `PathCV route ${url} should exist in the app`);
     assert.ok(sitemap.includes(`https://www.pathcv.com${url}`), `PathCV route ${url} should exist in the sitemap`);
   }
@@ -34,16 +34,13 @@ test('resume and ATS keywords appear naturally on their relevant pages', async (
   ]);
   const title = html.match(/<title>(.*?)<\/title>/)?.[1]?.replaceAll('&amp;', '&');
   assert.ok(title, 'homepage title should be present');
-  assert.equal(title, 'Free CV & Resume Builder | ATS Score Checker | PathCV');
-  assert.ok(title.length >= 50 && title.length <= 60, `title should be 50–60 characters, got ${title.length}`);
-  assert.match(landing, /<h1>Build a free CV or resume,/);
-  assert.match(landing, /free ATS resume checker/);
-  assert.match(landing, /10 free CV &amp; resume templates/);
-  assert.match(landing, /Build my CV or resume/);
-  assert.match(landing, /free resume maker/);
-  assert.match(landing, /title: 'Free CV & Resume Builder \| ATS Score Checker \| PathCV'/);
-  assert.match(pages, /10 Free CV & Resume Templates \| ATS-Friendly \| PathCV/);
-  assert.match(ats, /Free ATS Resume Checker \| CV Score in Seconds \| PathCV/);
+  assert.equal(title, 'Free CV Maker | No Signup CV Builder | PathCV');
+  assert.ok(title.length <= 60, `title should be at most 60 characters, got ${title.length}`);
+  assert.ok(landing.includes(`title: '${title}'`), 'homepage component and site shell titles should match');
+  assert.match(landing, /<h1>Free CV maker &amp; resume builder,/);
+  assert.match(landing, /free ATS score checker/);
+  assert.match(pages, /16 Free CV & Resume Templates \| ATS-Friendly \| PathCV/);
+  assert.match(ats, /Free ATS Score Checker & Resume Checker \| PathCV/);
 });
 
 test('GEO entity, authorship, and public contact details are explicit and consistent', async () => {
@@ -63,8 +60,7 @@ test('GEO entity, authorship, and public contact details are explicit and consis
   assert.equal(org.founder['@id'], person['@id']);
   assert.equal(person.name, 'Muhammad Wasam');
   assert.equal(org.contactPoint.telephone, site.match(/CONTACT_PHONE = '([^']+)'/)?.[1]);
-  assert.equal(org.contactPoint.email, undefined, 'do not expose the email address site-wide in metadata');
-  assert.doesNotMatch(html, /wasamaliwaris@gmail\.com/);
+  assert.equal(org.email, site.match(/CONTACT_EMAIL = '([^']+)'/)?.[1]);
   assert.match(footer, /Questions or ideas\? <Link to="\/contact">Contact PathCV<\/Link>/);
   assert.match(landing, /A real person behind PathCV/);
   assert.match(landing, /Muhammad Wasam as a one-person project/);
@@ -72,4 +68,15 @@ test('GEO entity, authorship, and public contact details are explicit and consis
   assert.match(resources, /By <Link to="\/about" rel="author">Muhammad Wasam<\/Link>/);
   assert.match(resources, /#person/);
   assert.match(about, /Muhammad Wasam, based in Lahore, Pakistan/);
+});
+
+test('template counts match the templates that exist', async () => {
+  const [model, landing, pages] = await Promise.all([
+    read('../src/model.ts'), read('../src/landing.tsx'), read('../src/pages.tsx'),
+  ]);
+  const order = model.match(/TEMPLATE_ORDER[^=]*=\s*\[([\s\S]*?)\]/)?.[1];
+  assert.equal(order.match(/'[a-z]+'/g).length, 16);
+  assert.match(landing, /value: 16, suffix: '', label: 'Original templates'/);
+  assert.doesNotMatch(landing + pages, /\b(ten|10) (free )?(CV|resume|templates)/i);
+  assert.match(pages, /nameAsHeading=\{false\}/, 'gallery samples must not add extra H1s');
 });

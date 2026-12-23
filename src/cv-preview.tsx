@@ -126,7 +126,9 @@ function formatBirthDate(value: string): string {
   return `${Number(match[3])} ${months[month - 1]} ${match[1]}`;
 }
 
-export function CVPreview({ document: doc, showControls = true, onPageCount, paperId = 'printable-cv', printable = true }: { document: CVDocument; showControls?: boolean; onPageCount?: (pages: number) => void; paperId?: string; printable?: boolean }) {
+export function CVPreview({ document: doc, showControls = true, onPageCount, paperId = 'printable-cv', printable = true, nameAsHeading = true }: { document: CVDocument; showControls?: boolean; onPageCount?: (pages: number) => void; paperId?: string; printable?: boolean; nameAsHeading?: boolean }) {
+  /* Gallery samples use a plain element so /templates keeps a single H1. */
+  const NameTag = nameAsHeading ? 'h1' : 'div';
   const paperRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState(100);
@@ -238,7 +240,7 @@ export function CVPreview({ document: doc, showControls = true, onPageCount, pap
                 <div className="cv-maincol">
                   <header className="cv-personal-header">
                     <div className="cv-personal-main">
-                      <h1>{fullName || <span className="cv-placeholder">Your name</span>}</h1>
+                      <NameTag className="cv-name">{fullName || <span className="cv-placeholder">Your name</span>}</NameTag>
                       {profile.personal.headline && <p className="cv-headline">{profile.personal.headline}</p>}
                     </div>
                   </header>
@@ -252,7 +254,7 @@ export function CVPreview({ document: doc, showControls = true, onPageCount, pap
                 <header className="cv-personal-header">
                   {doc.showPhoto && profile.personal.photoDataUrl && <img className="cv-photo" src={profile.personal.photoDataUrl} alt={fullName ? `Profile photo of ${fullName}` : 'Profile photo'} />}
                   <div className="cv-personal-main">
-                    <h1>{fullName || <span className="cv-placeholder">Your name</span>}</h1>
+                    <NameTag className="cv-name">{fullName || <span className="cv-placeholder">Your name</span>}</NameTag>
                     {profile.personal.headline && <p className="cv-headline">{profile.personal.headline}</p>}
                     {contacts.length > 0 && <div className="cv-contact-list">{contacts.map((contact, index) => <span className="cv-contact" key={`${contact.label}-${index}`}>{contact.href ? <a href={contact.href}>{contact.label}</a> : contact.label}</span>)}</div>}
                   </div>

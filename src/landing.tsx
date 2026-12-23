@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, BadgeCheck, BookOpen, BookmarkCheck, Check, Code2, Download, FileDown, FileText, FolderOpen, GraduationCap, HeartPulse, Info, Languages, Layers3, ListChecks, LockKeyhole, Palette, PenLine, RefreshCw, ShieldCheck, Sparkles, Store, Zap } from 'lucide-react';
 import { TEMPLATE_META, TEMPLATE_ORDER, type TemplateId } from './model';
 import { useAppData } from './app-context';
-import { CountUp, Reveal } from './reveal';
+import { Reveal } from './reveal';
 import { message } from './strings';
 import { SITE_URL } from './site';
 import { JsonLd, usePageMeta } from './ui';
@@ -15,7 +15,7 @@ const features = [
   { icon: <Layers3 size={20} />, title: 'More than one version', text: 'Save different CVs for different opportunities without changing their source snapshots.' },
   { icon: <FileText size={20} />, title: 'A live preview', text: 'See your writing take shape as you edit, with selectable text and print-ready styling.' },
   { icon: <ListChecks size={20} />, title: 'Sections you control', text: 'Skip, reorder, show, or hide sections. Empty sections stay out of the final document.' },
-  { icon: <PenLine size={20} />, title: 'Sixteen free CV templates', text: 'Choose from ten CV and resume templates — classic to creative — without changing your content.' },
+  { icon: <PenLine size={20} />, title: 'Sixteen free CV templates', text: 'Choose from sixteen CV and resume templates — classic to creative — without changing your content.' },
   { icon: <RefreshCw size={20} />, title: 'A matching cover letter', text: 'Optional, editable, and never a requirement for building your CV.' },
   { icon: <Languages size={20} />, title: 'Localization-ready', text: 'Dates and phone details support international formats. English is the current interface language.' },
   { icon: <LockKeyhole size={20} />, title: 'A portable backup', text: 'Export or import your local data as JSON when you want to move or back it up.' },
@@ -206,7 +206,7 @@ export function LandingPage() {
 
     <section className="trust-strip page-width" aria-label="PathCV promises">{trustDetails.map((item, i) => <Reveal key={item.title} delay={i * 90}><div className="trust-card"><span className="trust-icon">{item.icon}</span><span>{item.title}<small>{item.sub}</small></span></div></Reveal>)}</section>
 
-    <section className="stats-band" aria-label="PathCV at a glance"><div className="page-width stats-grid">{stats.map((s) => <div className="stat-item" key={s.label}><strong><CountUp to={s.value} suffix={s.suffix} /></strong><span>{s.label}</span></div>)}</div></section>
+    <section className="stats-band" aria-label="PathCV at a glance"><div className="page-width stats-grid">{stats.map((s) => <div className="stat-item" key={s.label}><strong>{s.value}{s.suffix}</strong><span>{s.label}</span></div>)}</div></section>
 
     <section className="how-section section-space" id="how-it-works"><div className="page-width"><Reveal><div className="section-heading-row"><div><div className="eyebrow">A SIMPLE ROUTE FORWARD</div><h2>How to make a CV for free, in three steps.</h2></div><p>Start anywhere. Leave out what does not fit. You can change the order whenever you like.</p></div></Reveal><div className="steps-grid">
       <Reveal delay={0}><article><div className="step-top"><span className="step-number">01</span><span className="step-icon"><PenLine size={19} /></span></div><div className="step-rule" /><h3>Add your details</h3><p>Write your experience, education, and strengths in the guided CV builder — or import a CV you already have.</p></article></Reveal>
