@@ -42,7 +42,7 @@ function CoverLetterPreview({ letter, profile }: { letter: CoverLetterData; prof
     return () => observer.disconnect();
   }, [letter, profile]);
   return <div className="letter-preview-viewport" ref={viewportRef}><div className="letter-preview-stage" style={{ width: `${210 * scale}mm`, height: `${height * scale}px` }}><article ref={paperRef} id="printable-letter" className={`letter-paper printable-document cv-${letter.templateId}`} style={{ ...style, transform: `scale(${scale})` }}>
-    <header className="letter-header"><div><h1>{name || <span className="letter-placeholder">Your name</span>}</h1>{p.headline && <p>{p.headline}</p>}</div><div className="letter-contact">{contacts.map((value, index) => <span key={`${value}-${index}`}>{value}</span>)}</div></header>
+    <header className="letter-header"><div><div className="letter-name">{name || <span className="letter-placeholder">Your name</span>}</div>{p.headline && <p>{p.headline}</p>}</div><div className="letter-contact">{contacts.map((value, index) => <span key={`${value}-${index}`}>{value}</span>)}</div></header>
     <div className="letter-date-line">{displayDate(letter.date)}</div>
     <div className="letter-recipient">{letter.recipient && <div>{letter.recipient}</div>}{letter.organization && <div>{letter.organization}</div>}{letter.role && <div>Re: {letter.role}</div>}</div>
     <div className="letter-copy"><p>{letter.greeting || 'Dear Hiring Team,'}</p>{letter.opening && <p>{letter.opening}</p>}{letter.body.split(/\n\s*\n/).map((paragraph, index) => paragraph.trim() && <p key={index}>{paragraph}</p>)}{letter.closing && <p>{letter.closing}</p>}<p className="letter-signature">{letter.signature || name || <span className="letter-placeholder">Your name</span>}</p></div>

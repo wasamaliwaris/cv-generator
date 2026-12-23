@@ -262,7 +262,7 @@ export function AtsCheckerPage() {
       <div className="ats-guide-intro">
         <div className="eyebrow">A PRACTICAL CV CHECK</div>
         <h2 id="ats-guide-heading">How to use an ATS CV score checker</h2>
-        <p>An applicant tracking system (ATS) helps employers collect and organize applications. This free ATS score checker looks at the CV text and document evidence it can read, then explains strengths and areas to improve. Add a job description when you want a role-specific comparison. Looking for a free ATS-friendly resume builder and score checker? <Link to="/builder?new=1" rel="nofollow">Start a new CV</Link> in PathCV, then return here to check its text.</p>
+        <p>An applicant tracking system (ATS) helps employers collect and organize applications. This free ATS score checker looks at the CV text and document evidence it can read, then explains strengths and areas to improve. Add a job description when you want a role-specific comparison. Looking for a free ATS-friendly resume builder and score checker? <Link to="/builder">Start a new CV</Link> in PathCV, then return here to check its text.</p>
       </div>
       <div className="ats-guide-grid">
         <article><h3>Compare your CV with a job description</h3><p>Upload a supported file, paste your CV text, or choose a saved CV. Add the job title and description to see whether relevant skills and experience are clearly evidenced. The match is an estimate based on submitted content, not a score from the employer’s software.</p></article>
@@ -271,7 +271,7 @@ export function AtsCheckerPage() {
         <article><h3>Keep your CV in your control</h3><p>You choose what to submit and confirm before a check is sent. Results are not saved unless you choose to save a score, and saved score details stay in this browser. Read our <Link to="/privacy#ats-processing">ATS processing and privacy details</Link> before uploading.</p></article>
       </div>
       <div className="faq-list">{atsFaqs.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
-      <p className="ats-guide-next">Ready to revise? <Link to="/builder?new=1" rel="nofollow">Build or update your CV</Link>, explore <Link to="/templates">free CV templates</Link>, or browse our <Link to="/resources">CV writing guides</Link>.</p>
+      <p className="ats-guide-next">Ready to revise? <Link to="/builder">Build or update your CV</Link>, explore <Link to="/templates">free CV templates</Link>, or browse our <Link to="/resources">CV writing guides</Link>.</p>
     </section>
     {printText && <PrintCV text={printText} />}
   </main>;

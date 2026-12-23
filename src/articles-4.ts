@@ -7,7 +7,7 @@ export const ARTICLES_D: Article[] = [
     excerpt: 'The honest answer by experience level, what belongs on page one, and how to cut a bloated CV in half without losing anything that matters.',
     category: 'Basics',
     minutes: 6,
-    updated: 'September 2026',
+    updated: 'December 2026',
     intro: [
       'Few CV questions get more dogmatic answers than length. “Always one page!” say some coaches. “Two pages minimum!” say others. The truth is less exciting: length should match substance, and most CVs that feel too long are actually too vague — cutting words fixes what cutting pages cannot.',
       'Here is a practical rule by experience level, a guide to what earns page-one space, and a cutting method for CVs that sprawl.',
@@ -91,7 +91,7 @@ export const ARTICLES_D: Article[] = [
     excerpt: 'A categorized verb bank for leadership, building, improving, analyzing, and helping — with before-and-after bullets showing the difference.',
     category: 'Writing',
     minutes: 7,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'Weak bullets usually fail in their first two words. “Responsible for sales reports” and “Helped with customer issues” bury the action — while “Automated weekly sales reporting” and “Resolved 30+ daily support tickets” lead with it. The fix is mechanical: start every bullet with a precise verb.',
       'Below is a categorized bank of strong verbs plus guidance on choosing, varying, and combining them with outcomes. Treat it as a reference to revisit each time you tailor.',
@@ -188,7 +188,7 @@ export const ARTICLES_D: Article[] = [
     excerpt: 'Subject lines that get opened, a short email body that sells the click, attachment rules, and the follow-up timing that works.',
     category: 'Job search',
     minutes: 6,
-    updated: 'October 2026',
+    updated: 'December 2026',
     intro: [
       'When no portal stands between you and the hiring manager, your email is the first impression — and most applicants waste it with blank bodies, vague subjects, or oddly named attachments. A good application email takes ten minutes and does three jobs: get opened, get the attachment opened, and make a professional first mark.',
       'This guide covers each part: the subject, the body, the attachment, and the polite follow-up.',

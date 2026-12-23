@@ -166,7 +166,7 @@ export function LandingPage() {
           <div className="hero-overline"><span className="overline-rule" />YOUR WORK, YOUR WAY</div>
           <h1>Free CV maker &amp; resume builder,<br /><em>without signup.</em></h1>
           <p className="hero-subtitle">PathCV is a no signup CV builder, free CV generator and resume maker with sixteen CV templates, a free ATS score checker, and print-ready PDF download — no watermark, and your drafts stay on your device.</p>
-          <div className="hero-actions"><Link to="/builder?new=1" rel="nofollow" className="button button-primary button-large">Make my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse free CV templates</Link></div>
+          <div className="hero-actions"><Link to="/builder" className="button button-primary button-large">Make my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse free CV templates</Link></div>
           <Link to="/ats-checker" className="arrow-link landing-ats-link">Try the free ATS score checker <ArrowRight size={15} /></Link>
           <p className="hero-promise"><ShieldCheck size={15} />{message('promise')}</p>
           <button type="button" className="resume-card hero-open-cv" disabled={openingFile} onClick={() => openFileRef.current?.click()}>
@@ -230,7 +230,7 @@ export function LandingPage() {
 
     <section className="last-cta-section"><div className="page-width"><Reveal><div className="last-cta">
       <div className="last-cta-copy"><div className="eyebrow">READY WHEN YOU ARE</div><h2>Make your CV for free, the calm way.</h2><p>Use the free CV maker, keep every version, and download a polished PDF — no signup, no watermark.</p></div>
-      <div className="last-cta-actions"><Link to="/builder?new=1" rel="nofollow" className="button button-light button-large">Make my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse templates</Link></div>
+      <div className="last-cta-actions"><Link to="/builder" className="button button-light button-large">Make my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse templates</Link></div>
     </div></Reveal></div></section>
 
   </main>;

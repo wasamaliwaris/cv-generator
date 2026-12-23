@@ -1733,7 +1733,7 @@ img { max-width: 100%; }
   font: 10pt/1.58 Arial, Helvetica, sans-serif;
 }
 .letter-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12mm; padding-bottom: 7mm; border-bottom: 2px solid var(--cv-accent); }
-.letter-header h1 { margin: 0; font-size: 22pt; line-height: 1.12; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.letter-header .letter-name { margin: 0; font-size: 22pt; line-height: 1.12; letter-spacing: -0.03em; overflow-wrap: anywhere; }
 .letter-placeholder { color: #99a8a3; font-style: italic; font-weight: 400; }
 @media print { .letter-placeholder { display: none !important; } }
 .letter-header p { margin: 2mm 0 0; color: var(--cv-accent); font-size: 9pt; }
@@ -1750,7 +1750,7 @@ img { max-width: 100%; }
 .letter-paper.cv-compact .letter-recipient { margin-bottom: 5mm; }
 .letter-paper.cv-editorial { font-family: Georgia, "Times New Roman", serif; }
 .letter-paper.cv-editorial .letter-header { display: block; padding-top: 3mm; border-top: 1px solid #c4b09e; border-bottom: 1px solid #c4b09e; }
-.letter-paper.cv-editorial .letter-header h1 { font-family: Georgia, serif; font-weight: 500; font-size: 27pt; }
+.letter-paper.cv-editorial .letter-header .letter-name { font-family: Georgia, serif; font-weight: 500; font-size: 27pt; }
 .letter-paper.cv-editorial .letter-contact { align-items: flex-start; max-width: unset; margin-top: 4mm; text-align: left; font-family: Arial, sans-serif; }
 .letter-data-footnote { margin: 18px 2px 0; color: #7b8985; font-size: 11px; }
 .letter-data-footnote a { color: var(--teal-dark); font-weight: 700; }
@@ -2658,18 +2658,18 @@ html { scrollbar-color: #8fb3a6 transparent; }
 .cv-fresh .cv-skill-row strong { color: var(--cv-accent); }
 /* ---- Cover-letter variants for the new templates ---- */
 .letter-paper.cv-bold .letter-header { border-bottom-width: 4px; }
-.letter-paper.cv-bold .letter-header h1 { letter-spacing: -0.02em; }
+.letter-paper.cv-bold .letter-header .letter-name { letter-spacing: -0.02em; }
 .letter-paper.cv-minimal .letter-header { border-bottom: 1px solid #d8dee2; }
-.letter-paper.cv-minimal .letter-header h1 { font-weight: 500; }
+.letter-paper.cv-minimal .letter-header .letter-name { font-weight: 500; }
 .letter-paper.cv-minimal .letter-header p { color: #7a8f96; }
 .letter-paper.cv-sidebar .letter-copy { border-left: 1mm solid color-mix(in srgb, var(--cv-accent) 35%, white); padding-left: 6mm; }
 .letter-paper.cv-classic { font-family: Georgia, "Times New Roman", serif; }
 .letter-paper.cv-classic .letter-header { display: block; text-align: center; border-top: 1px solid #9a9a9a; border-bottom: 4px double #9a9a9a; padding-top: 3mm; }
-.letter-paper.cv-classic .letter-header h1 { font-weight: 500; }
+.letter-paper.cv-classic .letter-header .letter-name { font-weight: 500; }
 .letter-paper.cv-classic .letter-contact { align-items: center; max-width: unset; margin-top: 3mm; text-align: center; font-family: "Segoe UI", Arial, sans-serif; }
 .letter-paper.cv-sleek { overflow: hidden; }
 .letter-paper.cv-sleek .letter-header { margin: -17mm -18mm 0; padding: 14mm 18mm 8mm; background: linear-gradient(135deg, #16283c, #0b1a2b); border: 0; border-radius: 0; }
-.letter-paper.cv-sleek .letter-header h1 { color: #fff; }
+.letter-paper.cv-sleek .letter-header .letter-name { color: #fff; }
 .letter-paper.cv-sleek .letter-header p { color: #8fd8c4; }
 .letter-paper.cv-sleek .letter-contact { color: #b9cdd8; }
 .letter-paper.cv-fresh .letter-date-line { display: inline-block; background: color-mix(in srgb, var(--cv-accent) 13%, white); border-radius: 999px; padding: 1.5mm 5mm; }
