@@ -78,5 +78,5 @@ test('template counts match the templates that exist', async () => {
   assert.equal(order.match(/'[a-z]+'/g).length, 16);
   assert.match(landing, /value: 16, suffix: '', label: 'Original templates'/);
   assert.doesNotMatch(landing + pages, /\b(ten|10) (free )?(CV|resume|templates)/i);
-  assert.match(pages, /nameAsHeading=\{false\}/, 'gallery samples must not add extra H1s');
+  assert.doesNotMatch(pages, /<CVPreview/, 'gallery uses static thumbnails, not live template mounts that could add H1s');
 });

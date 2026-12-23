@@ -7,3 +7,6 @@ dist-ssr
 .DS_Store
 
 !.env.example
+
+# Decoded at build time from previews-src/*.webp.b64
+public/previews/

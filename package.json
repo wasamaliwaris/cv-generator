@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/decode-previews.mjs && tsc -b && vite build && node scripts/prerender.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "generate:previews": "node scripts/generate-previews.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",
