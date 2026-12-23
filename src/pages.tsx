@@ -2,42 +2,53 @@ import { EMPTY_SAVED_ATS_SCORES, removeAtsScore, savedAtsScores, subscribeAtsSco
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Copy, FilePlus2, FolderOpen, Heart, Mail, Pencil, Send, ShieldCheck, Trash2 } from 'lucide-react';
-import type { CVDocument, Profile, TemplateId } from './model';
-import { TEMPLATE_META, TEMPLATE_ORDER, isValidEmail, newDocument, sampleProfile, uid } from './model';
+import type { CVDocument, TemplateId } from './model';
+import { TEMPLATE_META, TEMPLATE_ORDER, isValidEmail, uid } from './model';
+import { PREVIEW_PERSONA_LABELS, TEMPLATE_PREVIEW_PERSONA, templatePreviewAlt, templatePreviewFull, templatePreviewThumb } from './template-previews';
 import { scoreCV } from './cv-utils';
 import { MAX_OPEN_BYTES, OPEN_FILE_ACCEPT, fileKind, openCvDocument, readBackupFile } from './cv-file-import';
 import { useAppData } from './app-context';
 import { AdditionalSectionFields, EducationFields, LanguageFields, PersonalFields, SkillsFields, SummaryFields, WorkExperienceFields } from './forms';
 import { DataTools } from './data-tools';
 import { TemplateMini } from './landing';
-import { CVPreview } from './cv-preview';
 import { CONTACT_EMAIL, CONTACT_PHONE, SOCIAL_WHATSAPP } from './site';
 import { Button, EmptyState, Field, HelpAboutTabs, InlineNotice, JsonLd, LocalDataNotice, PageHeading, SelectField, SocialLinks, TextAreaField, usePageMeta } from './ui';
 
 const templateIds: TemplateId[] = TEMPLATE_ORDER;
 
-function displaySampleProfile(): Profile {
-  const profile = sampleProfile();
-  const clean = (value: string) => value.replace(/ · fictional( sample)?/g, '');
-  profile.personal.headline = clean(profile.personal.headline);
-  profile.workExperience.forEach((entry) => { entry.employer = clean(entry.employer); });
-  profile.education.forEach((entry) => { entry.institution = clean(entry.institution); });
-  return profile;
-}
-
 export function TemplatesPage() {
   usePageMeta({ title: '16 Free CV & Resume Templates | ATS-Friendly | PathCV', description: 'Browse sixteen free CV and resume templates for the no signup CV builder. Compare classic, modern and creative layouts, switch designs, save a clean PDF.', path: '/templates' });
   const [filter, setFilter] = useState('All');
+  const [previewId, setPreviewId] = useState<TemplateId | null>(null);
   const navigate = useNavigate();
   const filters = ['All', 'Classic', 'Modern', 'Compact', 'Creative'];
   const visible = templateIds.filter((id) => filter === 'All' || TEMPLATE_META[id].category === filter);
-  const sampleDocs = useMemo(() => Object.fromEntries(templateIds.map((id) => [id, newDocument(displaySampleProfile(), id, 'Sample CV')])) as Record<TemplateId, CVDocument>, []);
   return <main className="page-width standard-page templates-page">
-    <PageHeading eyebrow="SIXTEEN ORIGINAL LAYOUTS" title="Free CV and resume templates for your next move." description="Every preview shows the same fictional sample CV, so you can compare designs fairly. Use any template in the no signup CV builder — switching designs never removes your content." />
+    <PageHeading eyebrow="SIXTEEN ORIGINAL LAYOUTS" title="Free CV and resume templates for your next move." description="Every preview shows a fictional sample CV, so you can compare designs fairly. Use any template in the no signup CV builder — switching designs never removes your content." />
     <div className="template-filters" role="group" aria-label="Filter templates">{filters.map((item) => <button type="button" key={item} className={filter === item ? 'active' : ''} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}</div>
-    <div className="gallery-grid">{visible.map((id) => <article className="gallery-card" key={id}><div className="gallery-preview" role="img" aria-label={`${TEMPLATE_META[id].name} CV template preview — ${TEMPLATE_META[id].descriptor}`}><div className="gallery-sample" aria-hidden="true" ref={(node) => { node?.setAttribute('inert', ''); }}><CVPreview document={sampleDocs[id]} showControls={false} printable={false} nameAsHeading={false} paperId={`sample-cv-${id}`} /></div><span className="gallery-stamp">Fictional sample</span><span className="gallery-category">{TEMPLATE_META[id].category}</span>{id === 'modern' && <span className="gallery-popular">Most popular</span>}</div><div className="gallery-card-body"><h2>{TEMPLATE_META[id].name} CV template</h2><p>{TEMPLATE_META[id].descriptor}</p><p className="fictional-copy">Previewed with a fictional sample CV · Maya Rahman, product designer</p><div className="gallery-card-actions"><Button type="button" onClick={() => navigate(`/builder?template=${id}`)}>Use this template <ArrowRight size={16} /></Button><Button type="button" variant="secondary" onClick={() => navigate(`/builder?template=${id}&sample=1`)}>Try with sample data</Button></div></div></article>)}</div>
-    <InlineNotice tone="info">Every preview shows the same fictional sample CV, so designs are easy to compare. Your own details are never used in this gallery.</InlineNotice>
+    <div className="gallery-grid">{visible.map((id, index) => <article className="gallery-card" key={id}><button type="button" className="gallery-preview" onClick={() => setPreviewId(id)} aria-label={`Preview the ${TEMPLATE_META[id].name} CV template full size`}><img className="gallery-thumb" src={templatePreviewThumb(id)} alt={templatePreviewAlt(id)} width={480} height={679} loading={index < 4 ? 'eager' : 'lazy'} {...({ fetchpriority: index < 4 ? 'high' : 'auto' } as React.ImgHTMLAttributes<HTMLImageElement>)} decoding="async" /><span className="gallery-stamp">Fictional sample</span><span className="gallery-category">{TEMPLATE_META[id].category}</span>{id === 'modern' && <span className="gallery-popular">Most popular</span>}</button><div className="gallery-card-body"><h2>{TEMPLATE_META[id].name} CV template</h2><p>{TEMPLATE_META[id].descriptor}</p><p className="fictional-copy">Previewed with a fictional sample {PREVIEW_PERSONA_LABELS[TEMPLATE_PREVIEW_PERSONA[id]]} CV</p><div className="gallery-card-actions"><Button type="button" onClick={() => navigate(`/builder?template=${id}`)}>Use this template <ArrowRight size={16} /></Button><Button type="button" variant="secondary" onClick={() => setPreviewId(id)}>Preview full CV</Button></div></div></article>)}</div>
+    <InlineNotice tone="info">Every preview shows a fictional sample CV, so designs are easy to compare. Your own details are never used in this gallery.</InlineNotice>
+    {previewId && <TemplatePreviewModal id={previewId} onClose={() => setPreviewId(null)} onUse={() => navigate(`/builder?template=${previewId}`)} />}
   </main>;
+}
+
+function TemplatePreviewModal({ id, onClose, onUse }: { id: TemplateId; onClose: () => void; onUse: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = previousOverflow; };
+  }, [onClose]);
+  return <div className="template-modal-backdrop" onClick={onClose}>
+    <div className="template-modal" role="dialog" aria-modal="true" aria-label={`${TEMPLATE_META[id].name} CV template full preview`} onClick={(event) => event.stopPropagation()}>
+      <div className="template-modal-head"><div><h2>{TEMPLATE_META[id].name} CV template</h2><p>{TEMPLATE_META[id].descriptor} Fictional sample {PREVIEW_PERSONA_LABELS[TEMPLATE_PREVIEW_PERSONA[id]]} CV.</p></div><button type="button" ref={closeRef} className="template-modal-close" onClick={onClose} aria-label="Close preview">×</button></div>
+      <img className="template-modal-image" src={templatePreviewFull(id)} alt={templatePreviewAlt(id)} width={960} height={1358} loading="lazy" decoding="async" />
+      <div className="template-modal-actions"><Button type="button" onClick={onUse}>Use this template <ArrowRight size={16} /></Button></div>
+    </div>
+  </div>;
 }
 
 const faqGroups = [

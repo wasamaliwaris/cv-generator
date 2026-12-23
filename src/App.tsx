@@ -23,6 +23,7 @@ const TermsPage = lazy(() => import('./pages').then((m) => ({ default: m.TermsPa
 const ArticlePage = lazy(() => import('./resources').then((m) => ({ default: m.ArticlePage })));
 const ResourcesPage = lazy(() => import('./resources').then((m) => ({ default: m.ResourcesPage })));
 const RolePageView = lazy(() => import('./role-pages').then((m) => ({ default: m.RolePageView })));
+const TemplatePreviewRoute = lazy(() => import('./preview-route').then((m) => ({ default: m.TemplatePreviewRoute })));
 
 function NotFoundPage() {
   return <main className="page-width not-found-page"><div className="not-found-mark">?</div><div className="eyebrow">PAGE NOT FOUND</div><h1>That path is not here.</h1><p>The page may have moved, or the address may be incomplete.</p><Link to="/" className="button button-primary button-large">Back to PathCV</Link></main>;
@@ -40,6 +41,11 @@ function RouteLoading() {
 
 function AppShell() {
   const { pathname } = useLocation();
+  // Internal screenshot route for template preview thumbnails: paper only,
+  // no site shell, noindex (set in the route), never in the sitemap.
+  if (pathname.startsWith('/_preview/')) {
+    return <Suspense fallback={null}><Routes><Route path="/_preview/:templateId" element={<TemplatePreviewRoute />} /></Routes></Suspense>;
+  }
   return <div className="app-shell"><SkipLink /><SiteHeader /><ErrorBoundary key={pathname}><ScrollToTop /><Suspense fallback={<RouteLoading />}><Routes>
     <Route path="/" element={<LandingPage />} />
     <Route path="/ai-cv" element={<AiCvPage />} />

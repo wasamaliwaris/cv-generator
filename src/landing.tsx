@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, BadgeCheck, BookOpen, BookmarkCheck, Check, Code2, Download, FileDown, FileText, GraduationCap, HeartPulse, Info, Languages, Layers3, ListChecks, LockKeyhole, Palette, PenLine, RefreshCw, ShieldCheck, Sparkles, Store } from 'lucide-react';
 import { TEMPLATE_META, TEMPLATE_ORDER, type TemplateId } from './model';
+import { templatePreviewAlt, templatePreviewThumb } from './template-previews';
 import { useAppData } from './app-context';
 import { Reveal } from './reveal';
 import { message } from './strings';
@@ -57,10 +58,10 @@ function LandingTemplateCard({ id }: { id: TemplateId }) {
 }
 
 export function TemplateMini({ id, fictional = false }: { id: TemplateId; fictional?: boolean }) {
-  return <div className={`template-mini template-mini-${id}`} role="img" aria-label={`${TEMPLATE_META[id].name} free CV template preview — ${TEMPLATE_META[id].descriptor}`}>
+  return <span className={`template-mini template-mini-${id}`}>
     {fictional && <span className="mini-fictional">FICTIONAL SAMPLE</span>}
-    <div className="mini-paper-head"><span className="mini-paper-name">Ayesha Khan</span><span className="mini-paper-role">Product Designer</span><span className="mini-paper-accent" /><span className="mini-paper-avatar">AK</span></div><div className="mini-paper-body"><span className="mini-paper-heading">Experience</span><span className="mini-paper-line">Senior Designer — Studio North</span><span className="mini-paper-line">Led redesign used by 40k customers</span><span className="mini-paper-heading">Skills</span><span className="mini-paper-line">UX research · Prototyping · Systems</span></div>
-  </div>;
+    <img className="template-mini-image" src={templatePreviewThumb(id)} alt={templatePreviewAlt(id)} width={480} height={679} loading="lazy" decoding="async" />
+  </span>;
 }
 
 const homeFaqs = [
