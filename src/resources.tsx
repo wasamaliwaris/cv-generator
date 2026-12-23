@@ -6,6 +6,7 @@ import { ARTICLES_B } from './articles-2';
 import { ARTICLES_C } from './articles-3';
 import { ARTICLES_D } from './articles-4';
 import { ARTICLES_E } from './articles-5';
+import { ARTICLES_F } from './articles-6';
 import { Reveal } from './reveal';
 import { BackLink, JsonLd, PageHeading, usePageMeta } from './ui';
 import { SITE_URL } from './site';
@@ -29,7 +30,7 @@ export interface Article {
   closing: string[];
 }
 
-export const ARTICLES: Article[] = [...ARTICLES_A, ...ARTICLES_B, ...ARTICLES_C, ...ARTICLES_D, ...ARTICLES_E];
+export const ARTICLES: Article[] = [...ARTICLES_A, ...ARTICLES_B, ...ARTICLES_C, ...ARTICLES_D, ...ARTICLES_E, ...ARTICLES_F];
 export const ARTICLE_CATEGORIES = ['All', ...Array.from(new Set(ARTICLES.map((article) => article.category)))];
 
 export function getArticle(slug: string | undefined): Article | undefined {
@@ -94,7 +95,7 @@ function ResourceCard({ article }: { article: Article }) {
 }
 
 export function ResourcesPage() {
-  usePageMeta({ title: 'Free CV Writing Guides & Resume Tips | PathCV', description: 'Sixteen free, in-depth guides on ATS tailoring, CV writing, cover letters, and job search. Practical, honest, no signup.', path: '/resources' });
+  usePageMeta({ title: 'Free CV Writing Guides & Resume Tips | PathCV', description: 'Seventeen free, in-depth guides on ATS tailoring, CV writing, cover letters, and job search. Practical, honest, no signup.', path: '/resources' });
   const [filter, setFilter] = useState('All');
   const [featured, ...rest] = ARTICLES;
   const visible = rest.filter((article) => filter === 'All' || article.category === filter);

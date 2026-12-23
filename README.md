@@ -20,7 +20,7 @@ Build the production bundle with `npm run build`; run the ATS tests with `npm te
 - `/` — landing page
 - `/ats-checker` — multi-format CV upload, OCR, pasted text, and saved-draft scoring, optional job matching, and local score snapshots
 - `/builder` — guided CV editor and live A4 preview
-- `/templates` — ten original templates, each previewed with the same fictional sample CV
+- `/templates` — sixteen original templates, each previewed with the same fictional sample CV
 - `/profile` — reusable local career profile and backup controls
 - `/my-cvs` — locally saved CV versions and backup controls
 - `/cover-letter` — optional matching letter builder

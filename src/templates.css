@@ -3,14 +3,14 @@
 /* Executive — navy & gold, boardroom serif */
 .cv-executive { font-family: Georgia, "Times New Roman", serif; border-top: 2.2mm solid #16283c; }
 .cv-executive .cv-personal-header { border-bottom: 0.5mm solid #c9a227; padding-bottom: 6mm; }
-.cv-executive .cv-personal-header h1 { color: #16283c; letter-spacing: -0.01em; }
+.cv-executive .cv-personal-header .cv-name { color: #16283c; letter-spacing: -0.01em; }
 .cv-executive .cv-headline { color: #9a7b1c; font-family: Arial, sans-serif; font-size: 9.5pt; letter-spacing: 0.08em; text-transform: uppercase; }
 .cv-executive .cv-contact-list { font-family: Arial, sans-serif; }
 .cv-executive .cv-section > h2 { color: #16283c; border-bottom: 0.35mm solid #c9a227; font-family: Arial, sans-serif; letter-spacing: 0.16em; }
 .cv-executive .cv-entry-top h3 { color: #16283c; }
 /* Aurora — teal-to-violet gradient header, creative */
 .cv-aurora .cv-personal-header { margin: -15mm -16mm 6mm; padding: 13mm 16mm 8mm; background: linear-gradient(120deg, #0e7c6b 0%, #1d6fb8 55%, #6d4fc2 100%); border: 0; }
-.cv-aurora .cv-personal-header h1 { color: #fff; }
+.cv-aurora .cv-personal-header .cv-name { color: #fff; }
 .cv-aurora .cv-headline { color: #c9f2e4; }
 .cv-aurora .cv-contact-list { color: #dceef5; }
 .cv-aurora .cv-contact-list a { color: #eef8ff; }
@@ -28,13 +28,13 @@
 /* Academic — scholarly serif, small caps */
 .cv-academic { font-family: Georgia, "Times New Roman", serif; font-size: 9.8pt; }
 .cv-academic .cv-personal-header { display: block; text-align: left; border-bottom: 0.35mm solid #444; padding-bottom: 5mm; }
-.cv-academic .cv-personal-header h1 { font-weight: 500; font-variant: small-caps; letter-spacing: 0.02em; }
+.cv-academic .cv-personal-header .cv-name { font-weight: 500; font-variant: small-caps; letter-spacing: 0.02em; }
 .cv-academic .cv-headline { color: #444; font-style: italic; font-weight: 500; }
 .cv-academic .cv-section > h2 { color: #222; border-bottom: 0.25mm solid #999; font-variant: small-caps; letter-spacing: 0.06em; text-transform: none; font-size: 11pt; }
 .cv-academic .cv-entry-top h3 { font-weight: 600; }
 /* Metro — urban accent blocks */
 .cv-metro .cv-personal-header { border-bottom: 0; padding-bottom: 4mm; }
-.cv-metro .cv-personal-header h1 { text-transform: uppercase; letter-spacing: -0.01em; }
+.cv-metro .cv-personal-header .cv-name { text-transform: uppercase; letter-spacing: -0.01em; }
 .cv-metro .cv-headline { display: inline-block; background: var(--cv-accent); color: #fff; padding: 1mm 3.5mm; border-radius: 1mm; font-size: 9pt; letter-spacing: 0.05em; text-transform: uppercase; }
 .cv-metro .cv-section > h2 { border-bottom: 0; color: #1e3542; padding-left: 3.5mm; border-left: 1.6mm solid var(--cv-accent); }
 .cv-metro .cv-entry { background: #f6f8f7; border-radius: 2mm; padding: 3mm 3.5mm; }
@@ -42,7 +42,7 @@
 /* Noir — black & white editorial contrast */
 .cv-noir { color: #111; }
 .cv-noir .cv-personal-header { margin: -15mm -16mm 6mm; padding: 13mm 16mm 8mm; background: #111; border: 0; }
-.cv-noir .cv-personal-header h1 { color: #fff; text-transform: uppercase; letter-spacing: 0.01em; }
+.cv-noir .cv-personal-header .cv-name { color: #fff; text-transform: uppercase; letter-spacing: 0.01em; }
 .cv-noir .cv-headline { color: #d8d8d8; letter-spacing: 0.14em; text-transform: uppercase; font-size: 9pt; }
 .cv-noir .cv-contact-list { color: #bbb; }
 .cv-noir .cv-contact-list a { color: #eee; }
