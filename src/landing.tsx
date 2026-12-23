@@ -167,11 +167,9 @@ export function LandingPage() {
           <div className="hero-overline"><span className="overline-rule" />YOUR WORK, YOUR WAY</div>
           <h1>Free CV maker &amp; resume builder,<br /><em>without signup.</em></h1>
           <p className="hero-subtitle">PathCV is a no signup CV builder, free CV generator and resume maker with sixteen CV templates, a free ATS score checker, and print-ready PDF download — no watermark, and your drafts stay on your device.</p>
-          <div className="hero-actions"><Link to="/builder" className="button button-primary button-large">Make my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse free CV templates</Link></div>
+          <div className="hero-actions"><Link to="/builder" className="button button-primary button-large">Make my CV free <ArrowRight size={18} /></Link><Link to="/templates" className="button button-outline button-large">Browse free CV templates</Link><Link to="/ats-checker" className="button button-outline button-large">Check my ATS score</Link></div>
           <p className="hero-promise"><ShieldCheck size={15} />{message('promise')}</p>
           <div className="hero-secondary-links">
-            <Link to="/ats-checker">Check my ATS score</Link>
-            <span aria-hidden="true">·</span>
             <button type="button" className="hero-text-button" disabled={openingFile} onClick={() => openFileRef.current?.click()}>{openingFile ? 'Opening your file\u2026' : 'Browse a CV from your device'}</button>
             <span aria-hidden="true">·</span>
             <Link to="/express">Try Express mode (about 2 minutes)</Link>
